@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-style" method="upgrade">
+    <name>amuda</name>
+    <version>2.0.0</version>
+    <creationDate>November 2019</creationDate>
+    <author>Sonny</author>
+    <authorEmail>sonlv@templaza.com</authorEmail>
+    <authorUrl>www.templaza.com</authorUrl>
+    <copyright>Copyright (C) 2017 TemPlaza. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>TPL_AMUDA_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="5.*"/>
+    </tpTargetPlatforms>
+
+    <files>
+        <folder>config</folder>
+        <folder>html</folder>
+        <folder>language</folder>
+        <folder>scss</folder>
+        <filename>template.xml</filename>
+        <filename>template_preview.png</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="use_single_layout_builder" type="radio" default="1"
+                       layout="joomla.form.field.radio.switcher"
+                       label="COM_TZ_PORTFOLIO_USE_SINGLE_LAYOUT_BUILDER_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="padding" type="number" default="" min="0"
+                       label="TPL_AMUDA_PADDING_LABEL" description="TPL_AMUDA_PADDING_DESC"/>
+                <field name="lightbox" type="radio" default="1"
+                       layout="joomla.form.field.radio.switcher"
+                       label="TPL_AMUDA_LIGHTBOX_LABEL" description="TPL_AMUDA_LIGHTBOX_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

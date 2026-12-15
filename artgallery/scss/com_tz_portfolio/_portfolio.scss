@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Art Gallery: framed pictures on a white wall, title and meta centered below.
+   ========================================================================== */
+
+#portfolio.tp-style-artgallery {
+
+  /* ---------- Filter: centered buttons with a soft shadow ---------- */
+  .js-tp-filter,
+  .js-tp-sort {
+    justify-content: center;
+  }
+  .filter-title {
+    display: none;
+  }
+  &:not(.tp-filter--dropdown) .tp-pills {
+    justify-content: center;
+    gap: .75rem 1rem;
+
+    > * > a {
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 3px;
+      background: #fff;
+      color: #777;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .24);
+      transition: all .3s cubic-bezier(.25, .8, .25, 1);
+    }
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: #444;
+      color: #fff;
+    }
+  }
+}
+
+#portfolio.tp-style-artgallery {
+
+  /* ---------- Item: no card, a framed picture ---------- */
+  .tp-card {
+    overflow: visible;
+    padding: 10px 10% 40px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card__visual {
+    position: relative;
+    box-shadow: 0 12px 15px rgba(0, 0, 0, .19), 0 6px 6px rgba(0, 0, 0, .23);
+    transition: box-shadow 250ms ease-in-out;
+
+    &:hover {
+      box-shadow: 0 14px 28px rgba(0, 0, 0, .25), 0 10px 10px rgba(0, 0, 0, .22);
+    }
+  }
+  .tp-card__frame {
+    border: 15px solid var(--tp-artgallery-frame);
+    box-shadow: 1px 1px 5px 3px rgba(0, 0, 0, .5) inset;
+  }
+  .tp-card__media {
+    background: transparent;
+
+    img {
+      aspect-ratio: var(--tp-card-ratio);
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+
+  .tp-card__body {
+    padding: 25px 12% 0;
+    text-align: center;
+  }
+  .tp-item-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .tp-portfolio__info {
+    justify-content: center;
+    gap: .25rem .75rem;
+    font-style: italic;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 400;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+  }
+}

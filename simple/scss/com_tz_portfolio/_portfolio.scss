@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Simple: media-only tiles. On hover a dark layer with a thin white "+"
+   covers the picture and links to the article.
+   ========================================================================== */
+
+#portfolio.tp-style-simple {
+
+  .tp-portfolio__grid:not([class*="tp-gap-"]) {
+    --tp-gap: 30px;
+  }
+  .tp-card {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+  .tp-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- "+" layer ---------- */
+  .tp-card__frame {
+    background: rgba(34, 34, 34, .6);
+    opacity: 0;
+    transition: opacity .3s ease;
+
+    &::before,
+    &::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      content: "";
+      background: #fff;
+      transform: translate(-50%, -50%);
+    }
+    &::before {
+      width: 16px;
+      height: 1px;
+    }
+    &::after {
+      width: 1px;
+      height: 16px;
+    }
+  }
+  .tp-card:hover .tp-card__frame,
+  .tp-card:focus-within .tp-card__frame {
+    opacity: 1;
+  }
+
+  /* ---------- Items without media ---------- */
+  .tp-card--no-media {
+    padding: 1.25rem;
+    border: 1px solid var(--tp-border);
+  }
+}

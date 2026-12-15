@@ -1,0 +1,14 @@
+// Design tokens of the Maya style.
+#portfolio,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: #fbc441;
+  --tp-heading: #000;
+  --tp-text: #3d3d3b;
+  --tp-muted: #888;
+  --tp-border: #e5e5e5;
+  --tp-surface: #f7f7f7;
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: auto;
+  --tp-controls-justify: center;
+}

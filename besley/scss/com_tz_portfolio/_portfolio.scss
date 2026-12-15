@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Besley: image tiles of the same shape; on hover a colored layer shows the
+   title with zoom and link buttons sliding in. Featured items are twice as big.
+   ========================================================================== */
+
+#portfolio.tp-style-besley {
+
+  /* ---------- Filter: light outlined buttons ---------- */
+  &:not(.tp-filter--dropdown) .tp-pills {
+    > * > a {
+      border-radius: 3px;
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-border);
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+    }
+  }
+
+  /* ---------- Tiles ---------- */
+  .tp-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: 0 0 5px rgba(0, 0, 0, .06);
+    }
+  }
+  .tp-card__media img {
+    aspect-ratio: var(--tp-card-ratio);
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+
+  /* Featured items take two columns */
+  @media (min-width: 640px) {
+    .tp-portfolio__grid > :has(.tp-card--featured) {
+      grid-column: span 2;
+    }
+  }
+
+  /* ---------- Hover layer ---------- */
+  .tp-card__overlay {
+    gap: 18px;
+  }
+  .tp-card__overlay .tp-item-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .tp-card__action {
+    visibility: hidden;
+    opacity: 0;
+    transition: all .3s ease;
+
+    &--zoom {
+      transform: translateX(-100px);
+    }
+    &--link {
+      transform: translateX(100px);
+    }
+  }
+  .tp-card:hover .tp-card__action {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ---------- Items without media: a text card ---------- */
+  .tp-card__body {
+    padding: 15px 20px;
+    border: 1px solid var(--tp-border);
+    border-top: 0;
+    border-bottom: 5px solid var(--tp-border);
+    text-align: center;
+    transition: border-color .3s ease;
+  }
+  .tp-card:hover .tp-card__body {
+    border-bottom-color: var(--tp-accent);
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .tp-portfolio__info {
+    justify-content: center;
+    margin: 5px 0 0 !important;
+    font-size: 90%;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 400;
+    }
+  }
+}

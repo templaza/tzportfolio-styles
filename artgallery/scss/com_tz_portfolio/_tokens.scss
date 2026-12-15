@@ -1,0 +1,15 @@
+// Design tokens of the Art Gallery style.
+#portfolio,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: #444;
+  --tp-heading: #202020;
+  --tp-text: #555;
+  --tp-muted: #898989;
+  --tp-border: #ebebeb;
+  --tp-surface: #f9f9f9;
+  --tp-radius: 0;
+  --tp-radius-sm: 3px;
+  --tp-card-ratio: auto;
+  --tp-controls-justify: center;
+  --tp-artgallery-frame: #222;
+}

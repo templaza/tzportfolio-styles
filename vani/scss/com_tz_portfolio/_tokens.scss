@@ -1,0 +1,16 @@
+// Design tokens of the Vani style.
+#portfolio,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: #333;
+  --tp-heading: #000;
+  --tp-text: #595959;
+  --tp-muted: #777;
+  --tp-border: #ebebeb;
+  --tp-surface: #f9f9f9;
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: auto;
+  --tp-controls-justify: flex-start;
+  --tp-overlay-bg: rgba(0, 0, 0, .7);
+  --tp-overlay-color: #fff;
+}

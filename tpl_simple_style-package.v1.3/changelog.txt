@@ -1,9 +1,0 @@
-Changelogs of Simple style v1.3:
-	- Fix error Class 'ArrayHelper' not found in portfolio view.
-Changelogs of Simple style v1.2:
-	- Use SASS instead of CSS.
-	- Change style for Gaia.
-	- Create default preset for Single Layout Builder.
-	- Update options allowing to show category info in portfolio view.
-	- Update View all project for module TZ Portfolio+ Portfolio and TZ Portfolio+ Carousel.
-	- Added option "Filter Style" - style for filter of portfolio view. It has 2 values: Default, Drop-down selection.

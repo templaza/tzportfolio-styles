@@ -1,0 +1,22 @@
+/*
+ * Entry point of the style, compiled automatically by TZ Portfolio to
+ * media/com_tz_portfolio/css/style/{style}/style-{hash}.css.
+ *
+ * The single article, date, categories, search and form views are styled by the
+ * component CSS (media/com_tz_portfolio/css/site.css). This style restyles the
+ * portfolio view (and the TZ Portfolio module) only.
+ */
+
+/* Core site SCSS and mixins */
+@import '../../../../../../media/com_tz_portfolio/scss/site/style';
+@import '../../../../../../media/com_tz_portfolio/scss/site/mixins';
+
+/* Base portfolio layout of the core "system" style: filter, cards, load more */
+@import 'system/scss/com_tz_portfolio/tokens';
+@import 'system/scss/com_tz_portfolio/portfolio';
+
+/* This style */
+@import "tokens";
+@import "dropdown";
+@import "items";
+@import "portfolio";

@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Arum: image on top of a light grey caption, centered, with the category in
+   capitals above the title. On hover a white panel "Read the story" drops in.
+   ========================================================================== */
+
+#portfolio.tp-style-arum {
+
+  /* ---------- Filter: outlined buttons ---------- */
+  &:not(.tp-filter--dropdown) .tp-pills {
+    > * > a {
+      border-radius: 3px;
+      color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-border);
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    border: 0;
+    border-radius: 0;
+    background: var(--tp-surface);
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+
+  /* "Read the story" panel */
+  .tp-card__cover-link {
+    position: absolute;
+    z-index: 2;
+    inset: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #222;
+    text-decoration: none;
+    text-transform: uppercase;
+    transform: translateY(-200%);
+    transition: transform .5s cubic-bezier(.25, .46, .45, .94);
+
+    &::after {
+      display: inline-block;
+      width: 2.46875rem;
+      margin-top: 1rem;
+      border-top: 1px solid #222;
+      content: "";
+    }
+  }
+  .tp-card:hover .tp-card__cover-link,
+  .tp-card__cover-link:focus {
+    transform: translateY(0);
+  }
+
+  .tp-card__body {
+    padding: 1em 1.25rem 1.25rem;
+    text-align: center;
+  }
+  .tp-item-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 10px;
+    margin-bottom: .5em;
+    color: var(--tp-muted);
+    font-size: .8em;
+    text-transform: uppercase;
+
+    a {
+      color: var(--tp-muted);
+      text-decoration: none;
+    }
+  }
+  .tp-item-featured {
+    color: var(--tp-accent);
+  }
+  .tp-item-title {
+    margin: 0 0 15px;
+    line-height: 1.1;
+  }
+  .tp-item-introtext {
+    color: var(--tp-text);
+    -webkit-line-clamp: 4;
+  }
+  .tp-portfolio__info {
+    justify-content: center;
+    gap: .25rem 10px;
+    margin: 7px 0 0 !important;
+    font-size: .9em;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 400;
+    }
+  }
+  .tp-item-readmore {
+    margin: 0 0 1rem;
+  }
+}
