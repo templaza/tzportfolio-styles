@@ -1,0 +1,13 @@
+// Design tokens of the Besley style.
+#portfolio,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: #4396e6;
+  --tp-heading: #333;
+  --tp-text: #555;
+  --tp-muted: #999;
+  --tp-border: #ebebeb;
+  --tp-surface: #f9f9f9;
+  --tp-radius: 0;
+  --tp-radius-sm: 3px;
+  --tp-card-ratio: 5 / 3;
+}

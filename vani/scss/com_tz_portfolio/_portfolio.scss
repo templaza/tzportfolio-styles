@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Vani: the title box sits on the picture, in its bottom left corner. On
+   hover the picture darkens and the zoom and link buttons appear.
+   ========================================================================== */
+
+#portfolio.tp-style-vani {
+
+  // "Padding" moves the title box away from the edges, not the items.
+  .tp-portfolio__grid > * {
+    padding: 0;
+  }
+  .tp-card {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+
+  /* ---------- Title box, always visible ("Padding" sets its distance to the edges) ---------- */
+  .tp-card__overlay {
+    inset: var(--tp-item-padding, 20px);
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0;
+    background: transparent;
+    text-align: left;
+    opacity: 1;
+
+    &::before {
+      position: absolute;
+      z-index: -1;
+      inset: calc(-1 * var(--tp-item-padding, 20px));
+      content: "";
+      background: var(--tp-overlay-bg);
+      opacity: 0;
+      transition: opacity .6s ease;
+    }
+  }
+  .tp-card:hover .tp-card__overlay::before,
+  .tp-card:focus-within .tp-card__overlay::before {
+    opacity: 1;
+  }
+  .tp-card__overlay-info {
+    order: 2;
+    width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    padding: 15px 20px;
+    background: var(--tp-info-bg, #fff);
+    color: var(--tp-text);
+
+    .tp-item-title {
+      font-size: 22px;
+      line-height: 1.4;
+      letter-spacing: 1px;
+      color: var(--tp-heading);
+    }
+    .tp-item-title a:hover,
+    .tp-item-title a:focus {
+      opacity: 1;
+      text-decoration: none;
+    }
+    .tp-portfolio__info {
+      justify-content: flex-start;
+      margin-top: 5px !important;
+      font-size: 90%;
+      letter-spacing: 1px;
+      opacity: 1;
+    }
+  }
+
+  /* ---------- Zoom and link buttons in the middle ---------- */
+  .tp-card__actions {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity .3s ease;
+  }
+  .tp-card:hover .tp-card__actions,
+  .tp-card:focus-within .tp-card__actions {
+    opacity: 1;
+  }
+
+  /* ---------- Introtext and read more (items without media) ---------- */
+  .tp-card__body {
+    padding: 20px 0 0;
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 16px;
+    border: 1px solid var(--tp-border);
+    background: #fff;
+    color: var(--tp-accent);
+    transition: background-color .3s ease, color .3s ease;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-accent);
+      color: #fff;
+    }
+  }
+}

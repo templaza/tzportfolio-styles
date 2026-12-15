@@ -1,0 +1,13 @@
+// Design tokens of the Folio style.
+#portfolio,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: #4396e6;
+  --tp-heading: #202020;
+  --tp-text: #555;
+  --tp-muted: #adadad;
+  --tp-border: #e7e7e7;
+  --tp-surface: #f9f9f9;
+  --tp-radius: 0;
+  --tp-radius-sm: 3px;
+  --tp-card-ratio: 5 / 3;
+}

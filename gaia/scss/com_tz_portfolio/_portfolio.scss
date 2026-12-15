@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Gaia: a masonry of photos with 10px gutters. On hover a white card fills the
+   photo, with a black round zoom button at the top and the title in capitals
+   at the bottom left.
+   ========================================================================== */
+
+#portfolio.tp-style-gaia {
+
+  /* ---------- Filter: text links underlined in yellow ---------- */
+  .js-tp-filter,
+  .js-tp-sort {
+    justify-content: center;
+  }
+  .filter-title {
+    display: none;
+  }
+  &:not(.tp-filter--dropdown) .tp-pills {
+    justify-content: center;
+    gap: .5rem 40px;
+
+    > * > a {
+      padding: 3px 0;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: var(--tp-text);
+      font-size: 15px;
+      transition: all .2s cubic-bezier(.445, .05, .55, .95) 50ms;
+    }
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-bottom-color: var(--tp-accent);
+      background: transparent;
+      color: var(--tp-text);
+    }
+  }
+
+  /* ---------- Photos ---------- */
+  .tp-portfolio__grid:not([class*="tp-gap-"]) {
+    --tp-gap: 20px;
+  }
+  .tp-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+
+  /* ---------- Hover card ---------- */
+  .tp-card__overlay {
+    inset: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 30px;
+    text-align: left;
+    transition: opacity 250ms ease-in-out, inset 250ms ease-in-out;
+  }
+  .tp-card:hover .tp-card__overlay {
+    inset: 10px;
+  }
+  .tp-card__actions {
+    order: -1;
+  }
+  .tp-card__overlay .tp-item-title {
+    margin: 0 0 7px;
+    font-size: 19px;
+    line-height: 1.1;
+    text-transform: uppercase;
+
+    a {
+      color: var(--tp-heading);
+    }
+  }
+  .tp-card__overlay .tp-portfolio__info {
+    justify-content: flex-start;
+    gap: .25rem 10px;
+
+    a {
+      color: var(--tp-muted);
+    }
+  }
+  .tp-card__action {
+    width: 50px;
+    height: 50px;
+    background: #000;
+    color: #fff !important;
+    font-size: 13px;
+    box-shadow: none;
+
+    &--link {
+      display: none;
+    }
+  }
+
+  /* Items without media */
+  .tp-card--no-media .tp-card__body {
+    padding: 30px;
+    background: var(--tp-surface);
+  }
+}

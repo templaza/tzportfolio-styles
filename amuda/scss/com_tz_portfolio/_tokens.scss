@@ -1,0 +1,16 @@
+// Design tokens of the Amuda style.
+#portfolio,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: #fbc441;
+  --tp-heading: #202020;
+  --tp-text: #777;
+  --tp-muted: #898989;
+  --tp-border: #ebebeb;
+  --tp-surface: #f9f9f9;
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: auto;
+  --tp-controls-justify: center;
+  --tp-overlay-bg: rgba(255, 255, 255, .9);
+  --tp-overlay-color: #202020;
+}

@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Folio: grey cards with images of the same shape and a centered caption.
+   On hover the image darkens, zoom and link buttons slide to the center and
+   the bottom border of the card turns blue.
+   ========================================================================== */
+
+#portfolio.tp-style-folio {
+
+  /* ---------- Filter: outlined buttons ---------- */
+  &:not(.tp-filter--dropdown) .tp-pills {
+    > * > a {
+      border-radius: 3px;
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-border);
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    border: 1px solid var(--tp-border);
+    border-bottom-width: 5px;
+    border-radius: 0;
+    background: var(--tp-surface);
+    box-shadow: none;
+    transition: border-color .3s ease, box-shadow .3s ease;
+
+    &:hover {
+      transform: none;
+      border-color: var(--tp-border);
+      border-bottom-color: var(--tp-accent);
+      box-shadow: 0 0 5px rgba(0, 0, 0, .06);
+    }
+  }
+  .tp-card__media img {
+    aspect-ratio: var(--tp-card-ratio);
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+
+  /* ---------- Hover: dark layer and two round buttons ---------- */
+  .tp-card__action {
+    visibility: hidden;
+    opacity: 0;
+    transition: all .3s ease;
+
+    &--zoom {
+      transform: translateX(-40px);
+    }
+    &--link {
+      transform: translateX(40px);
+    }
+  }
+  .tp-card:hover .tp-card__action {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ---------- Caption ---------- */
+  .tp-card__body {
+    padding: 15px 20px;
+    text-align: center;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.125rem;
+
+    a {
+      color: var(--tp-accent);
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+  }
+  .tp-portfolio__info {
+    justify-content: center;
+    gap: .25rem 10px;
+    margin: 5px 0 0 !important;
+    font-size: 90%;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 400;
+    }
+  }
+  .tp-item-introtext {
+    margin-top: 20px;
+  }
+}

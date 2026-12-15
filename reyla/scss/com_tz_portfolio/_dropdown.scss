@@ -1,0 +1,78 @@
+// "Filter Style: Drop-down selection": the filter and sort controls open from a button.
+// Shared by the styles that have the filter_style option.
+#portfolio.tp-filter--dropdown {
+  .tp-portfolio__controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: var(--tp-controls-justify, flex-start);
+    gap: .75rem;
+  }
+  .js-tp-filter,
+  .js-tp-sort {
+    position: relative;
+    display: block;
+  }
+  .js-tp-filter + .js-tp-sort {
+    margin-top: 0;
+  }
+  .tp-filter__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    padding: .5rem 1.1rem;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius-sm);
+    background: #fff;
+    color: var(--tp-heading);
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tp-filter__toggle[aria-expanded="true"] .fas {
+    transform: rotate(180deg);
+  }
+  .tp-pills {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + .35rem);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 12rem;
+    gap: 0;
+    margin: 0;
+    padding: .35rem 0;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius-sm);
+    background: #fff;
+    box-shadow: 0 10px 30px -10px rgba(15, 23, 42, .3);
+    list-style: none;
+
+    &[hidden] {
+      display: none;
+    }
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .45rem 1rem;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--tp-text);
+      box-shadow: none;
+      white-space: nowrap;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      background: var(--tp-surface);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      color: var(--tp-heading);
+      font-weight: 700;
+    }
+  }
+}

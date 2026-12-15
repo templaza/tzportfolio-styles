@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Zalta: the title and meta sit at the bottom of the picture on a dark
+   gradient. On hover the picture darkens and the zoom and link buttons
+   slide in from the sides.
+   ========================================================================== */
+
+#portfolio.tp-style-zalta {
+
+  .tp-portfolio__grid:not([class*="tp-gap-"]) {
+    --tp-gap: 40px;
+  }
+  .tp-card {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: 0 0 5px rgba(0, 0, 0, .06);
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+
+  /* ---------- Title and meta on a gradient, always visible ---------- */
+  .tp-card__overlay {
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    opacity: 1;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: var(--tp-overlay-bg);
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+  }
+  .tp-card:hover .tp-card__overlay::before,
+  .tp-card:focus-within .tp-card__overlay::before {
+    opacity: 1;
+  }
+  .tp-card__overlay-info {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 80px 30px 30px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000 100%);
+    color: #fff;
+    text-align: left;
+
+    .tp-item-title,
+    .tp-item-title a {
+      color: var(--tp-accent);
+    }
+    .tp-portfolio__info {
+      justify-content: flex-start;
+      margin-top: 5px !important;
+      font-size: 90%;
+      opacity: 1;
+    }
+  }
+
+  /* ---------- Buttons sliding in from the sides ---------- */
+  .tp-card__actions {
+    position: relative;
+    gap: 4px;
+  }
+  .tp-card__action {
+    opacity: 0;
+    transition: opacity .3s ease, transform .3s ease, background-color .2s ease, color .2s ease;
+  }
+  .tp-card__action--zoom {
+    transform: translateX(-40px);
+  }
+  .tp-card__action--link {
+    background: var(--tp-accent);
+    color: #fff !important;
+    transform: translateX(40px);
+  }
+  .tp-card:hover .tp-card__action,
+  .tp-card:focus-within .tp-card__action {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- Items without media ---------- */
+  .tp-card--no-media {
+    padding: 1.25rem;
+    border: 1px solid var(--tp-border);
+  }
+}

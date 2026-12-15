@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Reyla: a tight masonry. On hover a dark layer draws a white frame from the
+   edges, the title rises and the zoom and link buttons slide in.
+   ========================================================================== */
+
+#portfolio.tp-style-reyla {
+
+  /* ---------- Filter: text links underlined in yellow ---------- */
+  .js-tp-filter,
+  .js-tp-sort {
+    justify-content: center;
+  }
+  .filter-title {
+    display: none;
+  }
+  &:not(.tp-filter--dropdown) .tp-pills {
+    justify-content: center;
+    gap: .5rem 20px;
+
+    > * > a {
+      padding: 3px 0;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: var(--tp-text);
+      font-size: 15px;
+    }
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-bottom-color: var(--tp-accent);
+      background: transparent;
+      color: var(--tp-text);
+    }
+  }
+
+  /* ---------- Masonry ---------- */
+  .tp-portfolio__grid:not([class*="tp-gap-"]) {
+    --tp-gap: 2px;
+  }
+  .tp-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+
+  /* ---------- Hover layer with a drawn frame ---------- */
+  .tp-card__overlay {
+    gap: 1em;
+
+    &::before,
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      transition: transform .4s ease;
+    }
+    &::before {
+      border-top: 5px solid rgba(255, 255, 255, .9);
+      border-bottom: 5px solid rgba(255, 255, 255, .9);
+      transform: scale(0, 1);
+    }
+    &::after {
+      border-left: 5px solid rgba(255, 255, 255, .9);
+      border-right: 5px solid rgba(255, 255, 255, .9);
+      transform: scale(1, 0);
+    }
+  }
+  .tp-card:hover .tp-card__overlay::before,
+  .tp-card:hover .tp-card__overlay::after {
+    transform: scale(1);
+  }
+  .tp-card__overlay-info {
+    position: relative;
+    z-index: 1;
+    transform: translateY(50px);
+    transition: transform .3s ease;
+  }
+  .tp-card:hover .tp-card__overlay-info {
+    transform: translateY(0);
+  }
+  .tp-card__overlay .tp-portfolio__info {
+    gap: .25rem 10px;
+    margin: 10px 20px 0 !important;
+  }
+  .tp-card__actions {
+    position: relative;
+    z-index: 1;
+  }
+  .tp-card__action {
+    visibility: hidden;
+    opacity: 0;
+    transition: all .3s ease;
+
+    &--zoom {
+      background: rgba(255, 255, 255, .3);
+      color: #fff !important;
+      transform: translateX(-100px);
+    }
+    &--link {
+      transform: translateX(100px);
+    }
+  }
+  .tp-card:hover .tp-card__action {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Items without media */
+  .tp-card--no-media .tp-card__body {
+    padding: 1.5rem;
+    background: var(--tp-surface);
+    text-align: center;
+  }
+}

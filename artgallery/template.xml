@@ -1,47 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE install PUBLIC "-//Joomla! 2.5//DTD template 1.0//EN" "http://www.joomla.org/xml/dtd/2.5/template-install.dtd">
-<extension version="3.1" type="tz_portfolio_plus-template" method="upgrade">
+<extension version="4.1" type="tz_portfolio-style" method="upgrade">
     <name>artgallery</name>
-    <version>1.7</version>
+    <version>2.0.0</version>
     <creationDate>October 2021</creationDate>
     <author>Sonny</author>
     <authorEmail>sonlv@templaza.com</authorEmail>
     <authorUrl>www.templaza.com</authorUrl>
     <copyright>Copyright (C) 2021 TemPlaza. All rights reserved.</copyright>
-	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-    <description>TZ_PORTFOLIO_PLUS_TPL_XML_DESCRIPTION</description>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>TPL_ARTGALLERY_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="5.*"/>
+    </tpTargetPlatforms>
+
     <files>
         <folder>config</folder>
         <folder>html</folder>
-        <folder>images</folder>
-        <folder>js</folder>
         <folder>language</folder>
         <folder>scss</folder>
-        <filename>index.html</filename>
-        <filename>template.php</filename>
         <filename>template.xml</filename>
         <filename>template_preview.png</filename>
     </files>
+
     <config>
         <fields name="params">
             <fieldset name="basic">
-                <field type="radio" name="use_single_layout_builder"
-                       default="1" class="btn-group"
-                       label="TPL_SYSTEM_LAYOUT_BUILDER_LABEL">
-                    <option value="1">JYES</option>
+                <field name="use_single_layout_builder" type="radio" default="1"
+                       layout="joomla.form.field.radio.switcher"
+                       label="COM_TZ_PORTFOLIO_USE_SINGLE_LAYOUT_BUILDER_LABEL">
                     <option value="0">JNO</option>
-                </field>
-                <field type="radio" name="load_style"
-                       default="1" class="btn-group"
-                       label="TPL_SYSTEM_LOAD_STYLE_LABEL">
                     <option value="1">JYES</option>
-                    <option value="0">JNO</option>
                 </field>
-                <field type="list" name="filter_style"
-                       label="TP_STYLE_ARTGALLERY_FILTER_STYLE"
-                       description="TP_STYLE_ARTGALLERY_FILTER_STYLE_DESC">
+                <field name="filter_style" type="list" default=""
+                       label="TPL_ARTGALLERY_FILTER_STYLE_LABEL" description="TPL_ARTGALLERY_FILTER_STYLE_DESC">
                     <option value="">JDEFAULT</option>
-                    <option value="dropdown">COM_TZ_PORTFOLIO_PLUS_DROP_DOWN_SELECTION</option>
+                    <option value="dropdown">COM_TZ_PORTFOLIO_DROP_DOWN_SELECTION</option>
                 </field>
             </fieldset>
         </fields>

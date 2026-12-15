@@ -1,0 +1,14 @@
+// Design tokens of the Simple style.
+#portfolio,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: #f2765b;
+  --tp-heading: #1f1f1f;
+  --tp-text: #555;
+  --tp-muted: #8b8b8b;
+  --tp-border: #ebebeb;
+  --tp-surface: #f9f9f9;
+  --tp-radius: 0;
+  --tp-radius-sm: 3px;
+  --tp-card-ratio: auto;
+  --tp-controls-justify: flex-start;
+}

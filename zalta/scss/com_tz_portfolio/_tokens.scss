@@ -1,0 +1,16 @@
+// Design tokens of the Zalta style.
+#portfolio,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: #ffa07a;
+  --tp-heading: #202020;
+  --tp-text: #555;
+  --tp-muted: #8b8b8b;
+  --tp-border: #ebebeb;
+  --tp-surface: #f9f9f9;
+  --tp-radius: 0;
+  --tp-radius-sm: 3px;
+  --tp-card-ratio: auto;
+  --tp-controls-justify: flex-start;
+  --tp-overlay-bg: rgba(0, 0, 0, .5);
+  --tp-overlay-color: #fff;
+}

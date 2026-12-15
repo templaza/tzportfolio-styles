@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Amuda: large images in a tight masonry. On hover a white veil shows the
+   title and the meta in the middle of the image.
+   ========================================================================== */
+
+#portfolio.tp-style-amuda {
+
+  /* ---------- Filter: text links underlined in yellow ---------- */
+  .js-tp-filter,
+  .js-tp-sort {
+    justify-content: center;
+  }
+  .filter-title {
+    display: none;
+  }
+  &:not(.tp-filter--dropdown) .tp-pills {
+    justify-content: center;
+    gap: .5rem 40px;
+
+    > * > a {
+      padding: 3px 0;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: var(--tp-text);
+      font-size: 15px;
+      transition: all .2s cubic-bezier(.445, .05, .55, .95) 50ms;
+    }
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-bottom-color: var(--tp-accent);
+      background: transparent;
+      color: var(--tp-text);
+    }
+  }
+
+  /* ---------- Masonry of images ---------- */
+  .tp-portfolio__grid:not([class*="tp-gap-"]) {
+    --tp-gap: 2px;
+  }
+  .tp-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+
+  /* ---------- Hover veil ---------- */
+  .tp-card__overlay {
+    transition: opacity 250ms ease-in-out;
+
+    .tp-item-title a {
+      color: var(--tp-heading);
+    }
+    .tp-portfolio__info {
+      gap: .25rem 10px;
+      margin: 10px 20px 0 !important;
+
+      a {
+        color: var(--tp-muted);
+      }
+    }
+  }
+  .tp-card__action {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--tp-heading);
+  }
+
+  /* Items without media */
+  .tp-card--no-media .tp-card__body {
+    padding: 1.5rem;
+    background: var(--tp-surface);
+    text-align: center;
+  }
+}
