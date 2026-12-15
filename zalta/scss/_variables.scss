@@ -1,0 +1,14 @@
+/* Override Font Awesome variables */
+$fa-font-path:         "../../../fonts" !default;
+
+/* My variables */
+$border-base:     #ebebeb;
+$background-gray: #f9f9f9;
+$star_color:      #ffca28;
+
+$tp-color-white:  #fff;
+$tp-color-meta:   darken($background-gray,43%);
+
+$color_1:         #202020;
+$color_2:         lightsalmon;
+$tp-color-meta:   lighten($color_1, 42%);
