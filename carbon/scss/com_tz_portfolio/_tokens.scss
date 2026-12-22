@@ -1,0 +1,28 @@
+// Design tokens of the Carbon style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-carbon-* properties.
+#portfolio.tp-style-carbon,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #2436d9);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #16181d));
+  --tp-text: var(--bs-body-color, #42475a);
+  --tp-muted: var(--bs-secondary-color, #636a7e);
+  --tp-border: var(--bs-border-color, #cfd4e0);
+  --tp-surface: var(--bs-tertiary-bg, #f1f3f8);
+  --tp-sheet: var(--tp-carbon-sheet, var(--bs-body-bg, #fff));
+  --tp-rule: var(--tp-carbon-rule, var(--bs-emphasis-color, #16181d));
+  --tp-pen: var(--tp-carbon-pen, var(--bs-link-color, #2436d9));
+  --tp-copy-1: var(--tp-carbon-copy-1, #ffe68c);
+  --tp-copy-2: var(--tp-carbon-copy-2, #ffc2cd);
+  --tp-number: #c8283f;
+  --tp-radius: .25rem;
+  --tp-radius-sm: .25rem;
+  --tp-card-ratio: 3 / 2;
+}
+[data-bs-theme=dark] #portfolio.tp-style-carbon,
+[data-bs-theme=dark] .tp-item-page,
+[data-bs-theme=dark] .tz_portfolio[id^="TzContent"] {
+  --tp-copy-1: var(--tp-carbon-copy-1, #6b5d27);
+  --tp-copy-2: var(--tp-carbon-copy-2, #7c4653);
+  --tp-number: #ff8d9d;
+}
