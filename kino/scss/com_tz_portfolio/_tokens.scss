@@ -1,0 +1,26 @@
+// Design tokens of the Kino style. The dark ones stay on the panels of the style;
+// the TZ Portfolio module sits on the site's own background and keeps light colours.
+$style: 'kino';
+$style-font: '"Big Shoulders", "Arial Narrow", Impact, sans-serif';
+
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-style-accent, #c8321f);
+  --tp-heading: #101013;
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: 16 / 9;
+}
+#portfolio.tp-style-kino,
+.tp-style-kino .tp-item-page {
+  --tp-accent: var(--tp-style-accent, #ff6a4d);
+  --tp-accent-soft: rgba(255, 106, 77, .12);
+  --tp-heading: #f5f3f0;
+  --tp-text: #c4c1bd;
+  --tp-muted: #98959a;
+  --tp-border: #34333a;
+  --tp-surface: #1b1b20;
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: auto;
+  --tp-kino-bg: #101013;
+}

@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Bento: tiles of four shapes that lock into a closed board. The caption is a
+   white card in the corner of each tile, always readable.
+
+   The board repeats every nine items. The shapes count the visible items only
+   (":nth-child(n of :not([hidden]))"), so it closes again after filtering, and
+   the last items grow to fill the last row.
+   ========================================================================== */
+
+$tp-shown: ':not([hidden])';
+
+#portfolio.tp-style-bento {
+
+  > .page-heading {
+    font-weight: 700;
+    letter-spacing: -.035em;
+  }
+
+  /* ---------- Filter: segmented control ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-portfolio__controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+  .js-tp-filter + .js-tp-sort {
+    margin-top: 0;
+  }
+  .tp-pills {
+    gap: 0;
+    padding: 5px;
+    border-radius: 24px;
+    background: var(--tp-surface);
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus {
+      padding: .5rem 1.1rem;
+      border: 0;
+      background: none;
+      color: var(--tp-text);
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: #fff;
+      color: var(--tp-heading);
+      box-shadow: 0 1px 3px rgba(20, 24, 31, .16);
+    }
+  }
+
+  /* ---------- Board ---------- */
+  .tp-portfolio__grid {
+    --tp-gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    grid-auto-rows: clamp(190px, 52vw, 300px);
+    margin-top: 24px;
+  }
+
+  /* Phones and tablets: one wide tile, two small ones */
+  @media (max-width: 959.98px) {
+    .tp-portfolio__grid > :nth-child(3n + 1 of #{$tp-shown}),
+    .tp-portfolio__grid > :nth-child(3n + 2 of #{$tp-shown}):nth-last-child(1 of #{$tp-shown}) {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .tp-portfolio__grid {
+      --tp-gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: clamp(220px, 19vw, 290px);
+    }
+    .tp-portfolio__grid > {
+      :nth-child(9n + 1 of #{$tp-shown}) {
+        grid-row: span 2;
+        grid-column: span 2;
+      }
+      :nth-child(9n + 5 of #{$tp-shown}) {
+        grid-row: span 2;
+      }
+      :nth-child(9n + 4 of #{$tp-shown}),
+      :nth-child(9n + 6 of #{$tp-shown}),
+      :nth-child(9n of #{$tp-shown}) {
+        grid-column: span 2;
+      }
+
+      /* Closing the last row, by the number of items left for it */
+      :nth-child(9n + 1 of #{$tp-shown}):nth-last-child(1 of #{$tp-shown}) {
+        grid-column: span 4;
+      }
+      :nth-child(9n + 2 of #{$tp-shown}):nth-last-child(1 of #{$tp-shown}) {
+        grid-row: span 2;
+        grid-column: span 2;
+      }
+      :nth-child(9n + 2 of #{$tp-shown}):nth-last-child(2 of #{$tp-shown}),
+      :nth-child(9n + 3 of #{$tp-shown}):nth-last-child(1 of #{$tp-shown}) {
+        grid-column: span 2;
+      }
+      :nth-child(9n + 5 of #{$tp-shown}):nth-last-child(1 of #{$tp-shown}) {
+        grid-row: auto;
+        grid-column: span 4;
+      }
+      :nth-child(9n + 5 of #{$tp-shown}):nth-last-child(2 of #{$tp-shown}) {
+        grid-row: auto;
+        grid-column: span 2;
+      }
+      :nth-child(9n + 5 of #{$tp-shown}):nth-last-child(3 of #{$tp-shown}) {
+        grid-row: auto;
+      }
+      :nth-child(9n + 8 of #{$tp-shown}):nth-last-child(1 of #{$tp-shown}) {
+        grid-column: span 3;
+      }
+    }
+  }
+
+  /* ---------- Tile ---------- */
+  .tp-card {
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--tp-radius);
+    background: var(--tp-surface);
+    isolation: isolate;
+  }
+  .tp-card__visual {
+    flex: 1;
+    min-height: 0;
+  }
+  .tp-card__visual:has(img) {
+    position: absolute;
+    inset: 0;
+  }
+  @include tp-fill-media;
+
+  .tp-card__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    max-width: calc(100% - 20px);
+    width: fit-content;
+    margin: auto 10px 10px;
+    padding: .75rem 1.125rem .875rem;
+    border-radius: var(--tp-radius-sm);
+    background: #fff;
+    transition: background-color .25s ease;
+  }
+  .tp-item-title {
+    order: -1;
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.015em;
+
+    a:hover,
+    a:focus {
+      color: inherit;
+    }
+  }
+  .tp-item-kicker,
+  .tp-portfolio__info {
+    gap: 0 .75rem;
+    color: var(--tp-muted);
+    font-size: .8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+
+    a {
+      color: inherit;
+      font-weight: inherit;
+    }
+  }
+  /* The caption card takes the accent colour */
+  .tp-card:hover .tp-card__body,
+  .tp-card:has(:focus-visible) .tp-card__body {
+    --tp-heading: #fff;
+    --tp-muted: #fff;
+    --tp-accent: #fff;
+    background: var(--tp-caption-hover);
+  }
+  .tp-card {
+    --tp-caption-hover: var(--tp-style-accent, #cf3b20);
+  }
+
+  /* ---------- Items without media: a plain tile with a large title ---------- */
+  .tp-card--no-media .tp-card__body {
+    width: auto;
+    max-width: none;
+    margin: auto 0 0;
+    padding: 1.5rem;
+    border-radius: 0;
+    background: none;
+  }
+  .tp-card--no-media .tp-item-title {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .tp-card--no-media:hover,
+  .tp-card--no-media:has(:focus-visible) {
+    background: var(--tp-caption-hover);
+  }
+
+  @media (max-width: 639.98px) {
+    --tp-radius: 22px;
+    --tp-radius-sm: 15px;
+
+    .tp-card__body {
+      max-width: calc(100% - 14px);
+      margin: auto 7px 7px;
+      padding: .5rem .75rem .625rem;
+    }
+    .tp-item-title {
+      font-size: .9375rem;
+    }
+    .tp-card__media:not(:has(img, iframe, video)) {
+      padding: .875rem;
+
+      .introtext {
+        display: none;
+      }
+    }
+    .tp-item-kicker,
+    .tp-portfolio__info {
+      font-size: .75rem;
+    }
+    .tp-card--no-media .tp-item-title {
+      font-size: 1.125rem;
+    }
+  }
+
+  .js-view-more {
+    border: 0;
+    background: var(--tp-heading);
+    color: #fff;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-accent);
+    }
+  }
+}

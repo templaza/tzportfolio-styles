@@ -1,0 +1,59 @@
+// Design tokens of the Riso style.
+$style: 'riso';
+$style-font: '"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif';
+
+#portfolio.tp-style-riso,
+.tp-style-riso .tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: #2437a8;
+  --tp-accent-soft: #f9dce6;
+  --tp-heading: #17193a;
+  --tp-text: #3b3d57;
+  --tp-muted: #63657d;
+  --tp-border: #d5d6e0;
+  --tp-surface: #f4f4f8;
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: auto;
+}
+
+// Ink and paper of the prints, used in turn. The style options "Ink Color" and
+// "Paper Color" replace all of them.
+$riso-prints: (
+  (#2437a8, #fbd3df),
+  (#b3261c, #ffe08a),
+  (#0f5b45, #c5ead0),
+  (#5b2482, #ffcfa6)
+);
+@mixin riso-print($n) {
+  $print: nth($riso-prints, $n);
+  --riso-ink: var(--tp-style-ink, #{nth($print, 1)});
+  --riso-paper: var(--tp-style-paper, #{nth($print, 2)});
+}
+
+// Two-colour print of a picture: the ink fills the shadows (screen), the paper the
+// highlights (multiply).
+@mixin riso-duotone {
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    transition: opacity .35s ease;
+  }
+  &::before {
+    background: var(--riso-ink);
+    mix-blend-mode: screen;
+  }
+  &::after {
+    background: var(--riso-paper);
+    mix-blend-mode: multiply;
+  }
+  img {
+    filter: grayscale(1) contrast(1.15);
+  }
+}

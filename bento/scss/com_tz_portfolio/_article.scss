@@ -1,0 +1,90 @@
+/* Single article: the same board. Picture and title tile, then facts next to the text. */
+.tp-style-bento .tp-item-page {
+  .bento-board .tp-row {
+    --tp-gap: 16px;
+  }
+  .tp-item-media .tp-image a,
+  .tp-item-media .tp-image > img {
+    box-shadow: none;
+  }
+  .tp-item-title {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.875rem, 1.2rem + 2.2vw, 2.875rem);
+    font-weight: 700;
+    letter-spacing: -.035em;
+  }
+  .bento-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.75rem;
+    border-radius: var(--tp-radius);
+    background: var(--tp-surface);
+
+    > .tpp-item {
+      flex: none;
+    }
+    .tp-row:has(> *) {
+      display: grid;
+      gap: .5rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+  }
+  .bento-panel .tpp-addon-vote {
+    flex-wrap: wrap;
+  }
+  #{$tp-meta-selectors} a,
+  #{$tp-meta-selectors} a:not([class]) {
+    font-weight: 700;
+  }
+  .tp-extrafield__list {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 !important;
+    padding: .5rem 1.75rem;
+    border: 0;
+  }
+  .tp-extrafield__item:first-child {
+    border-top: 0;
+  }
+  .tp-extrafield__label {
+    font-size: .875rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .bento-body {
+    margin-top: 2.5rem;
+  }
+  .tpp-item-introtext {
+    margin-top: 0;
+  }
+  .tpPortfolioLink {
+    display: flex;
+    padding: 0;
+
+    a {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--tp-heading);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    a:hover,
+    a:focus {
+      background: var(--tp-accent);
+      text-decoration: none;
+    }
+  }
+  .tpp-author-about {
+    padding: 1.75rem !important;
+    border: 0 !important;
+  }
+  .tp-item-related > .title {
+    font-size: 1.5rem;
+    letter-spacing: -.025em;
+  }
+}

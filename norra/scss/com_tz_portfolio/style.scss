@@ -1,0 +1,23 @@
+/*
+ * Entry point of the style, compiled automatically by TZ Portfolio to
+ * media/com_tz_portfolio/css/style/{style}/style-{hash}.css.
+ *
+ * _portfolio.scss styles the portfolio view, _article.scss the single article on top of
+ * the component CSS (media/com_tz_portfolio/css/site.css). Both are scoped to the
+ * "tp-style-{style}" wrapper printed by the templates of the style.
+ */
+
+/* Core site SCSS and mixins */
+@import '../../../../../../media/com_tz_portfolio/scss/site/style';
+@import '../../../../../../media/com_tz_portfolio/scss/site/mixins';
+
+/* Base portfolio layout of the core "system" style: filter, cards, load more */
+@import 'system/scss/com_tz_portfolio/tokens';
+@import 'system/scss/com_tz_portfolio/portfolio';
+
+/* This style */
+@import "tokens";
+@import "fonts";
+@import "base";
+@import "portfolio";
+@import "article";

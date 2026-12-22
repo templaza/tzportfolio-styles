@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Kino: a dark screening room. The projects run sideways on a reel of wide
+   frames, with a frame counter, a progress line and previous / next buttons.
+   Style option "Display": "wall" shows the frames in a grid instead.
+   ========================================================================== */
+
+@mixin tp-kino-panel {
+  padding: clamp(20px, 4vw, 56px);
+  background: var(--tp-kino-bg);
+  color: var(--tp-text);
+  color-scheme: dark;
+}
+
+#portfolio.tp-style-kino {
+  @include tp-kino-panel;
+
+  > .page-heading {
+    font-size: clamp(3rem, 1.5rem + 6vw, 7rem);
+    font-weight: 800;
+    line-height: .9;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Filter: condensed capitals ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-portfolio__controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem 2rem;
+  }
+  .js-tp-filter + .js-tp-sort {
+    margin-top: 0;
+  }
+  .tp-pills {
+    gap: 0 1.5rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus {
+      padding: .375rem 0;
+      border: 0;
+      background: none;
+      color: var(--tp-muted);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: none;
+      color: var(--tp-accent);
+    }
+  }
+
+  /* ---------- Frame ---------- */
+  .tp-card {
+    height: auto;
+  }
+  @include tp-fill-media(16 / 9);
+
+  .tp-card__media {
+    background: var(--tp-surface);
+  }
+  .tp-card__body {
+    padding-top: 1.125rem;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+    font-weight: 800;
+    line-height: .98;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .tp-item-kicker,
+  .tp-portfolio__info {
+    margin: 0 0 .375rem;
+    color: var(--tp-muted);
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: .02em;
+    line-height: 1.3;
+
+    a {
+      color: inherit;
+      font-weight: inherit;
+    }
+    > :not(.tp-item-hit) .tp-icon {
+      display: none;
+    }
+  }
+  .tp-portfolio__info {
+    margin: .5rem 0 0;
+  }
+  .tp-card--no-media .tp-card__body {
+    padding: 1.5rem;
+    background: var(--tp-surface);
+  }
+
+  .js-view-more {
+    border: 1px solid var(--tp-muted);
+    border-radius: 0;
+    background: none;
+    color: var(--tp-heading);
+    font-size: 1.25rem;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+
+    &:hover,
+    &:focus {
+      border-color: var(--tp-heading);
+      background: var(--tp-heading);
+      color: var(--tp-kino-bg);
+    }
+  }
+  .tp-pagination .page-link {
+    border-color: var(--tp-border);
+    background: none;
+    color: var(--tp-heading);
+  }
+
+  /* ---------- Reel ---------- */
+  &.tp-kino--reel {
+    .tp-portfolio__grid {
+      --tp-gap: clamp(12px, 2vw, 28px);
+      display: flex;
+      /* Runs to the edges of the panel */
+      margin: 32px calc(clamp(20px, 4vw, 56px) * -1) 0;
+      padding: 0 clamp(20px, 4vw, 56px);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-padding: 0 clamp(20px, 4vw, 56px);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--tp-accent);
+        outline-offset: 4px;
+      }
+      > * {
+        flex: 0 0 min(76%, 880px);
+        scroll-snap-align: start;
+      }
+    }
+    /* The frame on screen is lit, the others wait in the dark */
+    .tp-card__visual,
+    .tp-card__body {
+      transition: opacity .4s ease;
+    }
+    .tp-reel--ready > :not(.tp-reel__current) {
+      .tp-card__visual {
+        opacity: .45;
+      }
+      .tp-card__body {
+        opacity: .6;
+      }
+    }
+    .tp-reel--ready > :not(.tp-reel__current) .tp-card:is(:hover, :focus-within) > * {
+      opacity: 1;
+    }
+
+    @media (max-width: 639.98px) {
+      .tp-portfolio__grid > * {
+        flex-basis: 86%;
+      }
+    }
+  }
+
+  /* ---------- Counter, progress and buttons ---------- */
+  .tp-reel {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 32px;
+    color: var(--tp-heading);
+    font-family: var(--tp-font, inherit);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+  .tp-reel__count {
+    min-width: 4.5rem;
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .tp-reel__total {
+    color: var(--tp-muted);
+  }
+  .tp-reel__track {
+    position: relative;
+    flex: 1;
+    height: 2px;
+    overflow: hidden;
+    background: var(--tp-border);
+
+    > span {
+      position: absolute;
+      inset: 0;
+      background: var(--tp-accent);
+      transform: scaleX(var(--tp-progress, 0));
+      transform-origin: left;
+    }
+  }
+  .tp-reel__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--tp-muted);
+    border-radius: 50%;
+    background: none;
+    color: var(--tp-heading);
+    font-size: 1rem;
+    transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+
+    &:hover {
+      background: var(--tp-heading);
+      color: var(--tp-kino-bg);
+    }
+    &:disabled {
+      background: none;
+      color: var(--tp-heading);
+      opacity: .35;
+    }
+  }
+  [dir="rtl"] & .tp-reel__track > span {
+    transform-origin: right;
+  }
+  [dir="rtl"] & .tp-reel__button .fas {
+    transform: scaleX(-1);
+  }
+}

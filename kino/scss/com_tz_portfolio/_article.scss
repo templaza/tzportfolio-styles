@@ -1,0 +1,134 @@
+/* Single article: the same dark room. Wide frame, then a title like on a film poster. */
+.tp-style-kino .tp-item-page {
+  @include tp-kino-panel;
+
+  .tp-item-media .tp-image a,
+  .tp-item-media .tp-image > img {
+    box-shadow: none;
+  }
+  .tp-item-title {
+    margin: 2.5rem 0 1rem;
+    font-size: clamp(3rem, 1.25rem + 7vw, 8rem);
+    font-weight: 800;
+    line-height: .88;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+  }
+  #{$tp-meta-selectors} {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: .01em;
+
+    &::before {
+      display: none;
+    }
+    a,
+    a:not([class]) {
+      font-weight: 500;
+    }
+  }
+  .kino-body {
+    margin-top: 2.5rem;
+  }
+  .tpp-item-introtext {
+    margin-top: 0;
+  }
+  .tp-extrafield__list {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .tp-extrafield__item {
+    display: block !important;
+    border: 0;
+    padding: 0 0 1.25rem;
+  }
+  .tp-extrafield__label {
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: .02em;
+    text-transform: none;
+  }
+  .tp-extrafield__value {
+    font-family: var(--tp-font, inherit);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .tp-extrafield__value li {
+    background: none;
+  }
+  .tpp-item-fulltext :is(h2, h3):not(.accordion-header, [class*="tz-"]) {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .tpp-item-fulltext a:not(.btn, [class*="tz-"]) {
+    text-decoration-color: currentColor;
+  }
+  .tpPortfolioLink {
+    padding: 0;
+
+    a {
+      padding: .75rem 1.75rem;
+      border: 0;
+      border-radius: 0;
+      background: var(--tp-accent);
+      color: var(--tp-kino-bg);
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    a:hover,
+    a:focus {
+      background: var(--tp-heading);
+      text-decoration: none;
+    }
+  }
+  .tpp-item-tags {
+    [class^="tag-list"] a,
+    .badge {
+      border-radius: 0;
+      font-size: 1.0625rem;
+    }
+    [class^="tag-list"] a:hover,
+    [class^="tag-list"] a:focus {
+      color: var(--tp-kino-bg);
+    }
+  }
+  .tp-dropdown > :not(summary) {
+    border-color: var(--tp-border);
+    background: var(--tp-surface);
+  }
+  .tpp-author-about {
+    .avatar {
+      border-radius: 0 !important;
+    }
+    .text-muted,
+    .muted {
+      color: var(--tp-text) !important;
+    }
+  }
+  .tp-item-related {
+    > .title {
+      font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    .tp-item-related__item img {
+      aspect-ratio: 16 / 9;
+    }
+    .TzTitle {
+      font-size: 1.375rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+  }
+}

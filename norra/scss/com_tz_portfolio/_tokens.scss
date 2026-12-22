@@ -1,0 +1,18 @@
+// Design tokens of the Norra style.
+$style: 'norra';
+$style-font: '"Familjen Grotesk", "Helvetica Neue", Arial, sans-serif';
+
+#portfolio.tp-style-norra,
+.tp-style-norra .tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-style-accent, #1d3fbb);
+  --tp-accent-soft: #eef1fb;
+  --tp-heading: #14161a;
+  --tp-text: #3d424b;
+  --tp-muted: #676d78;
+  --tp-border: #d9dce1;
+  --tp-surface: #f4f5f7;
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: auto;
+}
