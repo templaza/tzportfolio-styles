@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Strata: every card is a sheet from a parts catalogue. The image lies on a
+   dark plate with a number and a height scale. Below it the extra fields form
+   a parts list with dotted leaders. On hover the image is laid down again
+   from the bottom, layer by layer. Featured articles take two columns.
+   ========================================================================== */
+
+#portfolio.tp-style-strata,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: a row of tabs on a hairline, the active one carries a layer ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: 0 1.75rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--tp-border);
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .75rem 0;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      margin-bottom: -1px;
+      background: transparent;
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      color: var(--tp-heading);
+      border-bottom-color: var(--tp-border);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-bottom-color: var(--tp-filament);
+      color: var(--tp-heading);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tp-card__visual {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--tp-radius);
+    background: var(--tp-plate);
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .tp-card__media img {
+    transform: none;
+  }
+
+  /* Print effect: a striped cover that leaves the image from the bottom up, with the nozzle as an orange line */
+  .tp-grid--print .tp-card__visual::before,
+  .tp-grid--print .tp-card__visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tp-grid--print .tp-card__visual::before {
+    background: repeating-linear-gradient(to top, var(--tp-plate) 0 5px, color-mix(in srgb, var(--tp-plate) 82%, #fff) 5px 6px);
+  }
+  .tp-grid--print .tp-card__visual::after {
+    top: auto;
+    height: 3px;
+    background: var(--tp-filament);
+    box-shadow: 0 0 12px 1px var(--tp-filament);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tp-grid--print .tp-card:hover .tp-card__visual::before,
+    .tp-grid--print .tp-card:focus-within .tp-card__visual::before {
+      animation: tp-strata-cover .9s steps(18, end) both;
+    }
+    .tp-grid--print .tp-card:hover .tp-card__visual::after,
+    .tp-grid--print .tp-card:focus-within .tp-card__visual::after {
+      animation: tp-strata-nozzle .9s steps(18, end) both;
+    }
+  }
+  .tp-card__head {
+    padding: 1rem 0 .5rem;
+  }
+  .tp-card__body {
+    padding: 0;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.3125rem;
+    line-height: 1.2;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .3rem !important;
+    font: 500 .8125rem/1.4 var(--tp-mono);
+
+    a {
+      color: var(--tp-accent);
+      font-weight: 500;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: 0 0 .75rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+  }
+
+  /* ---------- Featured articles: two columns, the image beside the parts list ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) {
+    @media (min-width: 960px) {
+      grid-auto-flow: dense;
+
+      > :has(> .tp-card--featured) {
+        grid-column: span 2;
+      }
+      .tp-card--featured:not(.tp-card--no-media) {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        grid-template-rows: auto 1fr;
+        column-gap: 1.5rem;
+        height: 100%;
+
+        .tp-card__visual {
+          grid-row: 1 / 3;
+          grid-column: 1;
+          min-height: 100%;
+        }
+        .tp-card__media {
+          position: absolute;
+          inset: 0;
+          aspect-ratio: auto;
+        }
+        .tp-card__head {
+          grid-column: 2;
+          padding-top: 0;
+        }
+        .tp-card__body {
+          grid-column: 2;
+          align-self: end;
+        }
+        .tp-item-title {
+          font-size: 1.75rem;
+        }
+      }
+    }
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 1) .tp-card__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 1.5rem;
+    padding: .75rem 1.5rem;
+    border: 1px solid var(--tp-heading);
+    border-radius: var(--tp-radius);
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 500;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+@keyframes tp-strata-cover {
+  from { opacity: 1; clip-path: inset(0 0 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 100% 0); }
+}
+@keyframes tp-strata-nozzle {
+  from { opacity: 1; bottom: 0; }
+  99% { opacity: 1; }
+  to { opacity: 0; bottom: 100%; }
+}
+
+/* ---------- Article page: the image on its plate, the parts list beside it ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.02;
+    letter-spacing: -.03em;
+  }
+  .tp-strata-kicker .tp-item-category,
+  .tp-strata-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    font: 500 .875rem/1.4 var(--tp-mono);
+
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-strata-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0;
+    border-top: 2px solid var(--tp-heading);
+  }
+  .tp-strata-body .tp-extrafield__item {
+    display: grid !important;
+    grid-template-columns: auto minmax(1rem, 1fr) auto;
+    align-items: baseline;
+    gap: .5rem;
+    margin: 0 !important;
+    padding: .7rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+
+    &::after {
+      content: "";
+      order: 1;
+      align-self: end;
+      margin-bottom: .35em;
+      border-bottom: 1px dotted var(--tp-muted);
+      opacity: .6;
+    }
+  }
+  .tp-strata-body .tp-extrafield__label {
+    order: 0;
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-strata-body .tp-extrafield__value {
+    order: 2;
+    color: var(--tp-heading);
+    font: 500 1rem/1.4 var(--tp-mono);
+    text-align: end;
+  }
+  .tp-strata-body .tp-item-media :is(img, video, iframe, .image-title) {
+    border-radius: var(--tp-radius);
+    box-shadow: none;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-strata-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: .9375rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: var(--tp-radius);
+      background: transparent;
+      font-family: var(--tp-mono);
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
