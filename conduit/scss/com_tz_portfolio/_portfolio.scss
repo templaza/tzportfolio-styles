@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Conduit: a pipe runs below every image, and its length shows a number
+   from an extra field. The image has one round corner, like an elbow.
+   ========================================================================== */
+
+#portfolio.tp-style-conduit,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: words on one line, the active one sits on a piece of pipe ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-portfolio__controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .tp-pills {
+    gap: 0 1.75rem;
+    margin: 0;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .625rem 0;
+      border: 0;
+      border-bottom: 6px solid transparent;
+      border-radius: 0;
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1.125rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-border);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-conduit-pipe, #cf7a45);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card__visual .tp-card__media,
+  .tp-card > .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    border-start-end-radius: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .tp-card__media img {
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: scale(1.03);
+  }
+  .tp-card__body {
+    padding: .5rem 0 0;
+  }
+  .tp-item-title,
+  .tp-card__body > .title {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.08;
+
+    a { font-weight: inherit; }
+    a:hover,
+    a:focus {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: .18em;
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: .125rem 0 0 !important;
+    font-size: 1rem;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 400;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext,
+  .tp-card__body > .description {
+    margin: .5rem 0 0 !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+  }
+  .tp-item-readmore {
+    margin-top: .75rem;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 1rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: var(--tp-radius-sm);
+    background: transparent;
+    color: var(--tp-heading);
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--bs-body-bg, #fff);
+    }
+  }
+}
+
+/* ---------- Article page: wide image, then the extra fields beside the story ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.75rem, 6vw, 5.25rem);
+    line-height: .95;
+  }
+  .tp-item-media :is(img, video, iframe, .tp-image, .image-title) {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  &.tp-item-page .tp-item-media .tp-image :is(img, .image-title) {
+    width: 100%;
+    max-height: 42rem;
+    border-radius: 0;
+    box-shadow: none;
+    border-start-end-radius: clamp(3rem, 9vw, 8rem);
+    object-fit: cover;
+  }
+  .tp-conduit-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    border-top: .75rem solid var(--tp-conduit-pipe, #cf7a45);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tp-conduit-body .tp-extrafield__item {
+    display: grid !important;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1rem;
+    margin: 0 !important;
+    padding: .75rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+  }
+  .tp-conduit-body .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-conduit-body .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .5rem;
+    font-size: 2rem;
+    line-height: 1.05;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-item-related > .title {
+    margin: 0 0 1.25rem;
+    font-size: 2rem;
+  }
+  .tp-item-related .TzImage :is(a, img) {
+    border-radius: 0;
+    border-start-end-radius: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .tp-item-related .TzTitle {
+    color: var(--tp-heading);
+    font-family: var(--bs-headings-font-family, inherit);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .tp-conduit-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+  }
+}
