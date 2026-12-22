@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Carbon: every card is a carbon paper form. The white sheet has a head with
+   a number, the image and cells with the extra fields. Two copies lie under
+   the sheet and fan out on hover. Featured articles take two columns.
+   ========================================================================== */
+
+#portfolio.tp-style-carbon,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: boxes in one row ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+    margin-bottom: .75rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .55rem 1rem;
+      border: 1px solid var(--tp-rule);
+      border-radius: var(--tp-radius);
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      background: var(--tp-surface);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-heading);
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+
+  /* ---------- Card: the sheet and its two copies ---------- */
+  .tp-card {
+    --off: 5px;
+    overflow: visible;
+    border: 1px solid var(--tp-rule);
+    border-radius: var(--tp-radius);
+    background: var(--tp-sheet);
+    box-shadow:
+      var(--off) var(--off) 0 -1px var(--tp-copy-1), var(--off) var(--off) 0 0 var(--tp-rule),
+      calc(var(--off) * 2) calc(var(--off) * 2) 0 -1px var(--tp-copy-2), calc(var(--off) * 2) calc(var(--off) * 2) 0 0 var(--tp-rule);
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s cubic-bezier(.2, .8, .2, 1);
+
+    &:hover,
+    &:focus-within {
+      --off: 9px;
+      transform: translate(-4px, -4px);
+      box-shadow:
+        var(--off) var(--off) 0 -1px var(--tp-copy-1), var(--off) var(--off) 0 0 var(--tp-rule),
+        calc(var(--off) * 2) calc(var(--off) * 2) 0 -1px var(--tp-copy-2), calc(var(--off) * 2) calc(var(--off) * 2) 0 0 var(--tp-rule);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+  .tp-card__visual {
+    position: relative;
+    border-bottom: 1px solid var(--tp-rule);
+  }
+  .tp-card__visual,
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .tp-card__media img {
+    transform: none;
+  }
+  .tp-card__body {
+    padding: 0;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.3125rem;
+    line-height: 1.2;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-pen);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 !important;
+    font-size: .9375rem;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 400;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: 0 !important;
+    padding: .85rem 1.1rem;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 1.1rem;
+  }
+
+  /* ---------- Featured articles: two columns, the image beside the form ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) {
+    @media (min-width: 960px) {
+      grid-auto-flow: dense;
+
+      > :has(> .tp-card--featured) {
+        display: flex;
+        grid-column: span 2;
+      }
+      // Cards of one row have the same height
+      > * {
+        display: flex;
+      }
+      .tp-card {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+      .tp-card--featured:not(.tp-card--no-media) {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        grid-template-rows: auto 1fr;
+
+        .tp-card__visual {
+          grid-row: 1 / 3;
+          grid-column: 1;
+          border: 0;
+          border-inline-end: 1px solid var(--tp-rule);
+        }
+        .tp-card__media {
+          position: absolute;
+          inset: 0;
+          aspect-ratio: auto;
+        }
+        .tp-card__head,
+        .tp-card__body {
+          grid-column: 2;
+        }
+        .tp-item-title {
+          font-size: 1.625rem;
+        }
+        .tp-facts,
+        .tp-card__body {
+          height: 100%;
+        }
+        .tp-facts {
+          grid-template-columns: 1fr;
+        }
+        .tp-facts__item {
+          grid-column: auto;
+          border-inline-end: 0;
+          border-top: 1px solid var(--tp-border);
+
+          &:first-child {
+            border-top: 0;
+          }
+        }
+        .tp-facts__value {
+          font-size: 1.25rem;
+        }
+      }
+    }
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 2) .tp-card__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 1rem;
+    border: 1px solid var(--tp-rule);
+    border-radius: var(--tp-radius);
+    background: transparent;
+    color: var(--tp-heading);
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+/* ---------- Article page: the image on the left, the filled form on the right ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+  }
+  .tp-carbon-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 12px 12px 0 !important;
+    padding: 0;
+    border: 1px solid var(--tp-rule);
+    border-radius: var(--tp-radius);
+    background: var(--tp-sheet);
+    box-shadow:
+      6px 6px 0 -1px var(--tp-copy-1), 6px 6px 0 0 var(--tp-rule),
+      12px 12px 0 -1px var(--tp-copy-2), 12px 12px 0 0 var(--tp-rule);
+  }
+  .tp-carbon-body .tp-extrafield__item {
+    display: block !important;
+    margin: 0 !important;
+    padding: .7rem 1.1rem .85rem;
+    border: 0;
+    border-top: 1px solid var(--tp-border);
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+  .tp-carbon-body .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-carbon-body .tp-extrafield__value {
+    color: var(--tp-pen);
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+  .tp-carbon-body .tp-item-media :is(img, video, iframe, .image-title) {
+    border-radius: var(--tp-radius);
+    box-shadow: none;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-carbon-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: .9375rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: var(--tp-radius);
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
