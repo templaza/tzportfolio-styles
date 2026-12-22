@@ -1,0 +1,16 @@
+// Design tokens of the Paddock style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own colors with --tp-paddock-tag, --tp-paddock-ink and --tp-paddock-strong.
+#portfolio.tp-style-paddock,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #2f5d1e);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #1c2a1e));
+  --tp-text: var(--bs-body-color, #3d4a3f);
+  --tp-muted: var(--bs-secondary-color, #5f6d61);
+  --tp-border: var(--bs-border-color, #d5dcd3);
+  --tp-surface: var(--bs-tertiary-bg, #f1f6e1);
+  --tp-tag: var(--tp-paddock-tag, #ffd23f);
+  --tp-tag-ink: var(--tp-paddock-ink, #1c2a1e);
+  --tp-strong: var(--tp-paddock-strong, #2f5d1e);
+  --tp-card-ratio: 4 / 5;
+}
