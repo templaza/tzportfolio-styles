@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Paddock: tall images without a frame. The first extra field hangs from the
+   upper edge of the image on an ear tag and swings when the card is hovered.
+   ========================================================================== */
+
+#portfolio.tp-style-paddock,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: a row of boxes that share their borders ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: 0;
+
+    > * {
+      margin: 0 -1.5px -1.5px 0;
+    }
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .7rem 1.15rem;
+      border: 1.5px solid var(--tp-border);
+      border-radius: 0;
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      background: var(--tp-surface);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      position: relative;
+      z-index: 1;
+      border-color: var(--tp-strong);
+      background: var(--tp-strong);
+      color: #fff;
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card,
+  .tp-card:hover {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+  }
+  .tp-card__visual {
+    position: relative;
+  }
+  .tp-card__media {
+    overflow: hidden;
+    margin: 0;
+    border-radius: 0;
+  }
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      display: block;
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      border-radius: 0;
+      object-fit: cover;
+    }
+  }
+
+  /* The ear tag: a neck with a hole at the top, the value below */
+  .tp-card__tag {
+    position: absolute;
+    z-index: 2;
+    top: -10px;
+    right: 1.25rem;
+    min-width: 5.25rem;
+    padding: 2.6rem .9rem .8rem;
+    background: var(--tp-tag);
+    color: var(--tp-tag-ink);
+    font-family: var(--bs-headings-font-family, inherit);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    text-align: center;
+    pointer-events: none;
+    clip-path: polygon(calc(50% - 15px) 0, calc(50% + 15px) 0, calc(50% + 15px) 1.2rem, 100% 1.95rem, 100% 100%, 0 100%, 0 1.95rem, calc(50% - 15px) 1.2rem);
+    transform-origin: 50% 12px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      border-radius: 50%;
+      background: var(--tp-tag-ink);
+    }
+    p {
+      margin: 0;
+    }
+  }
+  .tp-card:hover .tp-card__tag {
+    animation: tp-paddock-swing 1.1s ease-out;
+  }
+
+  .tp-card__body {
+    padding: 1.1rem 0 0;
+  }
+  .tp-card__head {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .tp-item-title,
+  .tp-card__body > .title {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.15;
+
+    a:hover,
+    a:focus {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--tp-tag);
+      text-decoration-thickness: 3px;
+      text-underline-offset: .2em;
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .2rem !important;
+    font-size: 1rem;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 400;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext,
+  .tp-card__body > .description {
+    margin: .5rem 0 0 !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+  }
+
+  /* Facts: label and value read like one line of text */
+  .tp-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem 1.25rem;
+    margin: .5rem 0 0;
+  }
+  .tp-facts__item {
+    display: flex;
+    gap: .35rem;
+  }
+  .tp-facts__label {
+    margin: 0;
+    color: var(--tp-muted);
+    font-weight: 400;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-heading);
+    font-weight: 600;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  /* ---------- Masonry: two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 2) .tp-card__media {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    border: 0;
+    border-radius: 3px;
+    background: var(--tp-strong);
+    color: #fff;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--bs-body-bg, #fff);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tp-card:hover .tp-card__tag {
+      animation: none;
+    }
+  }
+}
+
+@keyframes tp-paddock-swing {
+  20% { transform: rotate(7deg); }
+  45% { transform: rotate(-5deg); }
+  70% { transform: rotate(3deg); }
+}
