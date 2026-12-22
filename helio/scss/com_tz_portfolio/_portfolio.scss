@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Helio: open cards without a frame. The image has round corners, the title
+   and the category share one line and the extra fields are shown as figures.
+   Featured articles take two columns.
+   ========================================================================== */
+
+#portfolio.tp-style-helio,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: text tabs on a line ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .25rem 1.75rem;
+    border-bottom: 1px solid var(--tp-border);
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      margin-bottom: -1px;
+      padding: .65rem 0;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      background: none;
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-bottom-color: var(--tp-sun);
+      color: var(--tp-heading);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card__visual {
+    position: relative;
+  }
+  .tp-card__visual,
+  .tp-card > .tp-card__media {
+    overflow: hidden;
+    border-radius: var(--tp-radius);
+  }
+  .tp-card__media {
+    margin: 0;
+  }
+  .tp-card__body {
+    padding: 1.25rem 0 0;
+  }
+  .tp-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .125rem 1rem;
+  }
+  .tp-item-title,
+  .tp-card__body > .title {
+    margin: 0;
+    font-size: 1.375rem;
+    line-height: 1.25;
+
+    a:hover,
+    a:focus {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--tp-sun);
+      text-decoration-thickness: 2px;
+      text-underline-offset: .25em;
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 !important;
+    font-size: .9375rem;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 400;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext,
+  .tp-card__body > .description {
+    margin: .75rem 0 0 !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+  }
+  .tp-item-readmore {
+    margin-top: .75rem;
+  }
+
+  /* ---------- Featured articles, two columns wide ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) {
+    @media (min-width: 960px) {
+      grid-auto-flow: dense;
+
+      // The image is as tall as the images of the one-column cards in the same row
+      > :has(> .tp-card--featured) {
+        display: flex;
+        grid-column: span 2;
+      }
+      .tp-card--featured {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+
+        .tp-card__visual {
+          flex: 1 0 280px;
+        }
+        .tp-card__media {
+          position: absolute;
+          inset: 0;
+          aspect-ratio: auto;
+        }
+        .tp-card__body {
+          flex: none;
+        }
+      }
+    }
+  }
+
+  /* ---------- Masonry: figures only with smaller figures ---------- */
+  .tp-grid[data-tp-masonry] {
+    .tp-item-title {
+      font-size: 1.1875rem;
+    }
+    .tp-facts__value {
+      font-size: 1.0625rem;
+      white-space: nowrap;
+    }
+    .tp-facts__label {
+      font-size: .8125rem;
+    }
+    .tp-facts__item {
+      padding-inline: .625rem;
+    }
+    // Two shapes, so that the columns interlock
+    > :nth-child(3n + 2) .tp-card__media {
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    border: 0;
+    border-radius: var(--tp-radius-sm);
+    background: var(--tp-sun);
+    color: var(--tp-ink);
+
+    &:hover,
+    &:focus {
+      background: var(--tp-ink);
+      color: #fff;
+    }
+  }
+}
+
+/* ---------- Article page: the text on the left, the facts in a panel on the right ---------- */
+.tp-helio-body .tp-extrafield__list {
+  display: block !important;
+  padding: 1.5rem 1.75rem;
+  border-radius: 1rem;
+  background: var(--tp-surface);
+}
+.tp-helio-body .tp-extrafield__item {
+  justify-content: space-between;
+}
