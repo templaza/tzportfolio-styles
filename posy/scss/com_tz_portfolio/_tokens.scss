@@ -1,0 +1,15 @@
+// Design tokens of the Posy style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own fabrics with --tp-posy-1 ... --tp-posy-5 (color) and --tp-posy-1b ... --tp-posy-5b (second shade).
+#portfolio.tp-style-posy,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #a81f41);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #2b1722));
+  --tp-text: var(--bs-body-color, #4a3541);
+  --tp-muted: var(--bs-secondary-color, #6f5965);
+  --tp-border: var(--bs-border-color, #dccdd4);
+  --tp-surface: var(--bs-tertiary-bg, #fbeeee);
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: 4 / 5;
+}

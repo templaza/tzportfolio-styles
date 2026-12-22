@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Posy: portrait cards for people. Square corners, a large name, a patch in
+   the color of the category and the extra fields as a list.
+   ========================================================================== */
+
+#portfolio.tp-style-posy,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: large buttons in one row, like a strip of fabric ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: 0;
+
+    > * {
+      margin: 0 -1px -1px 0;
+    }
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: flex;
+      align-items: center;
+      min-height: 3.25rem;
+      padding: .5rem 1.25rem;
+      border: 1px solid var(--tp-border);
+      border-radius: 0;
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1.125rem;
+      font-weight: 400;
+      text-decoration: none;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      background: var(--tp-surface);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-heading);
+      background: var(--tp-heading);
+      color: var(--bs-body-bg, #fff);
+      font-weight: 700;
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card__visual {
+    position: relative;
+    overflow: hidden;
+  }
+  .tp-card__media {
+    margin: 0;
+    border-radius: 0;
+  }
+  .tp-card__body {
+    padding: 1.25rem 0 0;
+  }
+  .tp-item-title,
+  .tp-card__body > .title {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.15;
+
+    a {
+      text-decoration: none;
+    }
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+      text-decoration: underline;
+      text-decoration-thickness: .06em;
+      text-underline-offset: .15em;
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: .25rem 0 0 !important;
+    font-size: 1.0625rem;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--tp-heading);
+      text-decoration: underline;
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext,
+  .tp-card__body > .description {
+    margin: .75rem 0 0 !important;
+    color: var(--tp-text);
+    font-size: 1.0625rem;
+  }
+  .tp-item-readmore {
+    margin-top: .75rem;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    min-height: 3.25rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: .25rem;
+    background: none;
+    color: var(--tp-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--bs-body-bg, #fff);
+    }
+  }
+}
+
+/* ---------- Article page: portrait beside the name, the first words and the facts ---------- */
+.tp-item-page .tp-posy-profile {
+  .tp-item-media .tp-image a,
+  .tp-item-media .tp-image > img {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .tp-item-media .tp-image img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .tp-item-title {
+    margin: 0 0 1rem;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .tp-item-title + p,
+  .tpp-item > p {
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    line-height: 1.5;
+  }
+  .tp-extrafield__list {
+    display: block;
+    margin-top: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+    border-radius: 0;
+    background: none;
+  }
+  .tp-extrafield__item {
+    margin: 0 !important;
+    padding: .85rem 0;
+    border: 0;
+    border-top: 1px solid var(--tp-border);
+    font-size: 1.125rem;
+  }
+  .tp-extrafield__label {
+    flex-basis: 34%;
+    font-size: 1em;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-extrafield__value {
+    font-weight: 700;
+  }
+}
+
+/* The story and the tags continue below the name, in the same column */
+.tp-item-page .tp-posy-story {
+  font-size: 1.25rem;
+  line-height: 1.65;
+
+  h2,
+  h3 {
+    margin: 2.25rem 0 .5rem;
+    font-size: 1.875rem;
+    line-height: 1.2;
+  }
+}
+.tp-item-page .tp-posy-info {
+  .tp-row {
+    border: 0 !important;
+  }
+  .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      display: none;
+    }
+    [class^=tag-list] a,
+    .badge {
+      padding: .35rem .8rem;
+      border: 0;
+      border-radius: 0;
+      font-size: 1rem;
+    }
+    /* The link is the label, the badge around it stays empty */
+    .badge {
+      padding: 0;
+      background: none;
+    }
+  }
+}
+@media (min-width: 1200px) {
+  .tp-item-page .tp-posy-story,
+  .tp-item-page .tp-posy-info {
+    margin-inline-start: calc(40% + 28px);
+  }
+}
+.tp-item-page .tp-item-related {
+  > .title {
+    font-size: 1.875rem;
+  }
+  .tp-item-related__item {
+    img,
+    &:hover img {
+      aspect-ratio: 4 / 5;
+      border-radius: 0;
+      box-shadow: none;
+      transform: none;
+    }
+    a {
+      font-size: 1.25rem;
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--tp-accent);
+      text-decoration: underline;
+    }
+  }
+}
