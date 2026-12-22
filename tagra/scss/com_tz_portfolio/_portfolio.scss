@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Tagra: product cards. The image is square, the price hangs on a tag at its
+   lower edge, the badge sits in the corner.
+   ========================================================================== */
+
+#portfolio.tp-style-tagra,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: boxes that touch each other ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-portfolio__controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .tp-pills {
+    gap: .375rem;
+    margin: 0;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .55rem 1rem;
+      border: 1px solid var(--tp-border);
+      border-radius: var(--tp-radius-sm);
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-badge);
+      background: var(--tp-badge);
+      color: var(--tp-badge-text);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card__visual {
+    position: relative;
+  }
+  .tp-card__visual .tp-card__media,
+  .tp-card > .tp-card__media {
+    overflow: hidden;
+    border-radius: var(--tp-radius);
+  }
+  .tp-card__media {
+    margin: 0;
+
+    img {
+      transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: scale(1.03);
+  }
+  .tp-card__body {
+    padding: .875rem 0 0;
+  }
+  .tp-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+  .tp-item-title,
+  .tp-card__body > .title {
+    margin: 0;
+    font-size: 1.1875rem;
+    line-height: 1.3;
+
+    a { font-weight: inherit; }
+    a:hover,
+    a:focus {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: .25em;
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 !important;
+    font-size: .9375rem;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 400;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext,
+  .tp-card__body > .description {
+    margin: .5rem 0 0 !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+  }
+  .tp-item-readmore {
+    margin-top: .75rem;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    border: 0;
+    border-radius: var(--tp-radius-sm);
+    background: var(--tp-badge);
+    color: var(--tp-badge-text);
+
+    &:hover,
+    &:focus {
+      background: var(--tp-badge);
+      color: var(--tp-badge-text);
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+  }
+}
+
+/* ---------- Article page: image on one side, title and data sheet on the other ---------- */
+.tp-item-page .tp-tagra-product {
+  .tp-extrafield__list {
+    display: block;
+    max-width: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    border: 0;
+    border-top: 2px solid var(--tp-heading);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tp-extrafield__item {
+    display: grid;
+    grid-template-columns: minmax(6rem, 2fr) 3fr;
+    gap: 1rem;
+    margin: 0;
+    padding: .625rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+  }
+  .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .tp-image,
+  .tp-image img {
+    width: 100%;
+    border-radius: var(--tp-radius);
+    box-shadow: none;
+  }
+}

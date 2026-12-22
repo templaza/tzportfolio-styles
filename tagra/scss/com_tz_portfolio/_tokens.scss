@@ -1,0 +1,19 @@
+// Design tokens of the Tagra style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set the colors of the tag with --tp-tagra-tag, --tp-tagra-tag-text, --tp-tagra-badge and --tp-tagra-badge-text.
+#portfolio.tp-style-tagra,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #0f5f73);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #16211d));
+  --tp-text: var(--bs-body-color, #3d4a45);
+  --tp-muted: var(--bs-secondary-color, #5f6f68);
+  --tp-border: var(--bs-border-color, #d5ded9);
+  --tp-surface: var(--bs-tertiary-bg, #eef3f0);
+  --tp-tag: var(--tp-tagra-tag, #ffd24a);
+  --tp-tag-text: var(--tp-tagra-tag-text, #16211d);
+  --tp-badge: var(--tp-tagra-badge, #16211d);
+  --tp-badge-text: var(--tp-tagra-badge-text, #fff);
+  --tp-radius: 6px;
+  --tp-radius-sm: 4px;
+  --tp-card-ratio: 1 / 1;
+}
