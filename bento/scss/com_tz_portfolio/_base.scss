@@ -1,0 +1,119 @@
+// Shared by the views of this style: heading font, plain cards and media that fills its frame.
+
+/* ---------- Heading font (style option "Heading Font") ---------- */
+.tp-style-#{$style}:not(.tp-font--site) {
+  --tp-font: #{$style-font};
+}
+
+#portfolio.tp-style-#{$style} {
+  > .page-heading,
+  .tp-item-title,
+  .tp-item-kicker,
+  .tp-portfolio__info,
+  .tp-item-readmore,
+  .tp-pills,
+  .js-view-more {
+    font-family: var(--tp-font, inherit);
+  }
+
+  /* ---------- Plain card: no box, no lift ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card__visual {
+    position: relative;
+    overflow: hidden;
+  }
+  .tp-card__body {
+    padding: 0;
+  }
+  .tp-item-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    a:hover,
+    a:focus {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+  .tp-item-featured {
+    color: var(--tp-accent);
+  }
+  .tp-portfolio__info {
+    margin-bottom: 0 !important;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--tp-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: .01ms !important;
+    }
+  }
+}
+
+.tp-style-#{$style} .tp-item-page {
+  .tp-item-title,
+  .tp-extrafield__label,
+  .tp-item-related > .title,
+  .tp-item-related .TzTitle,
+  .tpp-item-fulltext :is(h2, h3, h4):not(.accordion-header, [class*="tz-"]),
+  .tpp-item-tags,
+  .tpPortfolioLink a,
+  #{$tp-meta-selectors} {
+    font-family: var(--tp-font, inherit);
+  }
+  /* A linked tag is one label, not a label in a label */
+  .tpp-item-tags .badge:has(a) {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .tpp-addon-vote .rating {
+    white-space: nowrap;
+  }
+}
+
+// Pictures fill a frame whose shape is set by the style. Other media (audio, quote...)
+// keep their natural height.
+@mixin tp-fill-media($ratio: null) {
+  .tp-card__media:has(img) {
+    @if $ratio {
+      aspect-ratio: $ratio;
+    } @else {
+      height: 100%;
+    }
+
+    > *,
+    a {
+      display: block;
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+}

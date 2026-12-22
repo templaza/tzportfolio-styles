@@ -1,0 +1,99 @@
+/* Single article: oversized title, facts in a narrow column next to the text. */
+.tp-style-norra .tp-item-page {
+  .tp-item-title {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.5rem, 1.25rem + 5.6vw, 6rem);
+    font-weight: 500;
+    line-height: .98;
+    letter-spacing: -.045em;
+  }
+  .norra-meta .tp-row:has(> *) {
+    margin-bottom: 0;
+    padding: 1rem 0;
+    border-top: 1px solid var(--tp-border);
+    border-bottom: 0;
+  }
+  #{$tp-meta-selectors} {
+    &::before {
+      display: none;
+    }
+    a,
+    a:not([class]) {
+      font-weight: 500;
+    }
+  }
+  .tp-item-media .tp-image a,
+  .tp-item-media .tp-image > img {
+    box-shadow: none;
+  }
+  .norra-body {
+    margin-top: 3rem;
+  }
+  .tp-extrafield__list {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .tp-extrafield__item {
+    margin: 0 !important;
+    border-top: 1px solid var(--tp-border);
+  }
+  .tp-extrafield__label {
+    font-size: .9375rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tpp-item-introtext {
+    margin-top: 0;
+
+    p {
+      font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+      line-height: 1.4;
+      letter-spacing: -.01em;
+    }
+  }
+  .tpPortfolioLink {
+    padding: 0;
+    border-radius: 0;
+
+    a {
+      padding: .75rem 1.5rem;
+      border: 1px solid var(--tp-heading);
+      border-radius: 0;
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1rem;
+    }
+    a:hover,
+    a:focus {
+      background: var(--tp-heading);
+      color: #fff;
+      text-decoration: none;
+    }
+  }
+  .tpp-item-tags {
+    [class^="tag-list"] a,
+    .badge {
+      padding: 0 .25rem 0 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+    [class^="tag-list"] a:hover,
+    [class^="tag-list"] a:focus {
+      background: none;
+      color: var(--tp-accent);
+    }
+  }
+  .tpp-author-about .avatar {
+    border-radius: 0 !important;
+  }
+  .tp-item-related > .title {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: -.03em;
+  }
+}

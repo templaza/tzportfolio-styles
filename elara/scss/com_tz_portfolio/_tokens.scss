@@ -1,0 +1,18 @@
+// Design tokens of the Elara style.
+$style: 'elara';
+$style-font: '"Newsreader", "Iowan Old Style", Georgia, serif';
+
+#portfolio.tp-style-elara,
+.tp-style-elara .tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-style-accent, #8a2442);
+  --tp-accent-soft: #f8eef1;
+  --tp-heading: #24161c;
+  --tp-text: #4b3f44;
+  --tp-muted: #75676d;
+  --tp-border: #e3dbde;
+  --tp-surface: #f7f4f5;
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: auto;
+}

@@ -1,0 +1,18 @@
+// Design tokens of the Bento style.
+$style: 'bento';
+$style-font: '"Manrope", "Segoe UI", system-ui, sans-serif';
+
+#portfolio.tp-style-bento,
+.tp-style-bento .tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-style-accent, #e4472a);
+  --tp-accent-soft: #fdeeea;
+  --tp-heading: #14181f;
+  --tp-text: #434a56;
+  --tp-muted: #646c79;
+  --tp-border: #dfe3e8;
+  --tp-surface: #eef1f4;
+  --tp-radius: 28px;
+  --tp-radius-sm: 18px;
+  --tp-card-ratio: auto;
+}

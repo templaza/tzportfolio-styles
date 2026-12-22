@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Riso: posters printed in two colours. Every picture becomes a duotone in the
+   ink and paper of its card; four pairs are used in turn. On hover the picture
+   gets its own colours back.
+   ========================================================================== */
+
+$tp-shown: ':not([hidden])';
+
+#portfolio.tp-style-riso {
+
+  > .page-heading {
+    font-weight: 800;
+    letter-spacing: -.04em;
+  }
+
+  /* ---------- Filter: printed labels ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-portfolio__controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .75rem 2rem;
+  }
+  .js-tp-filter + .js-tp-sort {
+    margin-top: 0;
+  }
+  .tp-pills {
+    gap: 6px;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus {
+      padding: .45rem .9rem;
+      border: 0;
+      border-radius: 0;
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      background: var(--tp-border);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: var(--tp-heading);
+      color: #fff;
+    }
+  }
+
+  /* ---------- Poster ---------- */
+  .tp-portfolio__grid {
+    margin-top: 24px;
+  }
+  .tp-portfolio__grid:not([class*="tp-gap-"]) {
+    --tp-gap: 16px;
+  }
+  @for $i from 1 through 4 {
+    .tp-portfolio__grid > :nth-child(4n + #{$i} of #{$tp-shown}) {
+      @include riso-print($i);
+    }
+  }
+  .tp-card {
+    background: var(--riso-paper);
+    color: var(--riso-ink);
+  }
+  .tp-card__visual:has(img) {
+    @include riso-duotone;
+  }
+  .tp-card__media {
+    background: none;
+
+    img {
+      transition: filter .35s ease;
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+  &.tp-riso--reveal .tp-card:is(:hover, :focus-within) .tp-card__visual {
+    &::before,
+    &::after {
+      opacity: 0;
+    }
+    img {
+      filter: none;
+    }
+  }
+  .tp-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: flex-start;
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+  .tp-item-title {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+
+    a:hover,
+    a:focus {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: .09em;
+      text-underline-offset: .12em;
+    }
+  }
+  .tp-item-kicker,
+  .tp-portfolio__info,
+  .tp-item-introtext {
+    color: inherit;
+  }
+  .tp-item-kicker {
+    margin-bottom: .5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .tp-item-featured {
+    color: inherit;
+  }
+  .tp-portfolio__info {
+    margin-top: .75rem;
+    font-size: .9375rem;
+
+    > :not(.tp-item-hit) .tp-icon {
+      display: none;
+    }
+    a {
+      color: inherit;
+    }
+  }
+  .tp-item-introtext {
+    margin: .875rem 0 0 !important;
+  }
+  .tp-extrafield__list {
+    --tp-border: currentColor;
+    --tp-heading: currentColor;
+    --tp-muted: currentColor;
+    width: 100%;
+    margin: 1rem 0 0 !important;
+  }
+  .tp-extrafield__value li {
+    background: none;
+  }
+  .tp-item-readmore {
+    margin-top: 1.25rem;
+    color: inherit;
+    font-weight: 700;
+  }
+  .tp-item-readmore:hover,
+  .tp-item-readmore:focus {
+    color: inherit;
+    text-decoration: underline;
+  }
+  a:focus-visible {
+    outline-color: currentColor;
+  }
+
+  .js-view-more {
+    border: 0;
+    border-radius: 0;
+    background: var(--tp-heading);
+    color: #fff;
+    font-weight: 700;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-accent);
+    }
+  }
+}

@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Norra: the projects as an index. One line per project: number, large title,
+   category and date. The picture follows the pointer over the line; on touch
+   screens it is a thumbnail in the line.
+   ========================================================================== */
+
+#portfolio.tp-style-norra {
+
+  > .page-heading {
+    font-weight: 500;
+    letter-spacing: -.03em;
+  }
+
+  /* ---------- Filter: plain words ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-portfolio__controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem 2rem;
+  }
+  .js-tp-filter + .js-tp-sort {
+    margin-top: 0;
+  }
+  .tp-pills {
+    gap: .25rem 1.5rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus {
+      padding: .4rem 0;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: none;
+      color: var(--tp-muted);
+      font-size: 1rem;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-bottom-color: var(--tp-accent);
+      background: none;
+      color: var(--tp-heading);
+    }
+  }
+
+  /* ---------- Index ---------- */
+  .tp-portfolio__grid {
+    --tp-cols: 1;
+    --tp-gap: 0px;
+    margin-top: 32px;
+    border-bottom: 1px solid var(--tp-border);
+    counter-reset: tp-item;
+
+    > * {
+      border-top: 1px solid var(--tp-border);
+      counter-increment: tp-item;
+    }
+  }
+  .tp-card {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) 88px;
+    column-gap: .75rem;
+    align-items: center;
+    height: auto;
+    padding: 1.25rem 0;
+
+    &::before {
+      align-self: start;
+      padding-top: .45em;
+      color: var(--tp-muted);
+      content: counter(tp-item, decimal-leading-zero);
+      font-family: var(--tp-font, inherit);
+      font-size: .875rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      transition: color .2s ease;
+    }
+  }
+  .tp-card__visual {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .tp-card__body {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .tp-card--no-media .tp-card__body {
+    grid-column: 2 / -1;
+  }
+  @include tp-fill-media(4 / 3);
+
+  .tp-item-title {
+    margin: 0;
+    font-size: clamp(1.5rem, 1rem + 2.6vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+  }
+  /* The title link covers the line */
+  .tp-item-title a::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+  }
+  .tp-item-title a:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 2px solid var(--tp-accent);
+    }
+  }
+  .tp-item-title a:hover,
+  .tp-item-title a:focus,
+  .tp-card:hover .tp-item-title a {
+    color: var(--tp-accent);
+  }
+  .tp-card:hover::before {
+    color: var(--tp-accent);
+  }
+  .tp-item-title a {
+    transition: color .2s ease;
+  }
+  .tp-item-kicker,
+  .tp-portfolio__info {
+    margin-top: .375rem;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    line-height: 1.4;
+
+    a {
+      position: relative;
+      z-index: 2;
+      color: inherit;
+      font-weight: 400;
+    }
+    > :not(.tp-item-hit) .tp-icon {
+      display: none;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .tp-card {
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      column-gap: 1.5rem;
+      align-items: baseline;
+      padding: 1.5rem 0;
+
+      &::before {
+        align-self: baseline;
+        padding-top: 0;
+      }
+    }
+    .tp-card__body,
+    .tp-card--no-media .tp-card__body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 11rem 10rem;
+      grid-column: 2;
+      column-gap: 1.5rem;
+      align-items: baseline;
+
+      > * {
+        grid-column: 1;
+      }
+      > .tp-item-title {
+        grid-row: 1;
+      }
+      > .tp-item-kicker {
+        flex-direction: column;
+        grid-row: 1;
+        grid-column: 2;
+        margin: 0;
+      }
+      > .tp-portfolio__info {
+        flex-direction: column;
+        grid-row: 1;
+        grid-column: 3;
+        align-items: flex-end;
+        margin: 0;
+        text-align: right;
+
+        .TzVote {
+          justify-content: flex-end;
+        }
+      }
+    }
+  }
+
+  /* With a mouse, the picture floats over the list instead of taking room in the line */
+  @media (min-width: 960px) and (hover: hover) {
+    .tp-card__visual {
+      position: absolute;
+      z-index: 5;
+      grid-row: auto;
+      grid-column: auto;
+      top: 50%;
+      left: 40%;
+      width: clamp(260px, 26vw, 380px);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(calc(var(--tp-x, 0) * 1px), calc(-50% + var(--tp-y, 0) * 1px)) scale(.94);
+      transition: opacity .2s ease, transform .45s cubic-bezier(.2, .7, .2, 1);
+      visibility: hidden;
+    }
+    .tp-card:hover .tp-card__visual,
+    .tp-card:has(:focus-visible) .tp-card__visual {
+      opacity: 1;
+      transform: translate(calc(var(--tp-x, 0) * 1px), calc(-50% + var(--tp-y, 0) * 1px));
+      visibility: visible;
+    }
+    .tp-card:hover .tp-card__media img {
+      transform: none;
+    }
+    /* The other lines step back */
+    .tp-portfolio__grid:has(.tp-card:hover) .tp-card:not(:hover) .tp-card__body {
+      opacity: .4;
+    }
+    .tp-card__body {
+      transition: opacity .2s ease;
+    }
+  }
+
+  .js-view-more {
+    border-radius: 0;
+    border-color: var(--tp-heading);
+    font-weight: 500;
+  }
+}
