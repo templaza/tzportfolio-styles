@@ -89,8 +89,9 @@
         reel.tabIndex = 0;
         reel.setAttribute('role', 'region');
         reel.setAttribute('aria-label', bar.getAttribute('data-label'));
-        reel.classList.add('tp-reel--ready');
+        // Mark the current frame first, so that it does not fade in from the dark
         update();
+        reel.classList.add('tp-reel--ready');
     }
 
     function start() {

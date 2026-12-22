@@ -58,6 +58,10 @@ $tp-shown: ':not([hidden])';
   .tp-portfolio__grid:not([class*="tp-gap-"]) {
     --tp-gap: 16px;
   }
+  /* Posters in a row have pictures of one height; masonry keeps the shape of each picture */
+  .tp-portfolio__grid:not([data-tp-masonry]) .tp-card__media img {
+    aspect-ratio: 1;
+  }
   @for $i from 1 through 4 {
     .tp-portfolio__grid > :nth-child(4n + #{$i} of #{$tp-shown}) {
       @include riso-print($i);
@@ -72,6 +76,8 @@ $tp-shown: ':not([hidden])';
   }
   .tp-card__media {
     background: none;
+
+    --tp-heading: currentColor;
 
     img {
       transition: filter .35s ease;

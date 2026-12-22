@@ -221,6 +221,13 @@ $tp-shown: ':not([hidden])';
     .tp-item-title {
       font-size: .9375rem;
     }
+    .tp-card__media:not(:has(img, iframe, video)) {
+      padding: .875rem;
+
+      .introtext {
+        display: none;
+      }
+    }
     .tp-item-kicker,
     .tp-portfolio__info {
       font-size: .75rem;

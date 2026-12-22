@@ -95,6 +95,14 @@
   .tp-card--no-media .tp-card__body {
     grid-column: 2 / -1;
   }
+  /* The index shows pictures only; links, quotes and audio are for the project page */
+  .tp-card__visual:not(:has(img)) {
+    display: none;
+
+    + .tp-card__body {
+      grid-column: 2 / -1;
+    }
+  }
   @include tp-fill-media(4 / 3);
 
   .tp-item-title {
