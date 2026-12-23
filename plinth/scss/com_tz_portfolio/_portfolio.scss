@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Plinth: every article is an object in a museum. It stands on a plinth in
+   front of a painted wall, the text is the label beside it.
+   ========================================================================== */
+
+#portfolio.tp-style-plinth,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: a row of labels ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      padding: .35rem 1.1rem;
+      border: 1px solid var(--tp-heading);
+      border-radius: 0;
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      background: var(--tp-surface);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: var(--tp-heading);
+      color: var(--bs-body-bg, #fff);
+    }
+  }
+
+  /* ---------- Grid: one long wall ---------- */
+  .tp-grid > * {
+    display: flex;
+  }
+  .tp-grid[data-tp-masonry] > * {
+    display: block;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    border: 1.5px solid var(--tp-heading);
+    border-radius: 0;
+    background: var(--tp-heading);
+    color: var(--bs-body-bg, #fff);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      border-color: var(--tp-mark);
+      background: var(--tp-mark);
+      color: #fff;
+    }
+  }
+}
