@@ -1,0 +1,18 @@
+// Design tokens of the Monocle style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-monocle-* properties.
+#portfolio.tp-style-monocle,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-monocle-accent, var(--bs-link-color, #d0202a));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #0b1214));
+  --tp-text: var(--bs-body-color, #344044);
+  --tp-muted: var(--bs-secondary-color, #55646a);
+  --tp-border: var(--bs-border-color, #c9d4d7);
+  --tp-surface: var(--bs-tertiary-bg, #ebf1f3);
+  --tp-sheet: var(--tp-monocle-sheet, var(--bs-body-bg, #fff));
+  // The rim and the shape of a pantos lens: flat on top, round below
+  --tp-rim: var(--tp-monocle-rim, var(--tp-heading));
+  --tp-rim-width: 2.5px;
+  --tp-lens: 48% 48% 50% 50% / 40% 40% 60% 60%;
+  --tp-card-ratio: 6 / 5;
+}

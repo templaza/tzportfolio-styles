@@ -1,0 +1,97 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-monocle,
+.tz_portfolio[id^="TzContent"] {
+
+  /* Style option "Image Ratio": every image has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  /* Magnifier */
+  .tp-monocle {
+    position: absolute;
+    z-index: 2;
+    width: 9.5rem;
+    height: 9.5rem;
+    margin: -4.75rem 0 0 -4.75rem;
+    border: var(--tp-rim-width) solid var(--tp-rim);
+    border-radius: 50%;
+    background-color: var(--tp-surface);
+    background-repeat: no-repeat;
+    box-shadow: 0 0 0 5px var(--tp-sheet), 0 0 0 calc(5px + var(--tp-rim-width)) var(--tp-rim);
+    pointer-events: none;
+  }
+
+  /* Scale: a dimension line under the image, as long as the thing is wide */
+  .tp-scale {
+    position: relative;
+    width: calc(min(1, var(--tp-mm) / var(--tp-mm-max, var(--tp-mm))) * 100%);
+    margin: 0;
+    padding-top: .9rem;
+    color: var(--tp-heading);
+    font-size: .9375rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    text-align: center;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 11px;
+      border-inline: 2px solid var(--tp-accent);
+      background: linear-gradient(var(--tp-accent), var(--tp-accent)) center / 100% 2px no-repeat;
+    }
+  }
+
+  /* Facts: one quiet line for each */
+  .tp-facts {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+  .tp-facts__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding: .45rem 0;
+    border-top: 1px solid var(--tp-border);
+  }
+  .tp-facts__label {
+    margin: 0;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-heading);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+
+    p {
+      margin: 0;
+    }
+    a {
+      position: relative;
+      z-index: 2;
+    }
+  }
+}
