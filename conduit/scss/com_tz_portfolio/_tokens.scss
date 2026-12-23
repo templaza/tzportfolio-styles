@@ -1,0 +1,22 @@
+// Design tokens of the Conduit style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set the colors of the pipe with --tp-conduit-pipe, --tp-conduit-light and --tp-conduit-shade,
+// also per category: every card has the class "tp-cat-{category id}".
+#portfolio.tp-style-conduit,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #1f5f99);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #10273a));
+  --tp-text: var(--bs-body-color, #3f5465);
+  --tp-muted: var(--bs-secondary-color, #5b7182);
+  --tp-border: var(--bs-border-color, #cbd8e1);
+  --tp-surface: var(--bs-tertiary-bg, #eaf1f6);
+  --tp-radius: 0;
+  --tp-radius-sm: 2rem;
+  --tp-card-ratio: 4 / 3;
+}
+#portfolio.tp-style-conduit .tp-card,
+.tz_portfolio[id^="TzContent"] .tp-card {
+  --tp-pipe-color: var(--tp-conduit-pipe, #cf7a45);
+  --tp-pipe-light: var(--tp-conduit-light, #f3b48d);
+  --tp-pipe-shade: var(--tp-conduit-shade, #a2562a);
+}
