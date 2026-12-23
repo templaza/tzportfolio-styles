@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Vigil: below every picture lies a horizon with half a sun on it. One extra
+   field, the time of day, decides where it stands. Nothing moves on its own;
+   on hover or focus the sun rises a little.
+   ========================================================================== */
+
+#portfolio.tp-style-vigil,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: words on a line ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .25rem 1.75rem;
+    margin-bottom: 2.5rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .6rem 0;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: var(--tp-muted);
+      font-size: 1.125rem;
+      font-weight: 400;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-border);
+      color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-heading);
+      color: var(--tp-heading);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .tp-card__media img {
+    transform: none;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tp-horizon__sun {
+      transition: height .9s ease, top .9s ease, border-radius .9s ease;
+    }
+    .tp-card:hover .tp-horizon:not(.tp-horizon--night) .tp-horizon__sun,
+    .tp-card:focus-within .tp-horizon:not(.tp-horizon--night) .tp-horizon__sun {
+      top: calc(1.75rem - 20px);
+      height: 20px;
+      border-radius: 13px 13px 7px 7px;
+    }
+  }
+  .tp-card__head {
+    padding: .5rem 0 0;
+  }
+  /* Room for the button of the Shortlist add-on, which sits in the corner of the card */
+  .tp-card--no-media:has(.tz-shortlist--card) {
+    .tp-card__head {
+      padding-inline-end: 52px;
+    }
+    .tp-horizon {
+      margin-inline-end: 52px;
+    }
+  }
+  .tp-card__body {
+    padding: 0;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .2rem !important;
+    font-size: 1rem;
+
+    a {
+      color: var(--tp-accent);
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: .4rem 0 0 !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+  }
+
+  /* ---------- Featured articles: two columns wide, as high as their neighbours ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) {
+    @media (min-width: 960px) {
+      grid-auto-flow: dense;
+
+      > :has(> .tp-card--featured:not(.tp-card--no-media)) {
+        grid-column: span 2;
+      }
+      .tp-card--featured:not(.tp-card--no-media) {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+
+        .tp-card__visual {
+          flex: 1 1 auto;
+        }
+        .tp-card__media {
+          position: relative;
+          aspect-ratio: auto;
+          min-height: 24rem;
+
+          > * {
+            position: absolute;
+            inset: 0;
+          }
+        }
+      }
+    }
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 1) .tp-card__media {
+    aspect-ratio: 1;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 1.5rem;
+    padding: .75rem 1.5rem;
+    border: 1px solid var(--tp-heading);
+    border-radius: var(--tp-radius);
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 500;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+/* ---------- Article page: the picture and its figures share one horizon ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -.01em;
+  }
+  .tp-vigil-kicker .tp-row,
+  .tp-row.tp-vigil-kicker {
+    border: 0 !important;
+  }
+  .tp-vigil-kicker .tp-item-category,
+  .tp-vigil-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    font-size: 0;
+
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a {
+      color: var(--tp-accent);
+      font-size: 1.0625rem;
+    }
+  }
+  /* Upright pictures do not push the text off the screen */
+  .tp-vigil-body .tp-item-media img {
+    width: 100%;
+    max-height: min(80vh, 46rem);
+    object-fit: cover;
+  }
+  .tp-vigil-body .tp-item-media :is(img, video, iframe, .image-title) {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .tp-vigil-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--tp-horizon);
+    background: none;
+  }
+  .tp-vigil-body .tp-extrafield__item {
+    display: flex !important;
+    flex-direction: column;
+    margin: 0 !important;
+    padding: .9rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+  }
+  .tp-vigil-body :is(.tp-extrafield__label, .tp-extrafield__value) {
+    flex: none;
+    width: auto;
+    max-width: none;
+  }
+  .tp-vigil-body .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-vigil-body .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: start;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.875rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-vigil-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: 0;
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
