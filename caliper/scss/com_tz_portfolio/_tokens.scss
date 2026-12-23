@@ -1,0 +1,21 @@
+// Design tokens of the Caliper style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-caliper-* properties.
+#portfolio.tp-style-caliper,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-caliper-accent, var(--bs-link-color, #43573a));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #12140f));
+  --tp-text: var(--bs-body-color, #42483c);
+  --tp-muted: var(--bs-secondary-color, #636b5c);
+  --tp-border: var(--bs-border-color, #cfd6c8);
+  --tp-surface: var(--bs-tertiary-bg, #eef1ea);
+  --tp-sheet: var(--tp-caliper-sheet, var(--bs-body-bg, #fff));
+  --tp-steel: var(--tp-caliper-steel, #dfe4da);
+  --tp-steel-ink: var(--tp-caliper-steel-ink, #12140f);
+  --tp-slide: var(--tp-caliper-slide, #f5e37a);
+  --tp-slide-ink: var(--tp-caliper-slide-ink, #12140f);
+  --tp-figures: var(--tp-caliper-figures, inherit);
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: 4 / 3;
+}

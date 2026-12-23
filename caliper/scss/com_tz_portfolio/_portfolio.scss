@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Caliper: every card is measured. The scale of a caliper lies under the
+   image, its jaw stands at the size of the part. On hover the jaw opens and
+   closes on the size again. Featured articles take two columns.
+   ========================================================================== */
+
+#portfolio.tp-style-caliper,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: joined switches, the active one is filled ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: 0;
+    margin-bottom: 2rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      margin: 0 -2px -2px 0;
+      padding: .6rem 1.1rem;
+      border: 2px solid var(--tp-heading);
+      border-radius: 0;
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      background: var(--tp-surface);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tp-card__visual {
+    position: relative;
+    overflow: hidden;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .tp-card__media img {
+    transform: none;
+  }
+  .tp-card__head {
+    padding: 1.1rem 0 .25rem;
+  }
+  .tp-card__body {
+    padding: 0;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.375rem;
+    line-height: 1.2;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .25rem !important;
+    font-size: .9375rem;
+
+    a {
+      color: var(--tp-accent);
+      font-weight: 500;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: 0 0 .5rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+  }
+
+  /* ---------- Featured articles: two columns wide, the same height as their neighbours ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) {
+    @media (min-width: 960px) {
+      grid-auto-flow: dense;
+
+      > :has(> .tp-card--featured) {
+        grid-column: span 2;
+      }
+      .tp-card--featured .tp-card__media {
+        aspect-ratio: 8.4 / 3;
+      }
+      .tp-card--featured .tp-facts {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 1) .tp-card__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 1.5rem;
+    padding: .7rem 1.5rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: 0;
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+/* ---------- Article page: a wide image, the data as a row of figures ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -.03em;
+  }
+  .tp-caliper-kicker .tp-item-category,
+  .tp-caliper-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a {
+      color: var(--tp-accent);
+      font-weight: 500;
+    }
+  }
+  .tp-caliper-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: 14px 0 0;
+    border: 0;
+    // The scale of the caliper closes the list at the top
+    background:
+      repeating-linear-gradient(90deg, var(--tp-heading) 0 1px, transparent 1px 40px) 0 0 / 100% 14px no-repeat,
+      repeating-linear-gradient(90deg, var(--tp-heading) 0 1px, transparent 1px 8px) 0 0 / 100% 8px no-repeat;
+  }
+  .tp-caliper-body .tp-extrafield__item {
+    display: grid !important;
+    grid-template-columns: 2fr 3fr;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0 !important;
+    padding: .75rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+  }
+  .tp-caliper-body .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-caliper-body .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-family: var(--tp-figures);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: start;
+  }
+  .tp-caliper-body .tp-item-media :is(img, video, iframe, .image-title) {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-caliper-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: 0;
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
