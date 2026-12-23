@@ -1,0 +1,18 @@
+// Design tokens of the Vigil style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-vigil-* properties.
+#portfolio.tp-style-vigil,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-vigil-accent, var(--bs-link-color, #7a4a2a));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #1f2a24));
+  --tp-text: var(--bs-body-color, #444a45);
+  --tp-muted: var(--bs-secondary-color, #666c67);
+  --tp-border: var(--bs-border-color, #d9d4c8);
+  --tp-surface: var(--bs-tertiary-bg, #f1ece2);
+  --tp-sheet: var(--tp-vigil-sheet, var(--bs-body-bg, #fff));
+  --tp-sun-color: var(--tp-vigil-sun, #c98a2b);
+  --tp-horizon: var(--tp-vigil-line, var(--tp-muted));
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: 5 / 4;
+}
