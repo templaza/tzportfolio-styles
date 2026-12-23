@@ -1,0 +1,165 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-cassette,
+.tz_portfolio[id^="TzContent"] {
+  @include tp-stripes;
+
+  /* Style option "Image Ratio": every image has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  /* The box: a striped spine on the left, the cover on the right */
+  .tp-card__visual {
+    position: relative;
+    padding-inline-start: var(--tp-spine);
+  }
+  .tp-tape__spine {
+    position: absolute;
+    z-index: 2;
+    inset: 0 auto 0 0;
+    width: var(--tp-spine);
+    border-radius: var(--tp-radius) 0 0 var(--tp-radius);
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, .3), transparent 3px calc(100% - 3px), rgba(0, 0, 0, .4)),
+      var(--tp-stripes);
+  }
+  .tp-card__media {
+    position: relative;
+    z-index: 1;
+    border-radius: 0 var(--tp-radius) var(--tp-radius) 0;
+  }
+
+  /* Style option "Tape in the Box" */
+  .tp-tape__shell {
+    display: none;
+  }
+  .tp-grid--tape .tp-card__visual {
+    margin-top: var(--tp-peek);
+  }
+  .tp-grid--tape .tp-tape__shell {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    inset: calc(var(--tp-peek) * -1) 5% auto calc(var(--tp-spine) + 1%);
+    height: 72px;
+    border-radius: 8px 8px 0 0;
+    background: var(--tp-shell);
+    transition: transform .35s cubic-bezier(.3, 1.2, .5, 1);
+
+    // The paper label, and two reels behind it
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 9px 5% 0;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(var(--tp-paper) 0 13px, var(--tp-a) 13px 19px, var(--tp-b) 19px 25px, var(--tp-c) 25px 31px, var(--tp-paper) 31px);
+    }
+    i {
+      position: absolute;
+      top: 44px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--tp-ink);
+
+      &:first-child { left: 30%; }
+      &:last-child { right: 30%; }
+    }
+  }
+  .tp-tape:hover .tp-tape__shell,
+  .tp-tape:focus-within .tp-tape__shell {
+    transform: translateY(-14px);
+  }
+
+  /* Play key on the cover */
+  .tp-tape__key {
+    position: absolute;
+    z-index: 3;
+    left: calc(var(--tp-spine) + .75rem);
+    bottom: .75rem;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 48px;
+    padding: 0 0 4px;
+    border: 0;
+    border-radius: var(--tp-radius-sm);
+    background: var(--tp-paper);
+    color: var(--tp-ink);
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .25);
+    cursor: pointer;
+
+    span {
+      width: 14px;
+      height: 16px;
+      background: currentColor;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+    &:hover {
+      background: #fff;
+    }
+    &:focus-visible {
+      outline: 3px solid var(--tp-ink);
+      outline-offset: -6px;
+    }
+    &[aria-pressed="true"] {
+      background: var(--tp-b);
+      box-shadow: inset 0 3px 0 rgba(0, 0, 0, .25);
+
+      span {
+        clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%);
+      }
+    }
+  }
+  // The button of the Shortlist add-on belongs to the cover, not to the tape above it
+  .tp-grid--tape .tp-card:not(.tp-card--no-media) .tz-shortlist--card {
+    top: calc(var(--tp-peek) + .5rem);
+  }
+  // Without a cover the button takes the corner and the title leaves room for it
+  .tp-card--no-media:has(.tz-shortlist--card) .tp-card__head {
+    padding-inline-end: 3.5rem;
+  }
+
+  /* Facts: values in the mono type of an inlay card */
+  .tp-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem 1.25rem;
+    margin: 0;
+  }
+  .tp-facts__item {
+    display: flex;
+    gap: .45rem;
+    align-items: baseline;
+  }
+  .tp-facts__label {
+    margin: 0;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-heading);
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.7;
+
+    p {
+      margin: 0;
+    }
+  }
+}
