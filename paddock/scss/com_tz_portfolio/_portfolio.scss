@@ -80,6 +80,11 @@
     }
   }
 
+  // The Shortlist add-on puts its button in the corner of the ear tag: move it to the other side
+  .tz-shortlist--card {
+    inset-inline: .75rem auto;
+  }
+
   /* The ear tag: a neck with a hole at the top, the value below */
   .tp-card__tag {
     position: absolute;

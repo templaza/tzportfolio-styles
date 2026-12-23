@@ -40,7 +40,10 @@ if($items = $this -> items){
     // Style options; the defaults apply until the layout is saved in the admin.
     $tplParams      = clone $style -> params;
     foreach(array('ratio' => '1:1', 'price' => 1, 'compare' => 2, 'badge' => 3, 'facts' => 2) as $name => $value){
-        $tplParams -> def($name, $value);
+        // An option saved empty stays empty, def() would put the default back
+        if(!$tplParams -> exists($name)){
+            $tplParams -> set($name, $value);
+        }
     }
     $enable_masonry = $pparams -> get('enable_masonry', 1);
     $date_format    = $tplParams -> get('date_format', 'l, d F Y H:i');
@@ -114,6 +117,10 @@ echo $enable_masonry?' data-tp-masonry="'.($pparams -> get('masonry_layout', 'pa
         foreach(!empty($item -> extrafields) ? array_values($item -> extrafields) : array() as $field){
             $position   = $fieldOrder[$field -> id] ?? 0;
             $place      = array_search($position, $places, true);
+            // Text cannot be an old price: it follows with the facts instead of being struck through.
+            if($place === 'compare' && !preg_match('/\d/', strip_tags((string) $field -> getListing()))){
+                $place  = false;
+            }
             if($place !== false){
                 $placed[$place] = $field;
             }else{

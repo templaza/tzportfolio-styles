@@ -33,6 +33,10 @@
       grid-column: 1 / -1;
     }
   }
+  // The Shortlist add-on puts its button in the corner of the head: keep that corner free
+  .tp-card:has(> .tz-shortlist--card) .tp-card__head {
+    padding-inline-end: 4rem;
+  }
   .tp-card__no {
     color: var(--tp-number);
     font-size: .9375rem;

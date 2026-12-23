@@ -69,6 +69,11 @@
     margin-top: 0;
   }
 
+  // The Shortlist add-on puts its button in the corner of the badge: move it to the other side
+  .tz-shortlist--card {
+    inset-inline: .75rem auto;
+  }
+
   .tp-badge {
     position: absolute;
     z-index: 2;
