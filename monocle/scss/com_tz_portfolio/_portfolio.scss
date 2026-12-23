@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Monocle: every image sits in a rim in the shape of a lens. A magnifier
+   follows the pointer, and the width of the thing is drawn as a scale.
+   ========================================================================== */
+
+#portfolio.tp-style-monocle,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: words, the active one is ringed like a letter that was read ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .25rem;
+    margin-bottom: 2.25rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .5rem 1.25rem;
+      border: var(--tp-rim-width) solid transparent;
+      border-radius: 50rem;
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-border);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-rim);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tp-card__visual {
+    position: relative;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border: var(--tp-rim-width) solid var(--tp-rim);
+    border-radius: var(--tp-lens);
+    background: var(--tp-surface);
+    transition: border-color .2s;
+
+    img {
+      transform: none;
+    }
+  }
+  .tp-card:hover .tp-card__media {
+    border-color: var(--tp-accent);
+  }
+  // While the magnifier is open the image behind it steps back
+  .tp-card__media img {
+    transition: filter .25s;
+  }
+  .tp-card.is-magnified .tp-card__media img {
+    filter: blur(2px);
+  }
+  .tp-card__head {
+    display: block;
+    padding: 1.1rem 0 0;
+  }
+  .tp-card__kind {
+    margin: 0 0 .15rem;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    line-height: 1.5;
+
+    a {
+      position: relative;
+      z-index: 2;
+      color: inherit;
+      text-decoration: none;
+    }
+    a:hover,
+    a:focus {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.375rem;
+    line-height: 1.3;
+
+    a,
+    a:hover {
+      color: var(--tp-heading);
+    }
+    a {
+      text-decoration: none;
+    }
+    // The whole card leads to the article, links inside stay on top of it
+    a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+  }
+  .tp-card:hover .tp-item-title a,
+  .tp-item-title a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--tp-accent);
+    text-underline-offset: .22em;
+  }
+  .tp-card:has(.tp-item-title a:focus-visible) {
+    outline: 3px solid var(--tp-accent);
+    outline-offset: 6px;
+    border-radius: 4px;
+
+    a:focus-visible {
+      outline: 0;
+    }
+  }
+  .tp-portfolio__info {
+    position: relative;
+    z-index: 2;
+    margin: .5rem 0 0;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+
+    a {
+      color: inherit;
+    }
+  }
+  .tp-card__edit,
+  .tz-shortlist--card,
+  .tp-item-readmore {
+    z-index: 3;
+  }
+  // Without an image the button of the Shortlist add-on would sit on the title
+  .tp-card--no-media:has(> .tz-shortlist--card) .tp-card__head {
+    padding-inline-end: 3.5rem;
+  }
+  .tp-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .9rem;
+    padding: .5rem 0 0;
+  }
+  .tp-item-introtext {
+    color: var(--tp-text);
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+  .tp-item-readmore {
+    position: relative;
+    align-self: flex-start;
+    margin-top: auto;
+    color: var(--tp-heading);
+    font-weight: 600;
+    text-underline-offset: .22em;
+  }
+  .tp-grid {
+    row-gap: 3rem;
+  }
+}
+
+/* ---------- Single article: the image in the same rim, the facts beside it ---------- */
+.tp-item-page {
+  .tp-monocle-kicker .tp-item-category,
+  .tp-monocle-kicker .tpp-item-category {
+    color: var(--tp-muted);
+
+    a {
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+    .tp-icon {
+      display: none;
+    }
+  }
+  .tp-monocle-body .tp-item-media .tp-image a,
+  .tp-monocle-body .tp-item-media .tp-image > img {
+    overflow: visible;
+    border-radius: var(--tp-lens);
+    background: none;
+    box-shadow: none;
+  }
+  .tp-monocle-body img {
+    border: var(--tp-rim-width) solid var(--tp-rim);
+    border-radius: var(--tp-lens);
+  }
+}
