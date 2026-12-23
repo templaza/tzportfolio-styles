@@ -1,0 +1,20 @@
+// Design tokens of the Floorplate style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-floorplate-* properties.
+#portfolio.tp-style-floorplate,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-floorplate-accent, var(--bs-link-color, #6d1526));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #2a0a10));
+  --tp-text: var(--bs-body-color, #59383c);
+  --tp-muted: var(--bs-secondary-color, #7a595c);
+  --tp-border: var(--bs-border-color, #e0d2c6);
+  --tp-surface: var(--bs-tertiary-bg, #f4ede4);
+  --tp-sheet: var(--tp-floorplate-sheet, var(--bs-body-bg, #fff));
+  --tp-wall: var(--tp-floorplate-wall, var(--tp-heading));
+  --tp-seat: var(--tp-floorplate-seat, var(--tp-accent));
+  --tp-table: var(--tp-floorplate-table, #e0b77d);
+  --tp-wall-width: 8px;
+  --tp-door: 58px;
+  --tp-radius: 4px;
+  --tp-radius-sm: 4px;
+}
