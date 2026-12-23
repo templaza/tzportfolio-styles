@@ -1,0 +1,153 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-gel,
+.tz_portfolio[id^="TzContent"] {
+
+  .tp-card__visual {
+    position: relative;
+    z-index: 0;
+    overflow: visible;
+    background: none;
+    isolation: isolate;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: var(--tp-surface);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0;
+      transform: none;
+    }
+  }
+  .tp-grid--ratio:not([data-tp-masonry]) .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio, 4 / 3);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      display: block;
+      height: 100%;
+    }
+    img {
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  /* The sheet: it hangs over the right part of the photo. Dark parts stay dark, light parts take the colour. */
+  .tp-card__gel {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 1;
+    width: var(--tp-gel-cover, 42%);
+    background: var(--tp-gel, transparent);
+    mix-blend-mode: multiply;
+    transform-origin: 100% 50%;
+    transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+    pointer-events: none;
+
+    // On a dark photo multiply alone is hard to see, a little of the pure colour lies on top
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      opacity: .35;
+    }
+  }
+  .tp-card__visual::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 1;
+    width: var(--tp-gel-cover, 42%);
+    background: var(--tp-gel, transparent);
+    opacity: .5;
+    mix-blend-mode: screen;
+    transform-origin: 100% 50%;
+    transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+    pointer-events: none;
+  }
+  .tp-card:hover .tp-card__gel,
+  .tp-card:focus-within .tp-card__gel,
+  .tp-card:hover .tp-card__visual::after,
+  .tp-card:focus-within .tp-card__visual::after {
+    transform: scaleX(.12);
+  }
+
+  /* One extra field on the lower corner of the sheet */
+  .tp-card__tab {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    max-width: 100%;
+    pointer-events: none;
+
+    span {
+      display: block;
+      overflow: hidden;
+      padding: .5rem .9rem;
+      background: var(--tp-gel, var(--tp-heading));
+      color: var(--tp-gel-text, var(--tp-sheet));
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    p {
+      display: inline;
+      margin: 0;
+    }
+    // A field that links to the search keeps the colour of the text
+    a {
+      color: inherit !important;
+      text-decoration: none;
+    }
+  }
+
+  /* Facts: label and value on one line */
+  .tp-facts {
+    margin: .75rem 0 0;
+    padding: 0;
+  }
+  .tp-facts__item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding: .4rem 0;
+    border-top: 1px solid var(--tp-border);
+  }
+  .tp-facts__label {
+    margin: 0;
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  /* The shortlist button stands above the sheet. Without a photo the title leaves room for it. */
+  .tz-shortlist--card {
+    z-index: 3;
+  }
+  .tp-card--no-media:has(.tz-shortlist--card) .tp-card__head {
+    padding-inline-end: 3.5rem;
+  }
+}

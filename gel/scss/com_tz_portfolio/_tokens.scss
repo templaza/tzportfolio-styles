@@ -1,0 +1,15 @@
+// Design tokens of the Gel style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-gel-* properties.
+#portfolio.tp-style-gel,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-gel-accent, var(--bs-link-color, #1f4875));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #15131b));
+  --tp-text: var(--bs-body-color, #46434f);
+  --tp-muted: var(--bs-secondary-color, #67636f);
+  --tp-border: var(--bs-border-color, #d8d6de);
+  --tp-surface: var(--bs-tertiary-bg, #f2f1f5);
+  --tp-sheet: var(--tp-gel-sheet, var(--bs-body-bg, #fff));
+  --tp-radius: 50rem;
+  --tp-radius-sm: 50rem;
+}
