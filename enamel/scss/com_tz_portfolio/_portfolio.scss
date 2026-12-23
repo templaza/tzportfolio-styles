@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Enamel: the cards hang side by side from a gum line, like front teeth. The
+   lower edge is round, the gaps are narrow, and a card grows a little when it
+   is pointed at. Below the image stand the title and the extra fields.
+   ========================================================================== */
+
+#portfolio.tp-style-enamel,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: small teeth ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: 3px;
+    margin-bottom: 2rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .5rem 1.1rem .65rem;
+      border: 0;
+      border-radius: .375rem .375rem 1rem 1rem;
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      background: var(--tp-gum);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: var(--tp-pip);
+      color: #0f3d3a;
+    }
+  }
+
+  /* ---------- Grid: narrow gaps, so that the cards read as one row ---------- */
+  .tp-grid {
+    --tp-gap: 4px;
+    gap: 2.5rem 4px;
+    align-items: start;
+  }
+  // The masonry script sets the rows itself
+  .tp-grid.tp-masonry--ready {
+    row-gap: 0;
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    position: relative;
+    overflow: hidden;
+    height: auto;
+    padding-bottom: 1.5rem;
+    border: 0;
+    border-radius: 0 0 2.25rem 2.25rem;
+    background: var(--tp-tooth);
+    box-shadow: none;
+  }
+  .tp-grid--band .tp-card {
+    border-top: 12px solid var(--tp-gum);
+  }
+  .tp-card__visual {
+    position: relative;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .tp-card__media img {
+    border-radius: 0;
+    transform: none;
+  }
+  .tp-card__head {
+    padding: 1.25rem 1.25rem .9rem;
+  }
+  .tp-card__body {
+    padding: 0 1.25rem;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tp-grid--grow:not([data-tp-masonry]) .tp-card {
+      transition: padding-bottom .3s cubic-bezier(.3, 1.4, .5, 1);
+    }
+    .tp-grid--grow:not([data-tp-masonry]) .tp-card:hover,
+    .tp-grid--grow:not([data-tp-masonry]) .tp-card:focus-within {
+      padding-bottom: 2.5rem;
+    }
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.375rem;
+    line-height: 1.15;
+    text-wrap: balance;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .3rem !important;
+    font-size: 1rem;
+    line-height: 1.4;
+
+    a {
+      color: var(--tp-accent);
+      font-weight: 600;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: 0 0 1rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 1) .tp-card__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 2rem;
+    padding: .7rem 1.6rem .85rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: .5rem .5rem 1.15rem 1.15rem;
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-gum);
+      color: var(--tp-heading);
+    }
+  }
+}
+
+/* ---------- Article page: a tall image and the fields as large figures ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+    line-height: .96;
+    letter-spacing: -.045em;
+    max-width: 14ch;
+  }
+  .tp-enamel-kicker .tp-row {
+    padding: 0;
+    border: 0;
+  }
+  .tp-enamel-kicker .tpp-item-category {
+    font-size: 0;
+
+    &::before {
+      content: none;
+    }
+  }
+  .tp-enamel-kicker .tp-item-category,
+  .tp-enamel-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a {
+      color: var(--tp-accent);
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+  }
+  .tp-enamel-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: 1.75rem 1.75rem 2.5rem;
+    border-top: 12px solid var(--tp-gum);
+    border-radius: 0 0 2.5rem 2.5rem;
+    background: var(--tp-surface);
+  }
+  .tp-enamel-body .tp-extrafield__item {
+    display: flex !important;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 !important;
+    padding: .7rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+  .tp-enamel-body .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-enamel-body .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: end;
+  }
+  .tp-enamel-body .tp-item-media :is(img, video, iframe, .image-title) {
+    max-height: 640px;
+    border-radius: .75rem .75rem 3rem 3rem;
+    object-fit: cover;
+    box-shadow: none;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.875rem;
+    line-height: 1.1;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 4px;
+
+    img {
+      border-radius: .5rem .5rem 1.75rem 1.75rem;
+    }
+  }
+  .tp-enamel-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: .375rem .375rem .8rem .8rem;
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-gum);
+      border-color: var(--tp-gum);
+      color: var(--tp-heading);
+    }
+  }
+}
