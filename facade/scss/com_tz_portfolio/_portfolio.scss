@@ -1,0 +1,344 @@
+/* ==========================================================================
+   Facade: every card is a house front. The image ends in a roofline, and the
+   roofs change from card to card, so that a grid looks like a street. The
+   price stands large below. The extra fields are window panes that light up
+   on hover or keyboard focus.
+   ========================================================================== */
+
+#portfolio.tp-style-facade,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: switches, the active one is lit ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      padding: .55rem 1rem;
+      border: 1.5px solid var(--tp-heading);
+      border-radius: .375rem;
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      background: var(--tp-surface);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-lit);
+      background: var(--tp-lit);
+      box-shadow: 0 0 22px color-mix(in srgb, var(--tp-lit) 50%, transparent);
+      color: #232046;
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tp-grid[data-tp-masonry] .tp-card {
+    height: auto;
+  }
+  .tp-card__visual {
+    position: relative;
+  }
+  .tp-card__media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+
+    /* A breath of dusk, so that the roofline stays visible under a white sky */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(35, 32, 70, .26), rgba(35, 32, 70, 0) 45%);
+      pointer-events: none;
+    }
+  }
+  .tp-card__media img {
+    transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+  }
+  .tp-card__head {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1rem 0 .9rem;
+  }
+  .tp-card__body {
+    padding: 0;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-family: inherit;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    order: 3;
+    margin: .1rem 0 0 !important;
+    color: var(--tp-muted);
+    font-size: .9688rem;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 400;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: 0 0 .9rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+  }
+
+  /* Somebody comes home: the panes light up one after the other */
+  @media (hover: hover) {
+    .tp-card:hover .tp-card__media img {
+      transform: scale(1.04);
+    }
+    .tp-card:hover .tp-panes__item {
+      background: var(--tp-lit);
+    }
+    .tp-card:hover .tp-panes__label,
+    .tp-card:hover .tp-panes__value {
+      color: #232046;
+    }
+  }
+  .tp-card:focus-within .tp-panes__item {
+    background: var(--tp-lit);
+  }
+  .tp-card:focus-within .tp-panes__label,
+  .tp-card:focus-within .tp-panes__value {
+    color: #232046;
+  }
+
+  /* Sold or let: the light is off */
+  .tp-card--quiet {
+    .tp-card__media img {
+      filter: grayscale(.75) brightness(.72);
+    }
+    .tp-card__price strong {
+      color: var(--tp-muted);
+    }
+  }
+  .tp-card--quiet:hover .tp-panes__item,
+  .tp-card--quiet:focus-within .tp-panes__item {
+    background: var(--tp-surface);
+  }
+  .tp-card--quiet:hover .tp-panes__label,
+  .tp-card--quiet:focus-within .tp-panes__label {
+    color: var(--tp-muted);
+  }
+  .tp-card--quiet:hover .tp-panes__value,
+  .tp-card--quiet:focus-within .tp-panes__value {
+    color: var(--tp-heading);
+  }
+
+  /* ---------- Masonry: town houses beside low ones ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 1) .tp-card__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 1.5rem;
+    min-height: 0;
+    padding: .7rem 1.6rem;
+    border: 1.5px solid var(--tp-heading);
+    border-radius: .5rem;
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-front);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-card__media img,
+    .tp-panes__item,
+    .tp-panes__label {
+      transition: none;
+    }
+  }
+}
+
+/* ---------- Article page: the image as a front, the facts as its windows ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-family: var(--tp-display);
+    font-size: clamp(2.375rem, 5vw, 4rem);
+    font-weight: var(--tp-display-weight);
+    letter-spacing: -.012em;
+    line-height: 1.04;
+  }
+  .tp-facade-kicker .tp-row {
+    margin-bottom: .25rem;
+    padding-bottom: 0;
+    border: 0;
+  }
+  .tp-facade-kicker .tp-item-category,
+  .tp-facade-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    font-size: 0;
+
+    &::before,
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a {
+      color: var(--tp-accent);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+  }
+  .tp-facade-body .tp-extrafield__list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    margin: 0 !important;
+    padding: 2px;
+    border-radius: 2px;
+    background: var(--tp-heading);
+  }
+  .tp-facade-body .tp-extrafield__item {
+    display: block !important;
+    margin: 0 !important;
+    padding: .8rem 1rem .85rem;
+    border: 0;
+    background: var(--tp-front);
+
+    // The first field, usually the price, is the lit window
+    &:first-child {
+      grid-column: 1 / -1;
+      padding: 1.1rem 1rem 1.2rem;
+      background: var(--tp-lit);
+
+      .tp-extrafield__label {
+        color: #232046;
+      }
+      .tp-extrafield__value {
+        color: #232046;
+        font-family: var(--tp-display);
+        font-size: clamp(1.875rem, 3vw, 2.5rem);
+        font-weight: var(--tp-display-weight);
+        line-height: 1.1;
+      }
+    }
+    &:last-child:nth-child(even) {
+      grid-column: 1 / -1;
+    }
+  }
+  .tp-facade-body .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-facade-body .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .tp-facade-body .tp-item-media :is(img, video, iframe, .image-title) {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tp-facade-body .tp-item-media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    clip-path: polygon(0 13%, 50% 0, 100% 13%, 100% 100%, 0 100%);
+  }
+  .tpp-item h2 {
+    margin: 2.25rem 0 .6rem;
+    font-size: 1.875rem;
+    line-height: 1.2;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-facade-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: .25rem;
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      border-color: var(--tp-lit);
+      background: var(--tp-lit);
+      color: #232046;
+    }
+  }
+}

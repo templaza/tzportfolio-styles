@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-style" method="upgrade">
+    <name>facade</name>
+    <version>1.0.0</version>
+    <creationDate>December 23rd 2026</creationDate>
+    <author>TemPlaza</author>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>www.templaza.com</authorUrl>
+    <copyright>Copyright (C) 2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>TPL_FACADE_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="5.*"/>
+    </tpTargetPlatforms>
+
+    <files>
+        <folder>config</folder>
+        <folder>html</folder>
+        <folder>language</folder>
+        <folder>scss</folder>
+        <filename>template.xml</filename>
+        <filename>template_preview.png</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="use_single_layout_builder" type="radio" default="1"
+                       layout="joomla.form.field.radio.switcher"
+                       label="COM_TZ_PORTFOLIO_USE_SINGLE_LAYOUT_BUILDER_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="ratio" type="text" default="1:1"
+                       label="TPL_FACADE_RATIO_LABEL" description="TPL_FACADE_RATIO_DESC"/>
+                <field name="roof" type="list" default="street"
+                       label="TPL_FACADE_ROOF_LABEL" description="TPL_FACADE_ROOF_DESC">
+                    <option value="street">TPL_FACADE_ROOF_STREET</option>
+                    <option value="gable">TPL_FACADE_ROOF_GABLE</option>
+                    <option value="step">TPL_FACADE_ROOF_STEP</option>
+                    <option value="mansard">TPL_FACADE_ROOF_MANSARD</option>
+                    <option value="none">JNONE</option>
+                </field>
+                <field name="price" type="number" default="1" min="0"
+                       label="TPL_FACADE_PRICE_LABEL" description="TPL_FACADE_PRICE_DESC"/>
+                <field name="energy" type="number" default="4" min="0"
+                       label="TPL_FACADE_ENERGY_LABEL" description="TPL_FACADE_ENERGY_DESC"/>
+                <field name="status" type="number" default="5" min="0"
+                       label="TPL_FACADE_STATUS_LABEL" description="TPL_FACADE_STATUS_DESC"/>
+                <field name="quiet" type="text" default="Sold, Let"
+                       label="TPL_FACADE_QUIET_LABEL" description="TPL_FACADE_QUIET_DESC"/>
+                <field name="facts" type="number" default="4" min="0" max="8"
+                       label="TPL_FACADE_FACTS_LABEL" description="TPL_FACADE_FACTS_DESC"/>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
