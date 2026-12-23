@@ -1,0 +1,145 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+@mixin tp-pegboard-holes {
+  background-color: var(--board);
+  background-image: radial-gradient(circle, var(--hole) 0 3px, transparent 3.75px);
+  background-position: 50% 0;
+  background-size: 32px 32px;
+}
+// The peg is a round knob with a lighter top.
+@mixin tp-pegboard-peg {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -12px;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, .38) 0 38%, transparent 41%) var(--peg);
+  box-shadow: 0 4px 0 rgba(43, 13, 36, .22);
+}
+
+#portfolio.tp-style-pegboard,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Board ---------- */
+  .tp-board {
+    @include tp-pegboard-holes;
+    margin-top: 2rem;
+    padding: clamp(2.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 3rem) clamp(1.75rem, 3vw, 3rem);
+    border-radius: 6px;
+  }
+  .tp-board--plain {
+    padding: 1rem 0 0;
+    background: none;
+  }
+  .tp-board > .tp-portfolio__grid {
+    margin-top: 0;
+  }
+
+  /* One peg color for each category */
+  .tp-card--color-2 { --peg: var(--tp-pegboard-2, #ffd863); }
+  .tp-card--color-3 { --peg: var(--tp-pegboard-3, #a9d7e6); }
+  .tp-card--color-4 { --peg: var(--tp-pegboard-4, #f6b9c1); }
+  .tp-card--color-5 { --peg: var(--tp-pegboard-5, #8cc08f); }
+
+  /* ---------- Picture ---------- */
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: var(--tp-surface);
+  }
+  /* Style option "Image Ratio": every picture has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      display: block;
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      border-radius: 0;
+      object-fit: cover;
+    }
+  }
+
+  /* ---------- Style option "Crooked Sheets" ---------- */
+  .tp-grid--tilt {
+    .tp-card {
+      transform: rotate(-1.1deg);
+      transform-origin: 50% 0;
+      transition: transform .5s cubic-bezier(.3, 1.8, .5, 1);
+    }
+    > :nth-child(3n + 2) .tp-card { transform: rotate(.9deg); }
+    > :nth-child(3n) .tp-card { transform: rotate(-.5deg); }
+    > * .tp-card:hover,
+    > * .tp-card:focus-within {
+      transform: rotate(0);
+    }
+  }
+
+  /* ---------- Facts ---------- */
+  .tp-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.75rem;
+    margin: 1rem 0 0;
+  }
+  .tp-facts__item {
+    min-width: 0;
+  }
+  .tp-facts__label {
+    margin: 0;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-heading);
+    font-weight: 700;
+    line-height: 1.35;
+
+    p {
+      margin: 0;
+    }
+  }
+  /* A list of materials: paper labels in the color of the peg */
+  .tp-facts__item:nth-child(n + 3),
+  .tp-facts__item:has(.tp-pieces) {
+    flex-basis: 100%;
+  }
+  .tp-pieces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: .35rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+      padding: .15rem .65rem .2rem;
+      background: var(--peg);
+      background: color-mix(in srgb, var(--peg) 55%, #fff);
+      color: var(--on-peg);
+      font-size: .9375rem;
+      font-weight: 500;
+      clip-path: polygon(0 8%, 100% 0, 98.5% 100%, 1.5% 94%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tp-grid--tilt .tp-card {
+      transition: none;
+    }
+  }
+}
