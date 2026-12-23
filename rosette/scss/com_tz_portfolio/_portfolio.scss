@@ -1,0 +1,272 @@
+/* ==========================================================================
+   Rosette: every article is a member with a badge. The photo has the shape of
+   a rosette, two ribbons hang from it, and one extra field is written on the
+   knot, for example the year in which the member joined.
+   ========================================================================== */
+
+#portfolio.tp-style-rosette,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: capsules ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+    margin-bottom: 2.5rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .5rem 1.1rem;
+      border: 2px solid var(--tp-border);
+      border-radius: var(--tp-radius);
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-heading);
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+  }
+  .tp-card__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0 .25rem;
+  }
+  .tp-card__body {
+    padding: 0;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.15;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    justify-content: center;
+    order: 2;
+    margin: .3rem 0 0 !important;
+    font-size: 1rem;
+
+    a {
+      color: var(--tp-accent);
+      font-weight: 600;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: 0 0 .5rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+  }
+
+  /* ---------- Masonry: every second column starts lower, so that the rosettes interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(4n + 2) .tp-card,
+  .tp-grid[data-tp-masonry] > :nth-child(4n + 4) .tp-card {
+    @media (min-width: 640px) {
+      padding-top: 3.5rem;
+    }
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 2rem;
+    padding: .85rem 1.75rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: var(--tp-radius);
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 700;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+/* ---------- Article page: the rosette on the left, the facts beside it ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+    line-height: .95;
+    letter-spacing: -.04em;
+  }
+  .tp-rosette-kicker .tp-item-category,
+  .tp-rosette-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    font-size: 0;
+    font-weight: 600;
+
+    &::before {
+      display: none;
+    }
+    a {
+      font-size: 1.125rem;
+      color: var(--tp-accent);
+    }
+  }
+  .tp-rosette-body {
+    .tp-item-media {
+      aspect-ratio: 1;
+      max-width: 620px;
+      margin: 0;
+      overflow: hidden;
+      background: var(--tp-plate);
+      -webkit-mask: $tp-rosette-shape center / 100% 100% no-repeat;
+      mask: $tp-rosette-shape center / 100% 100% no-repeat;
+
+      > *,
+      a,
+      .tz_portfolio_image {
+        display: block;
+        height: 100%;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      figcaption {
+        display: none;
+      }
+    }
+    .tp-item-introtext {
+      margin: 0 0 1.75rem;
+      color: var(--tp-heading);
+      font-size: clamp(1.25rem, 2vw, 1.625rem);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    .tp-extrafield__list {
+      display: block !important;
+      margin: 0 !important;
+      padding: 0;
+      border: 0;
+      border-top: 2px solid var(--tp-heading);
+      border-radius: 0;
+      background: none;
+    }
+    .tp-extrafield__item {
+      display: grid !important;
+      grid-template-columns: minmax(8rem, 2fr) 3fr;
+      gap: 1rem;
+      margin: 0 !important;
+      padding: .85rem 0;
+      border: 0;
+      border-bottom: 1px solid var(--tp-border);
+    }
+    .tp-extrafield__label {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .tp-extrafield__value {
+      color: var(--tp-heading);
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.875rem;
+    line-height: 1.15;
+  }
+  .tp-item-related {
+    border-top-width: 2px;
+    border-top-color: var(--tp-heading);
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 2rem;
+    text-align: center;
+
+    .tp-item-related__item .TzImage img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+  .tp-rosette-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: var(--tp-radius);
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}

@@ -1,0 +1,152 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-rosette,
+.tz_portfolio[id^="TzContent"] {
+
+  /* The image takes the shape of a rosette or a circle */
+  .tp-card__visual {
+    position: relative;
+    z-index: 0;
+    padding-bottom: 14%;
+    overflow: visible;
+    background: none;
+  }
+  .tp-card__media {
+    aspect-ratio: 1;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: var(--tp-plate);
+    transition: transform .9s cubic-bezier(.3, 1.2, .4, 1);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      display: block;
+      height: 100%;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+      transform: scale(1.06);
+      transition: transform .9s cubic-bezier(.3, 1.2, .4, 1);
+    }
+  }
+  .tp-grid--rosette .tp-card__media {
+    -webkit-mask: $tp-rosette-shape center / 100% 100% no-repeat;
+    mask: $tp-rosette-shape center / 100% 100% no-repeat;
+  }
+  .tp-grid--circle .tp-card__media {
+    border-radius: 50%;
+  }
+
+  /* The rosette turns by one petal, the picture inside stays upright */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tp-grid--turn .tp-card:hover .tp-card__media,
+    .tp-grid--turn .tp-card:focus-within .tp-card__media {
+      transform: rotate(18deg);
+
+      img {
+        transform: rotate(-18deg) scale(1.12);
+      }
+    }
+  }
+
+  /* Two tails hang from the rosette, the text sits on the knot */
+  .tp-card__ribbon {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: max-content;
+    max-width: 92%;
+    height: 24%;
+    transform: translateX(-50%);
+    pointer-events: none;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 34%;
+      bottom: 0;
+      z-index: -1;
+      width: 2.5rem;
+      background: var(--tp-ribbon-dark);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+    }
+    &::before {
+      left: calc(50% - 2.9rem);
+      transform: rotate(9deg);
+    }
+    &::after {
+      right: calc(50% - 2.9rem);
+      transform: rotate(-9deg);
+    }
+    span {
+      display: block;
+      overflow: hidden;
+      max-width: 100%;
+      padding: .45rem 1.15rem;
+      border-radius: var(--tp-radius);
+      background: var(--tp-ribbon);
+      color: var(--tp-ribbon-text);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    p {
+      margin: 0;
+    }
+  }
+  .tp-card__visual:not(:has(.tp-card__ribbon)) {
+    padding-bottom: 0;
+  }
+
+  /* Facts: the values in one line, the labels for screen readers and as a tooltip of the line */
+  .tp-facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+  .tp-facts__item {
+    display: flex;
+    align-items: baseline;
+
+    + .tp-facts__item::before {
+      content: "";
+      align-self: center;
+      width: 6px;
+      height: 6px;
+      margin-inline: .65rem;
+      border-radius: 50%;
+      background: var(--tp-ribbon);
+    }
+  }
+  .tp-facts__label {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-text);
+    font-size: 1rem;
+    line-height: 1.5;
+
+    p {
+      margin: 0;
+    }
+  }
+}
