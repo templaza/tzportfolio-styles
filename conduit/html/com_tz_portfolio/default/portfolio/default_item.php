@@ -40,7 +40,10 @@ if($items = $this -> items){
     // Style options; the defaults apply until the layout is saved in the admin.
     $tplParams      = clone $style -> params;
     foreach(array('ratio' => '4:3', 'measure' => 1, 'full' => 120, 'unit' => 'h', 'facts' => 2) as $name => $value){
-        $tplParams -> def($name, $value);
+        // An option saved empty stays empty, def() would put the default back
+        if(!$tplParams -> exists($name)){
+            $tplParams -> set($name, $value);
+        }
     }
     $enable_masonry = $pparams -> get('enable_masonry', 1);
     $date_format    = $tplParams -> get('date_format', 'l, d F Y H:i');
@@ -75,7 +78,7 @@ if($items = $this -> items){
     // Counts the extra fields of the list view from 1; 0 shows no pipe.
     $measureAt  = (int) $tplParams -> get('measure', 1);
     $full       = max(1, (float) $tplParams -> get('full', 120));
-    $unit       = trim((string) $tplParams -> get('unit', 'h'));
+    $unit       = trim((string) $tplParams -> get('unit', ''));
 ?>
 <div class="<?php echo implode(' ', $gridClass); ?>"<?php
 echo $styleAttr?' style="'.$this -> escape($styleAttr).'"':'';

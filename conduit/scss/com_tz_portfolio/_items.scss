@@ -40,7 +40,7 @@
   }
   .tp-pipe__run {
     position: relative;
-    flex: none;
+    flex: 0 1 auto; // gives way to a long number, so that it stays inside the card
     width: calc((100% - var(--tp-pipe-end)) * var(--tp-pipe) / 100);
     min-width: 1.25rem;
     height: .875rem;

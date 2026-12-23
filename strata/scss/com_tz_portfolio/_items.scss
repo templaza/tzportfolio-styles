@@ -19,6 +19,11 @@
     }
   }
 
+  // The Shortlist add-on puts its button in the corner of the number: move it to the other side
+  .tz-shortlist--card {
+    inset-inline: .75rem auto;
+  }
+
   /* Number of the sheet, in the corner of the plate */
   .tp-card__no {
     position: absolute;
