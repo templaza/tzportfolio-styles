@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Classified: a page of small ads. The cards touch and share thin rules. A red
+   pen rings the value of one extra field, and draws it again on hover or focus.
+   ========================================================================== */
+
+#portfolio.tp-style-classified,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: words in a row, the active one is marked ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .25rem 1.5rem;
+    margin-bottom: 1.75rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .55rem .35rem;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      text-decoration: underline;
+      text-decoration-color: var(--tp-pen);
+      text-decoration-thickness: 3px;
+      text-underline-offset: .3em;
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: var(--tp-marker);
+      color: #1a1311;
+      text-decoration: none;
+    }
+  }
+
+  /* ---------- Page: the ads touch and share their rules ---------- */
+  .tp-portfolio__grid {
+    gap: 0;
+    padding: 1px 0 0 1px;
+
+    > * {
+      margin: -1px 0 0 -1px;
+      border: 1px solid var(--tp-border);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .tp-card__media img {
+    transform: none;
+    border-radius: 0;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tp-card:hover .tp-ring path,
+    .tp-card:focus-within .tp-ring path {
+      animation: tp-classified-ring .7s cubic-bezier(.45, .05, .35, 1) both;
+    }
+  }
+  .tp-card__head {
+    display: flex;
+    flex-wrap: wrap; /* in a narrow card the ring goes below the title */
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .25rem .75rem;
+    padding: 1rem 1.15rem 0;
+  }
+  .tp-card__name {
+    flex: 1 1 9.5rem;
+    min-width: 0;
+  }
+  /* Without a picture the first line keeps clear of buttons in the corner of the card */
+  .tp-card--no-media .tp-card__head {
+    padding-top: 3.75rem;
+  }
+  .tp-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    padding: 0 1.15rem 1rem;
+  }
+  .tp-card__body > .tp-facts {
+    margin-top: auto;
+    padding-top: .75rem;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -.04em;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .25rem !important;
+    font-size: 1rem;
+
+    a {
+      color: var(--tp-accent);
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: .5rem 0 0 !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+    font-weight: 700;
+  }
+
+  /* ---------- Featured articles: a display ad over two columns ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) {
+    @media (min-width: 960px) {
+      grid-auto-flow: dense;
+
+      > :has(> .tp-card--featured) {
+        grid-column: span 2;
+      }
+      .tp-card--featured {
+        .tp-item-title {
+          font-size: clamp(2rem, 3.4vw, 3.25rem);
+          line-height: .94;
+        }
+        .tp-ring__value {
+          font-size: 1.75rem;
+        }
+      }
+      .tp-card--featured:not(.tp-card--no-media) {
+        .tp-card__visual {
+          flex: 1 1 auto;
+        }
+        .tp-card__media {
+          position: relative;
+          height: 100%;
+          aspect-ratio: auto;
+          min-height: 16rem;
+
+          > * {
+            position: absolute;
+            inset: 0;
+          }
+        }
+        .tp-card__body {
+          flex: 0 0 auto;
+        }
+      }
+    }
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 1) .tp-card__media {
+    aspect-ratio: 1;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 2rem;
+    padding: .75rem 1.5rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: 0;
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 700;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+@keyframes tp-classified-ring {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- Article page: a large title, the picture, and the facts in a thick frame ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+    font-weight: 900;
+    line-height: .92;
+    letter-spacing: -.055em;
+  }
+  .tp-classified-kicker .tp-item-category,
+  .tp-classified-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    font-size: 0;
+    font-weight: 600;
+
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a {
+      color: var(--tp-accent);
+      font-size: 1.0625rem;
+    }
+  }
+  .tp-classified-body .tp-item-media {
+    padding: 0;
+  }
+  .tp-classified-body .tp-item-media :is(img, video, iframe, .image-title) {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .tp-classified-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: .5rem 1.5rem;
+    border: 6px solid var(--tp-heading);
+    background: none;
+  }
+  .tp-classified-body .tp-extrafield__item {
+    display: flex !important;
+    flex-direction: column;
+    margin: 0 !important;
+    padding: .8rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+  }
+  .tp-classified-body .tp-extrafield__item:last-child {
+    border-bottom: 0;
+  }
+  .tp-classified-body :is(.tp-extrafield__label, .tp-extrafield__value) {
+    flex: none;
+    width: auto;
+    max-width: none;
+  }
+  .tp-classified-body .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-classified-body .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1.375rem;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: start;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 2rem;
+    line-height: 1.12;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-classified-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: 0;
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
