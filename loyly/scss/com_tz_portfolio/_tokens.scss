@@ -1,0 +1,23 @@
+// Design tokens of the Loyly style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own scale with --tp-loyly-scale (surfaces) and --tp-loyly-ink (the large number).
+#portfolio.tp-style-loyly,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #b92d12);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #2a130f));
+  --tp-text: var(--bs-body-color, #5a4540);
+  --tp-muted: var(--bs-secondary-color, #7a645e);
+  --tp-border: var(--bs-border-color, #e4d9d4);
+  --tp-surface: var(--bs-tertiary-bg, #f6f0ed);
+  --tp-card-ratio: 5 / 6;
+  --tp-scale: var(--tp-loyly-scale, #14505c 0%, #2f7f8c 9%, #8cc6ca 22%, #f3dcc0 32%, #fbbd86 42%, #f7894a 56%, #d9431b 74%, #c92f14 90%, #a81e0c 100%);
+  // The same scale for text: every color is dark enough to read on a light page
+  --tp-scale-ink: var(--tp-loyly-ink, #14505c 0%, #23707d 14%, #3a7a72 24%, #a05a1c 36%, #b9500f 50%, #cc4315 66%, #c92f14 86%, #a81e0c 100%);
+}
+[data-bs-theme=dark] {
+  #portfolio.tp-style-loyly,
+  .tp-item-page,
+  .tz_portfolio[id^="TzContent"] {
+    --tp-scale-ink: var(--tp-loyly-ink, #7cc3ce 0%, #9dd5da 22%, #f3dcc0 32%, #fbbd86 44%, #f9a06a 58%, #fb8455 74%, #ff7a50 100%);
+  }
+}
