@@ -1,0 +1,150 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-floorplate,
+.tz_portfolio[id^="TzContent"] {
+
+  /* The photo stands between the walls of the room */
+  .tp-card__visual {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+    border: var(--tp-wall-width) solid var(--tp-wall);
+    border-radius: 0;
+    background: var(--tp-surface);
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: none;
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      display: block;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0;
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+    }
+  }
+  .tp-grid:not([data-tp-masonry]) .tp-card__media img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  /* The door: a gap in the lower wall, the leaf and the line that it draws when it moves */
+  .tp-card__door {
+    position: absolute;
+    top: 100%;
+    right: 22px;
+    width: var(--tp-door);
+    height: calc(var(--tp-door) + var(--tp-wall-width));
+    pointer-events: none;
+    background: linear-gradient(var(--tp-sheet), var(--tp-sheet)) top / 100% var(--tp-wall-width) no-repeat;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: var(--tp-wall-width) 0 0;
+      border: 1.5px dashed var(--tp-muted);
+      border-width: 0 1.5px 1.5px 0;
+      border-radius: 0 0 var(--tp-door) 0;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      top: calc(var(--tp-wall-width) / 2);
+      left: 0;
+      width: 4px;
+      height: calc(var(--tp-door) + var(--tp-wall-width) / 2);
+      background: var(--tp-wall);
+      transform-origin: 2px 0;
+      transition: transform .55s cubic-bezier(.5, 0, .2, 1);
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tp-card:hover .tp-card__door::after,
+    .tp-card:focus-within .tp-card__door::after {
+      transform: rotate(-90deg);
+    }
+    .tp-card:hover .tp-card__media img {
+      transform: scale(1.035);
+    }
+  }
+
+  /* The table with its seats */
+  .tp-card__seats {
+    display: flex;
+    min-height: 34px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .9rem;
+    margin: 0 0 .5rem;
+  }
+  .tp-seats {
+    flex: none;
+    max-width: 100%;
+  }
+  .tp-seat {
+    fill: var(--tp-seat);
+  }
+  .tp-table {
+    fill: var(--tp-table);
+  }
+  .tp-card__people {
+    color: var(--tp-heading);
+    font-size: 1rem;
+    font-weight: 700;
+
+    p {
+      display: inline;
+      margin: 0;
+    }
+    a {
+      color: inherit;
+    }
+  }
+
+  /* Facts: the values in one line, the labels for screen readers */
+  .tp-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 .6rem;
+    margin: 0;
+    padding: 0;
+  }
+  .tp-facts__item {
+    display: flex;
+    align-items: baseline;
+
+    + .tp-facts__item::before {
+      content: "";
+      align-self: center;
+      width: 1.5px;
+      height: .9em;
+      margin-inline-end: .6rem;
+      background: var(--tp-border);
+    }
+  }
+  .tp-facts__label {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-text);
+    font-size: 1rem;
+    line-height: 1.5;
+
+    p {
+      margin: 0;
+    }
+  }
+}

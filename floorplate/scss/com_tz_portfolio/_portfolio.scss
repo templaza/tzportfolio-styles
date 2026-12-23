@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Floorplate: every article is a room on a plan. Thick walls run around the
+   photo, one of them has a door, and a table shows how many people fit in.
+   ========================================================================== */
+
+#portfolio.tp-style-floorplate,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: the chosen name stands on a thick line ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .25rem 1.75rem;
+    margin-bottom: 2.25rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .6rem 0;
+      border: 0;
+      border-bottom: 5px solid transparent;
+      border-radius: 0;
+      background: none;
+      color: var(--tp-text);
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-bottom-color: var(--tp-table);
+      color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-bottom-color: var(--tp-wall);
+      color: var(--tp-heading);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tp-card__head {
+    display: flex;
+    flex-direction: column;
+    min-height: 3.5rem;
+    padding: 1.1rem 0 .5rem;
+  }
+  // The text leaves room for the door that swings into it
+  .tp-card__visual:has(.tp-card__door) + .tp-card__head {
+    padding-inline-end: calc(var(--tp-door) + 34px);
+  }
+  .tp-card__body {
+    padding: 0;
+  }
+  // In a narrow column the door gets smaller, so that names keep their line
+  .tp-card {
+    container-type: inline-size;
+  }
+  @container (max-width: 260px) {
+    .tp-card__visual,
+    .tp-card__head {
+      --tp-door: 28px;
+    }
+    .tp-card__door {
+      right: 8px;
+    }
+    .tp-card__visual:has(.tp-card__door) + .tp-card__head {
+      padding-inline-end: calc(var(--tp-door) + 12px);
+    }
+    .tp-item-title {
+      font-size: 1.25rem;
+    }
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    order: 2;
+    margin: .3rem 0 0 !important;
+    font-size: 1rem;
+
+    a {
+      color: var(--tp-accent);
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: 0 0 .75rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 2rem;
+    padding: .85rem 1.75rem;
+    border: 3px solid var(--tp-wall);
+    border-radius: var(--tp-radius);
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 700;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-wall);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+/* ---------- Article page: a large room, the facts on the wall beside it ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+  }
+  .tp-floorplate-kicker .tp-item-category,
+  .tp-floorplate-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    font-size: 0;
+    font-weight: 600;
+
+    &::before {
+      display: none;
+    }
+    a {
+      font-size: 1.125rem;
+      color: var(--tp-accent);
+    }
+  }
+  .tp-floorplate-body {
+    .tp-item-media {
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      border: calc(var(--tp-wall-width) + 4px) solid var(--tp-wall);
+      border-radius: 0;
+      background: var(--tp-surface);
+      box-shadow: none;
+
+      > *,
+      a,
+      .tz_portfolio_image {
+        display: block;
+        margin: 0;
+        border-radius: 0;
+      }
+      img {
+        display: block;
+        width: 100%;
+        max-height: 640px;
+        object-fit: cover;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      figcaption {
+        display: none;
+      }
+    }
+    .tp-item-introtext {
+      margin: 0 0 1.75rem;
+      color: var(--tp-heading);
+      font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    .tp-extrafield__list {
+      display: block !important;
+      margin: 0 !important;
+      padding: 0;
+      border: 0;
+      border-top: 5px solid var(--tp-wall);
+      border-radius: 0;
+      background: none;
+    }
+    .tp-extrafield__item {
+      display: grid !important;
+      grid-template-columns: minmax(6rem, 2fr) 3fr;
+      gap: 1rem;
+      margin: 0 !important;
+      padding: .8rem 0;
+      border: 0;
+      border-bottom: 1px solid var(--tp-border);
+    }
+    .tp-extrafield__label {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .tp-extrafield__value {
+      color: var(--tp-heading);
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.875rem;
+    line-height: 1.15;
+  }
+  .tp-item-related {
+    border-top: 5px solid var(--tp-wall);
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 2rem;
+
+    .tp-item-related__item .TzImage img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 6px solid var(--tp-wall);
+      border-radius: 0;
+    }
+  }
+  .tp-floorplate-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: var(--tp-radius);
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
