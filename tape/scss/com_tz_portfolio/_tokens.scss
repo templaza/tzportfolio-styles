@@ -1,0 +1,21 @@
+// Design tokens of the Tape style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-tape-* properties.
+#portfolio.tp-style-tape,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-tape-accent, var(--bs-link-color, #b80c61));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #2a1714));
+  --tp-text: var(--bs-body-color, #56403a);
+  --tp-muted: var(--bs-secondary-color, #7a625a);
+  --tp-border: var(--bs-border-color, #dccdc3);
+  --tp-surface: var(--bs-tertiary-bg, #f6e0d0);
+  --tp-first: var(--tp-tape-first, #18b4e4);
+  --tp-on-first: var(--tp-tape-on-first, #1d1210);
+  --tp-second: var(--tp-tape-second, #e0157a);
+  --tp-on-second: var(--tp-tape-on-second, #fff);
+  // The wavy glue lines of elastic tape
+  --tp-weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='11'%3E%3Cpath d='M0 5.5q7-6.5 14 0t14 0' fill='none' stroke='%23fff' stroke-opacity='.28' stroke-width='2'/%3E%3C/svg%3E");
+  --tp-radius: .75rem;
+  --tp-radius-sm: .5rem;
+  --tp-card-ratio: 4 / 5;
+}
