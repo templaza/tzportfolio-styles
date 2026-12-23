@@ -1,0 +1,39 @@
+// Design tokens of the Cassette style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-cassette-* properties.
+#portfolio.tp-style-cassette,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-cassette-accent, var(--bs-link-color, #166b63));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #0d261f));
+  --tp-text: var(--bs-body-color, #3c5049);
+  --tp-muted: var(--bs-secondary-color, #5a6d65);
+  --tp-border: var(--bs-border-color, #cbd6cd);
+  --tp-surface: var(--bs-tertiary-bg, #eef2ec);
+  --tp-sheet: var(--tp-cassette-sheet, var(--bs-body-bg, #fff));
+  --tp-radius: 6px;
+  --tp-radius-sm: 4px;
+  --tp-card-ratio: 1;
+  // The three inks of the stripes, the paper of the label and the shell of the tape
+  --tp-a: var(--tp-cassette-1, #f0694a);
+  --tp-b: var(--tp-cassette-2, #e5aa2f);
+  --tp-c: var(--tp-cassette-3, #166b63);
+  --tp-paper: var(--tp-cassette-paper, #f6e8c4);
+  --tp-shell: var(--tp-cassette-shell, #0d261f);
+  --tp-ink: #0d261f;
+  --tp-mono: var(--tp-cassette-mono, ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace);
+  // How far the tape looks out of the box, and the width of the spine
+  --tp-peek: 24px;
+  --tp-spine: clamp(18px, 9%, 30px);
+}
+
+// Patterns of stripes, one for each category
+@mixin tp-stripes {
+  .tp-tape--1 { --tp-stripes: linear-gradient(var(--tp-a) 0 44%, var(--tp-paper) 44% 52%, var(--tp-b) 52% 78%, var(--tp-paper) 78% 86%, var(--tp-c) 86%); }
+  .tp-tape--2 { --tp-stripes: linear-gradient(var(--tp-b) 0 20%, var(--tp-a) 20% 40%, var(--tp-b) 40% 60%, var(--tp-a) 60% 80%, var(--tp-b) 80%); }
+  .tp-tape--3 { --tp-stripes: linear-gradient(var(--tp-paper) 0 12%, var(--tp-c) 12% 52%, color-mix(in srgb, var(--tp-c), #000 22%) 52% 78%, color-mix(in srgb, var(--tp-c), #000 48%) 78%); }
+  .tp-tape--4 { --tp-stripes: linear-gradient(var(--tp-paper) 0 18%, var(--tp-c) 18% 30%, var(--tp-paper) 30% 48%, var(--tp-c) 48% 60%, var(--tp-paper) 60% 78%, var(--tp-a) 78%); }
+  .tp-tape--5 { --tp-stripes: linear-gradient(var(--tp-b) 0 48%, var(--tp-ink) 48% 56%, var(--tp-paper) 56% 64%, var(--tp-ink) 64% 72%, var(--tp-a) 72%); }
+  .tp-tape--6 { --tp-stripes: linear-gradient(var(--tp-c) 0 33.4%, var(--tp-b) 33.4% 66.7%, var(--tp-a) 66.7%); }
+  .tp-tape--7 { --tp-stripes: linear-gradient(var(--tp-a) 0 25%, var(--tp-paper) 25% 50%, var(--tp-a) 50% 75%, var(--tp-paper) 75%); }
+  .tp-tape--8 { --tp-stripes: linear-gradient(var(--tp-paper) 0 12%, var(--tp-c) 12% 18%, var(--tp-paper) 18% 32%, var(--tp-c) 32% 44%, var(--tp-paper) 44% 54%, var(--tp-c) 54% 74%, var(--tp-paper) 74% 80%, var(--tp-c) 80%); }
+}
