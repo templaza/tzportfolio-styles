@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Swatch: tall photos with a slanted lower edge. A strand of hair in the
+   colour of the work hangs over each photo, like the swatches on a colour
+   ring, and grows on hover. Below: title, name of the shade, short facts.
+   ========================================================================== */
+
+#portfolio.tp-style-swatch,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: round buttons, the active one is filled ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+    margin-bottom: 2.5rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus {
+      display: block;
+      padding: .5rem 1.125rem;
+      border: 1px solid var(--tp-border);
+      border-radius: 2rem;
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover,
+    > .tp-active > a:focus {
+      border-color: var(--tp-heading);
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tp-card__visual {
+    position: relative;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .tp-card__media img {
+    transform: none;
+  }
+  .tp-card__head {
+    padding: .75rem 0 .25rem;
+  }
+  .tp-card__body {
+    padding: 0;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.25;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .25rem !important;
+    font-size: .9375rem;
+
+    a {
+      color: var(--tp-accent);
+      font-weight: 500;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: 0 0 .75rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+  }
+
+  /* ---------- Featured articles: two columns, the image beside the facts ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) {
+    @media (min-width: 960px) {
+      grid-auto-flow: dense;
+
+      > :has(> .tp-card--featured) {
+        grid-column: span 2;
+      }
+      .tp-card--featured:not(.tp-card--no-media) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: 1fr auto;
+        column-gap: 1.75rem;
+        height: 100%;
+
+        .tp-card__visual {
+          grid-row: 1 / 3;
+          grid-column: 1;
+        }
+        .tp-card__head {
+          grid-column: 2;
+          align-self: end;
+        }
+        .tp-card__body {
+          grid-column: 2;
+          padding-bottom: var(--tp-cut);
+        }
+        .tp-item-title {
+          font-size: 1.75rem;
+        }
+      }
+    }
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 2) .tp-card__media {
+    aspect-ratio: 1;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 1.5rem;
+    padding: .75rem 1.75rem;
+    border: 1px solid var(--tp-heading);
+    border-radius: 2rem;
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+/* ---------- Article page: a large photo, title and facts beside it ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: .5rem 0 1rem;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+  .tp-swatch-body {
+    // The component puts a column with a category on one line of its own. Here it holds the title and the facts, beside the photo.
+    .tp-container > .tp-row.tp-row {
+      display: grid;
+      gap: 2rem clamp(1.5rem, 4vw, 4rem);
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      border: 0;
+
+      > * {
+        display: block;
+        width: auto !important;
+      }
+      @media (min-width: 960px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .tpp-item-category::before {
+      content: none;
+    }
+    .tp-item-category,
+    .tpp-item-category {
+      margin: 0 !important;
+      padding: 0;
+      border: 0;
+      font-size: 1rem;
+
+      .tp-icon,
+      .title,
+      i {
+        display: none;
+      }
+      a {
+        color: var(--tp-accent);
+        font-weight: 500;
+      }
+    }
+    .tp-item-introtext {
+      margin-bottom: 1.75rem;
+      font-size: 1.1875rem;
+    }
+    .tp-item-media :is(img, video, iframe, .image-title) {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .tp-item-media,
+    .tp-item-media .tp-image,
+    .tp-item-media a {
+      background: none;
+    }
+    .tp-item-media img {
+      width: 100%;
+      max-height: 820px;
+      object-fit: cover;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4rem), 0 100%);
+    }
+    .tp-extrafield__list {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 1.5rem;
+      margin: 0 !important;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .tp-extrafield__item {
+      display: flex !important;
+      flex-flow: column-reverse;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 0;
+      margin: 0 !important;
+      padding: .85rem 0;
+      border: 0;
+      border-top: 1px solid var(--tp-border);
+    }
+    .tp-extrafield__label {
+      color: var(--tp-muted);
+      font-size: .9375rem;
+      flex: none;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .tp-extrafield__value {
+      flex: none;
+      color: var(--tp-heading);
+      font-size: 1.125rem;
+      font-weight: 600;
+      text-align: start;
+    }
+    // The shade takes the whole width, with a lying strand
+    .tp-extrafield__item--shade {
+      grid-column: 1 / -1;
+      border-top: 0;
+      padding-top: 0;
+
+      .tp-extrafield__value {
+        width: 100% !important;
+      }
+    }
+    .tp-extrafield__strand {
+      display: block;
+      position: relative;
+      height: 3.25rem;
+      margin-bottom: .75rem;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, .45), transparent 14%, rgba(255, 255, 255, .42) 36%, transparent 54%, rgba(0, 0, 0, .25) 78%, transparent),
+        repeating-linear-gradient(181deg, rgba(0, 0, 0, .3) 0 1px, transparent 1px 3px, rgba(255, 255, 255, .24) 3px 4px, transparent 4px 7px),
+        var(--tp-shade);
+      clip-path: polygon(0 0, 82% 3%, 95% 14%, 90% 22%, 100% 38%, 93% 52%, 99% 64%, 88% 78%, 93% 88%, 78% 97%, 0 100%);
+    }
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.625rem;
+    line-height: 1.2;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-swatch-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: .9375rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: 2rem;
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
