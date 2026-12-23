@@ -1,0 +1,27 @@
+// Design tokens of the Swatch style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-swatch-* properties.
+#portfolio.tp-style-swatch,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-swatch-accent, var(--bs-link-color, #6a22e8));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #0e0b12));
+  --tp-text: var(--bs-body-color, #4a4454);
+  --tp-muted: var(--bs-secondary-color, #686173);
+  --tp-border: var(--bs-border-color, #dcd8e2);
+  --tp-surface: var(--bs-tertiary-bg, #f3f1f6);
+  --tp-sheet: var(--tp-swatch-sheet, var(--bs-body-bg, #fff));
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: 4 / 5;
+  // How far the lower edge of an image is cut
+  --tp-cut: 2.5rem;
+}
+
+// A strand of hair in the colour --tp-shade: fine lines, a band of light where it bends, and a pointed end
+@mixin tp-strand {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .5), transparent 16%, rgba(255, 255, 255, .42) 34%, transparent 52%, rgba(0, 0, 0, .28) 78%, transparent),
+    repeating-linear-gradient(91deg, rgba(0, 0, 0, .32) 0 1px, transparent 1px 3px, rgba(255, 255, 255, .26) 3px 4px, transparent 4px 7px),
+    var(--tp-shade);
+  clip-path: polygon(0 0, 100% 0, 97% 82%, 86% 95%, 78% 90%, 62% 100%, 48% 93%, 36% 99%, 22% 88%, 12% 93%, 3% 78%);
+}
