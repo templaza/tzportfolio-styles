@@ -1,0 +1,16 @@
+// Design tokens of the Canopy style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-canopy-* properties.
+#portfolio.tp-style-canopy,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-canopy-accent, var(--bs-link-color, #c2143b));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #122a31));
+  --tp-text: var(--bs-body-color, #3d545b);
+  --tp-muted: var(--bs-secondary-color, #566c73);
+  --tp-border: var(--bs-border-color, #c9d4d8);
+  --tp-surface: var(--bs-tertiary-bg, #eff3f4);
+  --tp-shaft: var(--tp-canopy-shaft, var(--tp-heading));
+  --tp-radius: .25rem;
+  --tp-radius-sm: .25rem;
+  --tp-card-ratio: 20 / 11;
+}

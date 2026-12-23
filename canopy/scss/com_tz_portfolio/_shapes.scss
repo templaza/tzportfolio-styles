@@ -1,0 +1,17 @@
+// Outlines of an open umbrella with 2, 4, 6 or 8 panels, stretched to the size of the image. Written by a script, so that all ribs end in a tip.
+:root {
+  --tp-canopy-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 440' preserveAspectRatio='none'%3E%3Cpath d='M0 440C0 176 176 0 400 0S800 176 800 440Q700 388 600 440Q500 388 400 440Q300 388 200 440Q100 388 0 440z'/%3E%3C/svg%3E");
+  --tp-canopy-ribs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 440' preserveAspectRatio='none'%3E%3Cpath d='M400 0Q216 132 200 440M400 0V440M400 0Q584 132 600 440' fill='none' stroke='white' stroke-opacity='.45' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+.tp-grid--panels-2 {
+  --tp-canopy-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 440' preserveAspectRatio='none'%3E%3Cpath d='M0 440C0 176 176 0 400 0S800 176 800 440Q600 388 400 440Q200 388 0 440z'/%3E%3C/svg%3E");
+  --tp-canopy-ribs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 440' preserveAspectRatio='none'%3E%3Cpath d='M400 0V440' fill='none' stroke='white' stroke-opacity='.45' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+.tp-grid--panels-6 {
+  --tp-canopy-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 440' preserveAspectRatio='none'%3E%3Cpath d='M0 440C0 176 176 0 400 0S800 176 800 440Q733 388 667 440Q600 388 533 440Q466 388 400 440Q333 388 267 440Q200 388 133 440Q66 388 0 440z'/%3E%3C/svg%3E");
+  --tp-canopy-ribs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 440' preserveAspectRatio='none'%3E%3Cpath d='M400 0Q154 53 133 440M400 0Q278 132 267 440M400 0V440M400 0Q522 132 533 440M400 0Q646 53 667 440' fill='none' stroke='white' stroke-opacity='.45' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+.tp-grid--panels-8 {
+  --tp-canopy-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 440' preserveAspectRatio='none'%3E%3Cpath d='M0 440C0 176 176 0 400 0S800 176 800 440Q750 388 700 440Q650 388 600 440Q550 388 500 440Q450 388 400 440Q350 388 300 440Q250 388 200 440Q150 388 100 440Q50 388 0 440z'/%3E%3C/svg%3E");
+  --tp-canopy-ribs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 440' preserveAspectRatio='none'%3E%3Cpath d='M400 0Q124 53 100 440M400 0Q216 132 200 440M400 0Q308 132 300 440M400 0V440M400 0Q492 132 500 440M400 0Q584 132 600 440M400 0Q676 53 700 440' fill='none' stroke='white' stroke-opacity='.45' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
