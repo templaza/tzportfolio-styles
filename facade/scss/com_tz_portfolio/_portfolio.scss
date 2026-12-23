@@ -132,6 +132,15 @@
     display: inline-block;
     padding: .75rem 0 0;
   }
+  // The button of the Shortlist add-on stands in the line of the link, below the panes
+  .tp-card:has(> .tz-shortlist--card) .tp-item-readmore {
+    margin-top: .5rem;
+    padding: .625rem 3.5rem .625rem 0;
+    line-height: 1.5rem;
+  }
+  .tp-card:has(.tp-item-readmore) > .tz-shortlist--card {
+    bottom: 0;
+  }
 
   /* Somebody comes home: the panes light up one after the other */
   @media (hover: hover) {

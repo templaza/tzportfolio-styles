@@ -172,6 +172,10 @@
           object-fit: cover;
         }
       }
+      // Keep the title clear of the button of the Shortlist add-on
+      .tp-card:has(> .tz-shortlist--card):not(:has(> .tp-card__plate)) .tp-card__head {
+        padding-inline-end: 4.25rem;
+      }
       .tp-card__plate {
         grid-column: 2;
         margin: 1.5rem 0 0 1.5rem;
