@@ -1,0 +1,20 @@
+// Design tokens of the Tally style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-tally-* properties.
+#portfolio.tp-style-tally,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-tally-accent, var(--bs-link-color, #216b41));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #16213e));
+  --tp-text: var(--bs-body-color, #414c66);
+  --tp-muted: var(--bs-secondary-color, #5c677c);
+  --tp-border: var(--tp-tally-rule, var(--bs-border-color, #bcd6bf));
+  --tp-surface: var(--bs-tertiary-bg, #e3eee0);
+  --tp-sheet: var(--tp-tally-sheet, var(--bs-body-bg, #fff));
+  --tp-folder: var(--tp-tally-folder, #ecd49b);
+  --tp-folder-text: var(--tp-tally-folder-text, #16213e);
+  --tp-stroke: var(--tp-tally-stroke, var(--tp-heading));
+  --tp-fifth: var(--tp-tally-fifth, var(--tp-accent));
+  --tp-radius: .5rem;
+  --tp-radius-sm: .25rem;
+  --tp-card-ratio: 4 / 3;
+}
