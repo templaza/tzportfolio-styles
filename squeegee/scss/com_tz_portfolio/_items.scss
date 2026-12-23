@@ -1,0 +1,94 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-squeegee,
+.tz_portfolio[id^="TzContent"] {
+
+  /* Style option "Image Ratio": every image has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  /* Soap on the lower part of the image, with the blade of the squeegee on its upper edge */
+  .tp-card__soap {
+    position: absolute;
+    inset: calc(100% - var(--tp-soap)) 0 0;
+    z-index: 2;
+    overflow: hidden;
+    border-top: 9px solid var(--tp-blade);
+    background:
+      radial-gradient(circle at 14% 62%, transparent 9px, rgba(255, 255, 255, .85) 10px 11px, transparent 12px),
+      radial-gradient(circle at 31% 34%, transparent 4px, rgba(255, 255, 255, .85) 5px 6px, transparent 7px),
+      radial-gradient(circle at 47% 70%, transparent 6px, rgba(255, 255, 255, .85) 7px 8px, transparent 9px),
+      radial-gradient(circle at 68% 42%, transparent 13px, rgba(255, 255, 255, .85) 14px 15px, transparent 16px),
+      radial-gradient(circle at 87% 66%, transparent 5px, rgba(255, 255, 255, .85) 6px 7px, transparent 8px),
+      rgba(255, 255, 255, .46);
+    backdrop-filter: blur(9px) saturate(.8);
+    pointer-events: none;
+    transition: top .6s cubic-bezier(.45, .05, .2, 1);
+  }
+  .tp-card:hover .tp-card__soap,
+  .tp-card:focus-within .tp-card__soap {
+    top: calc(100% - 9px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-card__soap {
+      transition: none;
+    }
+  }
+
+  // The button of the Shortlist add-on covers the end of the title when a card has no image
+  .tp-card--no-media:has(.tz-shortlist--card) .tp-card__head {
+    padding-inline-end: 4rem;
+  }
+
+  /* Facts as small tiles. The gaps show the background: that is the grout. */
+  .tp-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    margin: auto 0 0;
+    padding: 2px 0 0;
+    background: var(--tp-border);
+  }
+  .tp-facts__item {
+    display: flex;
+    flex-direction: column;
+    padding: .7rem 1.25rem .8rem;
+    background: var(--tp-sheet);
+
+    // An odd number of facts: the last one fills the row
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  .tp-facts__label {
+    margin: 0;
+    color: var(--tp-muted);
+    font-size: .875rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+
+    p {
+      margin: 0;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+// Design tokens of the Squeegee style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-squeegee-* properties.
+#portfolio.tp-style-squeegee,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-squeegee-accent, var(--bs-link-color, #2318d4));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #0d0a4a));
+  --tp-text: var(--bs-body-color, #413f6b);
+  --tp-muted: var(--bs-secondary-color, #625f8c);
+  --tp-surface: var(--bs-tertiary-bg, #eef0fd);
+  --tp-sheet: var(--tp-squeegee-sheet, var(--bs-body-bg, #fff));
+  // The grout between the tiles
+  --tp-border: var(--tp-squeegee-grout, var(--bs-border-color, #d3d7f3));
+  // The rubber blade
+  --tp-blade: var(--tp-squeegee-blade, #ff9ccb);
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: 1;
+  // How much of an image is under soap
+  --tp-soap: 24%;
+}
