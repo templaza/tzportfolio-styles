@@ -1,0 +1,19 @@
+// Design tokens of the Noticeboard style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-noticeboard-* properties.
+#portfolio.tp-style-noticeboard,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-noticeboard-accent, var(--bs-link-color, #b01052));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #16181d));
+  --tp-text: var(--bs-body-color, #3a4049);
+  --tp-muted: var(--bs-secondary-color, #58616c);
+  --tp-border: var(--bs-border-color, #cfd6dd);
+  --tp-surface: var(--bs-tertiary-bg, #e9eef3);
+  --tp-sheet: var(--tp-noticeboard-sheet, var(--bs-body-bg, #fff));
+  --tp-plate: var(--tp-noticeboard-plate, var(--tp-heading));
+  --tp-plate-text: var(--tp-noticeboard-plate-text, var(--tp-sheet));
+  --tp-done: var(--tp-noticeboard-done, var(--bs-success-text-emphasis, #1a7348));
+  --tp-radius: .5rem;
+  --tp-radius-sm: .25rem;
+  --tp-card-ratio: 3 / 2;
+}
