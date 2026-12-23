@@ -1,0 +1,27 @@
+// Design tokens of the Crumb style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-crumb-* properties.
+$tp-crumb-slice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M17 100C11 100 8 97 8 91V46C0 41-2 31 2 20 8 6 27 0 50 0s42 6 48 20c4 11 2 21-6 26v45c0 6-3 9-9 9Z'/%3E%3C/svg%3E");
+
+// The radius of the bite can move only when the browser knows that it is a length
+@property --tp-bite {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+#portfolio.tp-style-crumb,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-crumb-accent, var(--bs-link-color, #8a2465));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #3b0f2c));
+  --tp-text: var(--bs-body-color, #5b4553);
+  --tp-muted: var(--bs-secondary-color, #75606d);
+  --tp-border: var(--bs-border-color, #d3dde3);
+  --tp-surface: var(--bs-tertiary-bg, #eef3f6);
+  --tp-sheet: var(--tp-crumb-sheet, var(--bs-body-bg, #fff));
+  --tp-crust: var(--tp-crumb-crust, #b8662b);
+  --tp-clip: var(--tp-crumb-clip, #a8c7d6);
+  --tp-clip-text: var(--tp-crumb-clip-text, #3b0f2c);
+  --tp-radius: .95rem .95rem .4rem .4rem;
+  --tp-radius-sm: .75rem .75rem .35rem .35rem;
+}
