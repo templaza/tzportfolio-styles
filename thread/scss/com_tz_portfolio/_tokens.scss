@@ -1,0 +1,17 @@
+// Design tokens of the Thread style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-thread-* properties.
+#portfolio.tp-style-thread,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-thread-accent, var(--bs-link-color, #7a2b69));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #35162f));
+  --tp-text: var(--bs-body-color, #4c3548);
+  --tp-muted: var(--bs-secondary-color, #6b5567);
+  --tp-border: var(--bs-border-color, #cdbfda);
+  --tp-surface: var(--bs-tertiary-bg, #f4f0f8);
+  --tp-sheet: var(--tp-thread-sheet, var(--bs-body-bg, #fff));
+  --tp-yarn: var(--tp-thread-color, #e8980f);
+  --tp-radius: 1.25rem;
+  --tp-radius-sm: .6rem;
+  --tp-card-ratio: 4 / 3;
+}
