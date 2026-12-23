@@ -1,0 +1,353 @@
+/* ==========================================================================
+   Tape: a strip of elastic tape holds each image and carries the title. It is
+   as long as the title and stretches when the card is pointed at. Every second
+   strip has the second colour. A featured item gets one more strip on top.
+   ========================================================================== */
+
+#portfolio.tp-style-tape,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: short strips ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+    margin-bottom: 2.25rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .55rem 1.15rem;
+      border: 0;
+      border-radius: .7rem;
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      box-shadow: inset 0 -3px var(--tp-first);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: var(--tp-weave) var(--tp-first);
+      color: var(--tp-on-first);
+      box-shadow: none;
+    }
+  }
+
+  /* ---------- Grid ---------- */
+  .tp-grid {
+    align-items: start;
+    row-gap: 3rem;
+  }
+  // The masonry script sets the rows itself
+  .tp-grid.tp-masonry--ready {
+    row-gap: 0;
+  }
+
+  /* ---------- Card: no box, only an image and its tape ---------- */
+  .tp-card {
+    --tp-strip: var(--tp-first);
+    --tp-on-strip: var(--tp-on-first);
+    --tp-strip-2: var(--tp-second);
+    position: relative;
+    overflow: visible;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tp-grid--two > :nth-child(even) .tp-card {
+    --tp-strip: var(--tp-second);
+    --tp-on-strip: var(--tp-on-second);
+    --tp-strip-2: var(--tp-first);
+  }
+  .tp-card__visual {
+    position: relative;
+    margin-inline-start: .75rem;    // the strip starts beside the image
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--tp-radius);
+  }
+  .tp-card__media img {
+    border-radius: 0;
+    transform: none;
+  }
+
+  /* The strip */
+  .tp-card__strip {
+    position: relative;
+    z-index: 2;
+    width: fit-content;
+    min-width: 55%;
+    max-width: calc(100% - 1.25rem);
+    padding: .7rem 1.4rem .75rem 1.15rem;
+    border-radius: .9rem;
+    background: var(--tp-weave) var(--tp-strip);
+    color: var(--tp-on-strip);
+  }
+  .tp-card__visual + .tp-card__strip {
+    margin-top: -2.6rem;
+  }
+  // Without an image the strip leaves the corner free for a button, such as the one of the Shortlist add-on
+  .tp-card--no-media .tp-card__strip {
+    max-width: calc(100% - 4rem);
+  }
+  .tp-item-title {
+    margin: 0;
+    color: inherit;
+    font-family: var(--tp-tape-font, inherit);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.12;
+    text-wrap: balance;
+
+    a,
+    a:hover,
+    a:focus {
+      color: inherit;
+      text-decoration: none;
+    }
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tp-grid--stretch .tp-card__strip {
+      transition: padding-inline-end .45s cubic-bezier(.3, 1.6, .45, 1);
+    }
+    .tp-grid--stretch .tp-card:hover .tp-card__strip,
+    .tp-grid--stretch .tp-card:focus-within .tp-card__strip {
+      padding-inline-end: 3rem;
+    }
+  }
+
+  /* Featured: a second strip over the lower corner of the image */
+  .tp-card--featured .tp-card__visual::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset-block-end: 3.4rem;
+    inset-inline-end: 0;
+    width: 34%;
+    height: 1.9rem;
+    border-start-start-radius: .6rem;
+    border-end-start-radius: .6rem;
+    background: var(--tp-weave) var(--tp-strip-2);
+    pointer-events: none;
+  }
+
+  .tp-card__head {
+    padding: .8rem 0 0 1.15rem;
+  }
+  .tp-card__body {
+    padding: .6rem 0 0 1.15rem;
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 !important;
+    font-size: 1rem;
+    line-height: 1.4;
+
+    a {
+      color: var(--tp-accent);
+      font-weight: 600;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: 0 0 1rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 1) .tp-card__media {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 2.5rem;
+    padding: .8rem 1.75rem;
+    border: 0;
+    border-radius: .9rem;
+    background: var(--tp-weave) var(--tp-first);
+    color: var(--tp-on-first);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-weave) var(--tp-second);
+      color: var(--tp-on-second);
+    }
+  }
+}
+
+/* ---------- Article page: a wide title, the fields hang from a strip ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-family: var(--tp-tape-font, inherit);
+    font-size: clamp(2.25rem, 5.4vw, 4.5rem);
+    line-height: 1;
+    max-width: 16ch;
+  }
+  .tp-tape-kicker .tp-row {
+    padding: 0;
+    border: 0;
+  }
+  .tp-tape-kicker .tpp-item-category {
+    font-size: 0;
+
+    &::before {
+      content: none;
+    }
+  }
+  .tp-tape-kicker .tp-item-category,
+  .tp-tape-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a {
+      color: var(--tp-accent);
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+  }
+  .tp-tape-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: 3rem 0 0;
+    border: 0;
+    background: linear-gradient(var(--tp-first), var(--tp-first)) 0 0 / 100% 2.25rem no-repeat;
+    border-radius: .9rem .9rem 0 0;
+  }
+  .tp-tape-body .tp-extrafield__item {
+    display: flex !important;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 !important;
+    padding: .7rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+  .tp-tape-body .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-tape-body .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: end;
+  }
+  .tp-tape-body .tp-item-media :is(img, video, iframe, .image-title) {
+    max-height: 640px;
+    border-radius: var(--tp-radius);
+    object-fit: cover;
+    box-shadow: none;
+  }
+  /* One strip across the corner of the large image */
+  .tp-tape-body .tp-item-media {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block-end: 12%;
+      inset-inline-start: 0;
+      width: 34%;
+      height: 2.75rem;
+      border-radius: 0 .9rem .9rem 0;
+      background: var(--tp-weave) var(--tp-second);
+      pointer-events: none;
+    }
+    // A video or a slider keeps its controls free
+    &:has(video, iframe, .flexslider, .tz_image_gallery)::after {
+      content: none;
+    }
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.875rem;
+    line-height: 1.1;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 1.5rem;
+
+    img {
+      border-radius: var(--tp-radius);
+    }
+  }
+  .tp-tape-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: .6rem;
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-first);
+      border-color: var(--tp-first);
+      color: var(--tp-on-first);
+    }
+  }
+}
