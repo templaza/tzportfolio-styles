@@ -1,0 +1,18 @@
+// Design tokens of the Dossier style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set --tp-dossier-paper (the sheet), --tp-dossier-mark (the highlight) and --tp-dossier-mono (the font of labels).
+#portfolio.tp-style-dossier,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #14162b);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #14162b));
+  --tp-text: var(--bs-body-color, #46485c);
+  --tp-muted: var(--bs-secondary-color, #62647a);
+  --tp-border: var(--bs-border-color, #d6d3c8);
+  --tp-surface: var(--bs-tertiary-bg, #e9e6dc);
+  --tp-paper: var(--tp-dossier-paper, var(--bs-body-bg, #fff));
+  --tp-mark: var(--tp-dossier-mark, #c8f53c);
+  --tp-mark-ink: var(--tp-dossier-mark-ink, #14162b);
+  --tp-mono: var(--tp-dossier-mono, ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace);
+  --tp-radius: .375rem;
+  --tp-card-ratio: 16 / 9;
+}

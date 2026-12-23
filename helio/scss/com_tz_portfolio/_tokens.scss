@@ -1,0 +1,17 @@
+// Design tokens of the Helio style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set the accent with --tp-helio-sun and --tp-helio-ink.
+#portfolio.tp-style-helio,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #0f5f73);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #0b2a33));
+  --tp-text: var(--bs-body-color, #3b5560);
+  --tp-muted: var(--bs-secondary-color, #5b747e);
+  --tp-border: var(--bs-border-color, #d3e1e6);
+  --tp-surface: var(--bs-tertiary-bg, #eaf3f6);
+  --tp-sun: var(--tp-helio-sun, #ffc22e);
+  --tp-ink: var(--tp-helio-ink, #0b2a33);
+  --tp-radius: 1rem;
+  --tp-radius-sm: .625rem;
+  --tp-card-ratio: 4 / 3;
+}

@@ -1,0 +1,114 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-dossier,
+.tz_portfolio[id^="TzContent"] {
+
+  /* Style option "Image Ratio": every image has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  /* Style option "Images without Colour" */
+  .tp-grid--mono .tp-card__media img {
+    filter: grayscale(1) contrast(1.05);
+    transition: filter .35s ease;
+  }
+  .tp-grid--mono .tp-card:hover .tp-card__media img,
+  .tp-grid--mono .tp-card:focus-within .tp-card__media img {
+    filter: none;
+  }
+  @media (hover: none) {
+    .tp-grid--mono .tp-card__media img {
+      filter: none;
+    }
+  }
+
+  /* The folder tab with the category */
+  .tp-file__tab {
+    position: absolute;
+    z-index: 1;
+    bottom: 100%;
+    left: -1px;
+    max-width: 80%;
+    margin: 0;
+    padding: .3rem .875rem .25rem;
+    overflow: hidden;
+    border: 1px solid var(--tp-heading);
+    border-bottom: 0;
+    border-radius: var(--tp-radius) var(--tp-radius) 0 0;
+    background: var(--tp-paper);
+    color: var(--tp-heading);
+    font-family: var(--tp-mono);
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color .2s ease, color .2s ease;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+  .tp-card:hover .tp-file__tab,
+  .tp-card:focus-within .tp-file__tab {
+    background: var(--tp-mark);
+    color: var(--tp-mark-ink);
+  }
+
+  /* Facts: a ruled list, label on the left, value on the right */
+  .tp-file__facts {
+    margin: auto 0 0;
+    padding-top: 1rem;
+  }
+  .tp-file__fact {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .45rem 0;
+    border-top: 1px dashed var(--tp-border);
+
+    dt {
+      flex: none;
+      margin: 0;
+      color: var(--tp-muted);
+      font-family: var(--tp-mono);
+      font-size: .75rem;
+      font-weight: 400;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    dd {
+      margin: 0;
+      color: var(--tp-heading);
+      font-weight: 600;
+      text-align: end;
+
+      p {
+        margin: 0;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tp-file__tab,
+    .tp-card__media img {
+      transition: none;
+    }
+  }
+}
