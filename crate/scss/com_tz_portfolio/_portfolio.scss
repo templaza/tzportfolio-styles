@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Crate: every card is a cardboard box. Two flaps lie on top, the image is
+   on the front and a shipping label with the extra fields is glued over its
+   lower edge. On hover the flaps open. Featured articles take two columns.
+   ========================================================================== */
+
+#portfolio.tp-style-crate,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: stickers, the active one is filled ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+    margin-bottom: 2rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .55rem 1rem;
+      border: 0;
+      border-radius: 3px;
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      box-shadow: inset 0 0 0 2px var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tp-card__visual {
+    position: relative;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .tp-card__media img {
+    transform: none;
+  }
+  .tp-card__head,
+  .tp-card__body {
+    padding: 0;
+  }
+  .tp-item-title {
+    margin: 0;
+    color: var(--tp-label-ink);
+    font-size: 1.3125rem;
+    line-height: 1.2;
+
+    a {
+      color: var(--tp-label-ink);
+    }
+    a:hover,
+    a:focus {
+      color: var(--tp-label-ink);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .2rem !important;
+    color: var(--tp-label-muted);
+    font-size: .9375rem;
+
+    a {
+      color: var(--tp-label-muted);
+      font-weight: 500;
+    }
+    a:hover {
+      color: var(--tp-label-ink);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: .5rem 0 0 !important;
+    color: var(--tp-label-muted);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .6rem 0 0;
+    color: var(--tp-label-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- Featured articles: two columns wide, the same height as their neighbours ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) {
+    @media (min-width: 960px) {
+      grid-auto-flow: dense;
+
+      > :has(> .tp-card--featured) {
+        grid-column: span 2;
+      }
+      .tp-card--featured .tp-card__media {
+        aspect-ratio: 8.35 / 3;
+      }
+      .tp-card--featured .tp-facts {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .tp-card--featured .tp-facts__item:nth-child(4n + 3) {
+        padding-inline-start: .6rem;
+        border-inline-start: 1px solid var(--tp-label-ink);
+      }
+    }
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 1) .tp-card__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 1.5rem;
+    padding: .7rem 1.5rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+/* ---------- Article page: a wide image, the data as a shipping label ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1.04;
+    
+  }
+  .tp-crate-kicker .tp-item-category,
+  .tp-crate-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a {
+      color: var(--tp-accent);
+      font-weight: 500;
+    }
+  }
+  /* The extra fields as a shipping label on a piece of board */
+  .tp-crate-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: .5rem 1.25rem 1rem;
+    border: 14px solid var(--tp-board);
+    background: var(--tp-label);
+  }
+  .tp-crate-body .tp-extrafield__item {
+    display: grid !important;
+    grid-template-columns: 2fr 3fr;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0 !important;
+    padding: .7rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-label-ink);
+  }
+  .tp-crate-body .tp-extrafield__label {
+    color: var(--tp-label-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-crate-body .tp-extrafield__value {
+    overflow-wrap: anywhere;
+    color: var(--tp-label-ink);
+    font-family: var(--tp-figures);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: start;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+  .tp-crate-body .tp-item-media :is(img, video, iframe, .image-title) {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-crate-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: 0;
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}

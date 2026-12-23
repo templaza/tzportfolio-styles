@@ -1,0 +1,27 @@
+// Design tokens of the Crate style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-crate-* properties.
+#portfolio.tp-style-crate,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-crate-accent, var(--bs-link-color, #2b3f96));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #1a1512));
+  --tp-text: var(--bs-body-color, #4a423b);
+  --tp-muted: var(--bs-secondary-color, #6b625a);
+  --tp-border: var(--bs-border-color, #d9d3cc);
+  --tp-surface: var(--bs-tertiary-bg, #f1f2f6);
+  --tp-sheet: var(--tp-crate-sheet, var(--bs-body-bg, #fff));
+  --tp-board: var(--tp-crate-board, #d6ab76);
+  --tp-board-shade: var(--tp-crate-board-shade, #b98a55);
+  --tp-label: var(--tp-crate-label, #fff);
+  --tp-label-ink: var(--tp-crate-label-ink, #1a1512);
+  --tp-label-muted: var(--tp-crate-label-muted, #5f564e);
+  --tp-figures: var(--tp-crate-figures, inherit);
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: 4 / 3;
+}
+
+[data-bs-theme=dark] :is(#portfolio.tp-style-crate, .tp-item-page, .tz_portfolio[id^="TzContent"]) {
+  --tp-board: var(--tp-crate-board, #7d5a35);
+  --tp-board-shade: var(--tp-crate-board-shade, #5f4326);
+}
