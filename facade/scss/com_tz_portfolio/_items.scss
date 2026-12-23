@@ -1,0 +1,153 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-facade,
+.tz_portfolio[id^="TzContent"] {
+
+  /* Style option "Image Ratio": every image has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  /* Style option "Roofline": the upper edge of the image */
+  .tp-grid--roof-street .tp-card__media,
+  .tp-grid--roof-gable .tp-card__media {
+    clip-path: var(--tp-roof-gable);
+  }
+  .tp-grid--roof-step .tp-card__media,
+  .tp-grid--roof-street > :nth-child(4n + 2) .tp-card__media {
+    clip-path: var(--tp-roof-step);
+  }
+  .tp-grid--roof-mansard .tp-card__media,
+  .tp-grid--roof-street > :nth-child(4n + 3) .tp-card__media {
+    clip-path: var(--tp-roof-mansard);
+  }
+  .tp-grid--roof-street > :nth-child(4n) .tp-card__media {
+    clip-path: var(--tp-roof-saw);
+  }
+
+  /* The Shortlist add-on puts its button on the roof: move it onto the wall */
+  .tz-shortlist--card {
+    top: auto;
+    bottom: .75rem;
+  }
+
+  /* Status plate at the foot of the image */
+  .tp-card__status {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    padding: .35rem .8rem .3rem;
+    background: var(--tp-front);
+    color: var(--tp-heading);
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    pointer-events: none;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  /* Price and energy class on one line */
+  .tp-card__price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .3rem;
+
+    strong {
+      color: var(--tp-heading);
+      font-family: var(--tp-display);
+      font-size: 1.75rem;
+      font-weight: var(--tp-display-weight);
+      line-height: 1.1;
+    }
+    p {
+      margin: 0;
+    }
+  }
+
+  /* Panes: the extra fields behind the bars of a window */
+  .tp-panes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    margin: 0;
+    padding: 2px;
+    background: var(--tp-heading);
+    border-radius: 2px;
+  }
+  .tp-panes__item {
+    padding: .5rem .75rem .55rem;
+    background: var(--tp-front);
+    transition: background .3s ease, color .3s ease;
+
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+    &:nth-child(2) {
+      transition-delay: .07s;
+    }
+    &:nth-child(3) {
+      transition-delay: .14s;
+    }
+    &:nth-child(4) {
+      transition-delay: .21s;
+    }
+  }
+  .tp-panes__label {
+    margin: 0;
+    color: var(--tp-muted);
+    font-size: .8438rem;
+    font-weight: 400;
+    line-height: 1.3;
+    transition: color .3s ease;
+  }
+  .tp-panes__value {
+    margin: 0;
+    color: var(--tp-heading);
+    font-weight: 600;
+    line-height: 1.3;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+/* Energy class, as on the European label. Also used on the article page. */
+.tp-energy {
+  display: inline-grid;
+  flex: none;
+  place-items: center start;
+  min-width: 42px;
+  height: 26px;
+  padding-inline: .55rem .95rem;
+  background: #6f6986;
+  color: #fff;
+  font-size: .9375rem;
+  font-weight: 700;
+  line-height: 1;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%);
+}
+.tp-energy--a { background: #1f7a4d; }
+.tp-energy--b { background: #3f8a3c; }
+.tp-energy--c { background: #8fae2e; color: #232046; }
+.tp-energy--d { background: #f2c832; color: #232046; }
+.tp-energy--e { background: #ee9a34; color: #232046; }
+.tp-energy--f { background: #c9502a; }
+.tp-energy--g { background: #b83232; }
