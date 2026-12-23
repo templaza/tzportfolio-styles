@@ -1,0 +1,23 @@
+// Design tokens of the Trellis style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-trellis-* properties.
+#portfolio.tp-style-trellis,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-trellis-accent, var(--bs-link-color, #4155b4));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #1d2b19));
+  --tp-text: var(--bs-body-color, #46533f);
+  --tp-muted: var(--bs-secondary-color, #5f6c58);
+  --tp-border: var(--bs-border-color, #ccd6c5);
+  --tp-surface: var(--bs-tertiary-bg, #e9f0e2);
+  --tp-sheet: var(--tp-trellis-sheet, var(--bs-body-bg, #fff));
+  --tp-stem: var(--tp-trellis-stem, #44682f);
+  --tp-leaf: var(--tp-trellis-leaf, #8db36e);
+  --tp-bud: var(--tp-trellis-bud, #4a5fc0);
+  --tp-radius: .4rem;
+  --tp-radius-sm: .25rem;
+  --tp-card-ratio: 4 / 5;
+  // The trellis itself: laths that cross at 45 degrees
+  --tp-lattice:
+    repeating-linear-gradient(45deg, var(--tp-border) 0 2px, transparent 2px 15.556px),
+    repeating-linear-gradient(-45deg, var(--tp-border) 0 2px, transparent 2px 15.556px);
+}
