@@ -104,6 +104,11 @@
     p {
       margin: 0;
     }
+    // A field that links to the search keeps the colour of the ribbon text
+    a {
+      color: inherit !important;
+      text-decoration: none;
+    }
   }
   .tp-card__visual:not(:has(.tp-card__ribbon)) {
     padding-bottom: 0;
