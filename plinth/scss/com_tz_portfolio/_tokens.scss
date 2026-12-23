@@ -1,0 +1,19 @@
+// Design tokens of the Plinth style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set --tp-plinth-label (paper of the label), --tp-plinth-mark (hover) and --tp-plinth-display (font of the names).
+#portfolio.tp-style-plinth,
+.tp-style-plinth .tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #16201f);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #16201f));
+  --tp-text: var(--bs-body-color, #43504d);
+  --tp-muted: var(--bs-secondary-color, #5d6a67);
+  --tp-border: var(--bs-border-color, #c6cfcb);
+  --tp-surface: var(--bs-tertiary-bg, #e1e6e2);
+  --tp-label: var(--tp-plinth-label, #fff);
+  --tp-label-ink: #16201f;
+  --tp-label-text: #4b5754;
+  --tp-mark: var(--tp-plinth-mark, #d93a1e);
+  --tp-display: var(--tp-plinth-display, inherit);
+  --tp-radius: 0;
+  --tp-card-ratio: 1 / 1;
+}
