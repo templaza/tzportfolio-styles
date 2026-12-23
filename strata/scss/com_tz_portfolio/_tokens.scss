@@ -1,0 +1,19 @@
+// Design tokens of the Strata style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-strata-* properties.
+#portfolio.tp-style-strata,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-strata-accent, var(--bs-link-color, #be3a08));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #15171a));
+  --tp-text: var(--bs-body-color, #4a4e54);
+  --tp-muted: var(--bs-secondary-color, #6a6f76);
+  --tp-border: var(--bs-border-color, #d5d2ca);
+  --tp-surface: var(--bs-tertiary-bg, #eceae4);
+  --tp-sheet: var(--tp-strata-sheet, var(--bs-body-bg, #fff));
+  --tp-plate: var(--tp-strata-plate, #15171a);
+  --tp-filament: var(--tp-strata-filament, #ff5a1f);
+  --tp-mono: var(--tp-strata-mono, ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace);
+  --tp-radius: .25rem;
+  --tp-radius-sm: .25rem;
+  --tp-card-ratio: 4 / 3;
+}
