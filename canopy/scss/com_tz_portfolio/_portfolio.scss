@@ -1,0 +1,324 @@
+/* ==========================================================================
+   Canopy: every card is an umbrella. The image is the cloth, the extra fields
+   stand on both sides of the shaft, and the title is written below.
+   ========================================================================== */
+
+#portfolio.tp-style-canopy,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: words, the current one stands under a small canopy ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .25rem 1.75rem;
+    margin-bottom: 2.5rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      position: relative;
+      display: block;
+      padding: .9rem 0 .35rem;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--tp-text);
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      color: var(--tp-heading);
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 30px;
+        height: 15px;
+        margin-left: -15px;
+        background: var(--tp-accent);
+        mask: var(--tp-canopy-mask) 0 0 / 100% 100% no-repeat;
+      }
+    }
+  }
+
+  /* ---------- Grid ---------- */
+  .tp-grid {
+    align-items: start;
+    row-gap: 3.5rem;
+  }
+  // The masonry script sets the rows itself
+  .tp-grid.tp-masonry--ready {
+    row-gap: 0;
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-align: center;
+  }
+  // The tip on top of the canopy
+  .tp-card__visual {
+    order: 0;
+    position: relative;
+    padding-top: 9px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: calc(50% - 2px);
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--tp-shaft);
+    }
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .tp-card__media img {
+    border-radius: 0;
+    transform: none;
+  }
+  .tp-card__head {
+    order: 2;
+    padding: 1rem .5rem 0;
+  }
+  .tp-card__body {
+    order: 3;
+    padding: .6rem .5rem 0;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.375rem;
+    line-height: 1.2;
+    text-wrap: balance;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    justify-content: center;
+    margin: 0 0 .3rem !important;
+    font-size: 1rem;
+    line-height: 1.4;
+
+    a {
+      color: var(--tp-accent);
+      font-weight: 600;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  // Featured: the tip and the shaft in the accent colour
+  .tp-card--featured {
+    --tp-shaft: var(--tp-accent);
+  }
+  .tp-item-introtext {
+    margin: 0 auto .75rem !important;
+    max-width: 44ch;
+    color: var(--tp-text);
+    font-size: 1rem;
+    text-wrap: pretty;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .25rem 0 0;
+  }
+
+  /* ---------- Masonry: two heights, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 1) .tp-card__media {
+    aspect-ratio: 5 / 4;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 2.5rem;
+    width: auto;
+    min-height: 0;
+    height: auto;
+    line-height: 1.4;
+    padding: .7rem 1.6rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: 1.6rem 1.6rem .3rem .3rem;
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--bs-body-bg, #fff);
+    }
+  }
+}
+
+/* ---------- Article page: a wide canopy, then the story with the fields beside it ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -.025em;
+    max-width: 18ch;
+  }
+  .tp-canopy-kicker .tp-row {
+    padding: 0;
+    border: 0;
+  }
+  .tp-canopy-kicker .tpp-item-category {
+    font-size: 0;
+
+    &::before {
+      content: none;
+    }
+  }
+  .tp-canopy-kicker .tp-item-category,
+  .tp-canopy-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a {
+      color: var(--tp-accent);
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+  }
+  .tp-canopy-cover .tp-item-media {
+    background: none;
+    :is(img, .image-title) {
+      background: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    // Only a picture gets the outline. Videos and galleries keep their corners and their buttons.
+    img {
+      width: 100%;
+    }
+    &:not(:has(iframe, video, audio, [class*="slider"], [class*="gallery"], [class*="carousel"])) img {
+      aspect-ratio: 20 / 10;
+      max-height: none;
+      object-fit: cover;
+      mask: var(--tp-canopy-mask) 50% 0 / 100% 100% no-repeat;
+    }
+  }
+  .tp-canopy-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    border-top: 3px solid var(--tp-accent);
+    background: none;
+  }
+  .tp-canopy-body .tp-extrafield__item {
+    display: flex !important;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 !important;
+    padding: .8rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+  }
+  .tp-canopy-body .tp-extrafield__label {
+    flex: none;
+    color: var(--tp-muted);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-canopy-body .tp-extrafield__value {
+    min-width: 0;
+    color: var(--tp-heading);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-align: end;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 2rem 1.5rem;
+
+    img {
+      border-radius: 0;
+      aspect-ratio: 20 / 11;
+      object-fit: cover;
+      mask: var(--tp-canopy-mask) 50% 0 / 100% 100% no-repeat;
+    }
+  }
+  .tp-canopy-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: .25rem;
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--bs-body-bg, #fff);
+    }
+  }
+}

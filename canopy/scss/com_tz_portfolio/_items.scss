@@ -1,0 +1,149 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-canopy,
+.tz_portfolio[id^="TzContent"] {
+
+  /* The outline of an open umbrella. The mask lies on a wrapper, so that buttons of add-ons are not cut off. */
+  .tp-card__cloth {
+    position: relative;
+    overflow: hidden;
+    mask: var(--tp-canopy-mask) 50% 0 / 100% 100% no-repeat;
+  }
+  .tp-grid--ribs .tp-card__cloth::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--tp-canopy-ribs) 50% 0 / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tp-grid--open .tp-card__cloth {
+      mask-size: 90% 100%;
+      transition: mask-size .5s cubic-bezier(.2, 1.3, .4, 1);
+
+      &::after {
+        background-size: 90% 100%;
+        transition: background-size .5s cubic-bezier(.2, 1.3, .4, 1);
+      }
+    }
+    .tp-grid--open .tp-card:hover .tp-card__cloth,
+    .tp-grid--open .tp-card:focus-within .tp-card__cloth {
+      mask-size: 100% 100%;
+
+      &::after {
+        background-size: 100% 100%;
+      }
+    }
+  }
+
+  /* Style option "Image Ratio": every image has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  // The Shortlist add-on puts its button in the corner of the card, where the outline leaves room
+  .tz-shortlist--card {
+    inset: 0 0 auto auto;
+  }
+  .tp-card--no-media:has(> .tz-shortlist--card) .tp-card__head {
+    padding-inline: 48px;
+  }
+
+  /* Extra fields to the left and right of the shaft, which ends in a handle */
+  .tp-facts {
+    order: 1;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem 0;
+    margin: 0;
+    padding: .35rem 0 .5rem;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+    // The shaft starts at the lower edge of the image, in the middle
+    &::before {
+      top: -1rem;
+      bottom: 11px;
+      left: calc(50% - 1.5px);
+      width: 3px;
+      background: var(--tp-shaft);
+    }
+    &::after {
+      bottom: 0;
+      left: calc(50% - 1.5px);
+      width: 23px;
+      height: 12px;
+      border: 3px solid var(--tp-shaft);
+      border-top: 0;
+      border-radius: 0 0 12px 12px;
+    }
+    // An even number of fields fills both sides, so the handle hangs below
+    &:not(:has(> :nth-child(odd):last-child)) {
+      padding-bottom: 1.75rem;
+    }
+  }
+  .tp-card--no-media .tp-facts::before {
+    top: 0;
+  }
+  .tp-facts__item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-inline: .5rem 1.1rem;
+    text-align: end;
+
+    &:nth-child(even) {
+      padding-inline: 1.1rem .5rem;
+      text-align: start;
+    }
+  }
+  .tp-facts__value {
+    order: 1;
+    margin: 0;
+    color: var(--tp-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+
+    // Links and lists are longer than figures
+    &:has(a, ul, ol, img) {
+      font-size: 1rem;
+      letter-spacing: 0;
+      line-height: 1.4;
+    }
+    p,
+    ul,
+    ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+  .tp-facts__label {
+    order: 2;
+    margin: 0;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+}
