@@ -1,0 +1,309 @@
+/* ==========================================================================
+   Baseline: every card is one half of a court, seen from above. White lines
+   divide it into image, title and service boxes, and it ends at the net.
+   ========================================================================== */
+
+#portfolio.tp-style-baseline,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: words on one line, a ball lies beside the active one ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .25rem 1.75rem;
+    margin-bottom: 2.25rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      min-height: 44px;
+      padding: .35rem 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    > * > a::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border: 2.5px solid var(--tp-heading);
+      border-radius: 50%;
+    }
+    > * > a:hover::before,
+    > .tp-active > a::before {
+      background: var(--tp-accent);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: visible;
+    border: var(--tp-line-width) solid var(--tp-line);
+    border-bottom: 0;
+    border-radius: 0;
+    background: var(--tp-ground);
+    box-shadow: none;
+    color: var(--tp-on);
+  }
+  .tp-card__visual {
+    position: relative;
+    overflow: hidden;
+    border-bottom: var(--tp-line-width) solid var(--tp-line);
+    border-radius: 0;
+    background: none;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: rgba(127, 127, 127, .2);
+
+    img {
+      border-radius: 0;
+      transform: none;
+      transition: transform .6s cubic-bezier(.2, .8, .3, 1);
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: scale(1.04);
+  }
+  .tp-card__head {
+    display: block;
+    padding: 1rem 1.1rem 1.1rem;
+  }
+  .tp-card__kind {
+    margin: 0 0 .2rem;
+    color: var(--tp-on);
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+
+    a,
+    a:hover,
+    a:focus {
+      position: relative;
+      z-index: 2;
+      color: inherit;
+      text-decoration: none;
+    }
+    a:hover,
+    a:focus {
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+  }
+  .tp-item-title {
+    margin: 0;
+    color: var(--tp-on);
+    font-size: 1.625rem;
+    line-height: 1.1;
+
+    a,
+    a:hover {
+      color: var(--tp-on);
+    }
+    a {
+      text-decoration: none;
+    }
+    // The whole card leads to the article, links inside stay on top of it
+    a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+  }
+  .tp-card:hover .tp-item-title a,
+  .tp-item-title a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: .16em;
+  }
+  .tp-card:has(.tp-item-title a:focus-visible) {
+    outline: 3px solid var(--tp-heading);
+    outline-offset: 4px;
+
+    a:focus-visible {
+      outline: 0;
+    }
+  }
+  .tp-portfolio__info {
+    position: relative;
+    z-index: 2;
+    margin: .5rem 0 0;
+    color: var(--tp-on);
+    font-size: .9375rem;
+
+    a {
+      color: inherit;
+    }
+  }
+  .tp-card__edit,
+  .tz-shortlist--card,
+  .tp-item-readmore {
+    z-index: 3;
+  }
+  // Without an image the button of the Shortlist add-on would sit on the title
+  .tp-card--no-media:has(> .tz-shortlist--card) .tp-card__head {
+    padding-inline-end: 4rem;
+  }
+  .tp-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0;
+
+    > * {
+      margin-inline: 1.1rem;
+    }
+    > .tp-facts {
+      margin: auto 0 0;
+    }
+  }
+  .tp-item-introtext {
+    margin-bottom: 1.1rem;
+    color: var(--tp-on);
+
+    a {
+      position: relative;
+      z-index: 2;
+      color: inherit;
+    }
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+  .tp-item-readmore {
+    position: relative;
+    align-self: flex-start;
+    margin-block: .9rem 1rem;
+    color: var(--tp-on);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+
+    &:hover {
+      color: var(--tp-on);
+    }
+  }
+  /* The net: a white tape and the mesh below it */
+  .tp-card__net {
+    display: block;
+    height: 25px;
+    margin: auto calc(var(--tp-line-width) * -1) 0;
+    border-top: 8px solid var(--tp-line);
+    background:
+      repeating-linear-gradient(90deg, rgba(15, 46, 36, .75) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(rgba(15, 46, 36, .75) 0 1px, transparent 1px 7px),
+      var(--tp-ground);
+  }
+  .tp-card__body + .tp-card__net {
+    margin-top: 0;
+  }
+  .tp-card--plain .tp-card__net {
+    opacity: .75;
+  }
+}
+
+/* ---------- Load more ---------- */
+#portfolio.tp-style-baseline .tp-load-more {
+  &,
+  &:hover,
+  &:focus {
+    min-height: 48px;
+    border: 0;
+    background: var(--tp-heading);
+    color: var(--bs-body-bg, #fff);
+    font-weight: 700;
+  }
+}
+
+/* ---------- Single article ---------- */
+.tp-item-page {
+  .tp-baseline-kicker .tp-item-category,
+  .tp-baseline-kicker .tpp-item-category {
+    color: var(--tp-muted);
+
+    a {
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+    .tp-icon {
+      display: none;
+    }
+  }
+  .tp-baseline-body img {
+    border-radius: 0;
+  }
+  .tp-baseline-body .tp-item-media .tp-image a,
+  .tp-baseline-body .tp-item-media .tp-image > img {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* Extra fields: the service boxes again, on the blue ground */
+  .tp-baseline-body .tp-extrafield__list {
+    padding: 0;
+    border: var(--tp-line-width) solid #fff;
+    border-radius: 0;
+    background: var(--tp-baseline-hard, #a9cde8);
+    box-shadow: none;
+    color: #0f2e24;
+  }
+  .tp-baseline-body .tp-extrafield__item {
+    display: block;
+    margin: 0;
+    padding: .8rem 1.1rem .9rem;
+    border: 0;
+
+    + .tp-extrafield__item {
+      border-top: var(--tp-line-width) solid #fff;
+    }
+  }
+  .tp-baseline-body .tp-extrafield__label {
+    width: auto;
+    color: inherit;
+    font-size: .9375rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.4;
+    text-transform: none;
+  }
+  .tp-baseline-body .tp-extrafield__value {
+    color: inherit;
+    font-size: 1.0625rem;
+    font-weight: 700;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+  // The label and the link inside it both look like a pill in the core CSS, one is enough
+  .tp-baseline-info .tpp-item-tags .badge a,
+  .tp-baseline-info .tpp-item-tags .badge a:hover,
+  .tp-baseline-info .tpp-item-tags .badge a:focus {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+  .tp-baseline-info .tpp-item-tags .badge a:hover {
+    text-decoration: underline;
+  }
+}
