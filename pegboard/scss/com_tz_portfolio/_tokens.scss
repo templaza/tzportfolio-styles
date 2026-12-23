@@ -1,0 +1,28 @@
+// Design tokens of the Pegboard style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own paper colors with --tp-pegboard-1 ... --tp-pegboard-5 and the board with
+// --tp-pegboard-board and --tp-pegboard-hole.
+#portfolio.tp-style-pegboard,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #cf3620);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #3b1a33));
+  --tp-text: var(--bs-body-color, #5c4356);
+  --tp-muted: var(--bs-secondary-color, #7a6274);
+  --tp-border: var(--bs-border-color, #e6dbe2);
+  --tp-surface: var(--bs-tertiary-bg, #faf0f2);
+  --tp-card-ratio: 4 / 3;
+  --board: var(--tp-pegboard-board, var(--tp-surface));
+  --hole: var(--tp-pegboard-hole, rgba(59, 26, 51, .16));
+  --sheet: var(--tp-pegboard-sheet, var(--bs-body-bg, #fff));
+  --sheet-edge: polygon(0 .6%, 23% 0, 51% .8%, 78% .1%, 100% .7%, 99.5% 27%, 100% 55%, 99.3% 81%, 99.8% 99.4%, 72% 100%, 46% 99.3%, 19% 99.9%, .3% 99.2%, .8% 74%, 0 47%, .6% 22%);
+  --peg: var(--tp-pegboard-1, #ee4a33);
+  --on-peg: #3b1a33;
+}
+[data-bs-theme="dark"] {
+  #portfolio.tp-style-pegboard,
+  .tp-item-page,
+  .tz_portfolio[id^="TzContent"] {
+    --hole: var(--tp-pegboard-hole, rgba(0, 0, 0, .3));
+    --sheet: var(--tp-pegboard-sheet, var(--bs-secondary-bg, #fff));
+  }
+}
