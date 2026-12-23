@@ -67,13 +67,21 @@ if($items = $this -> items){
         $vars['--tp-card-ratio']    = $m[1].' / '.$m[2];
         $gridClass[]                = 'tp-grid--ratio';
     }
-    // Slip: the first field that is a count ("143", "143 times", "143x"), or the field named in the options
+    // Slip: the first field that is a count ("143", "143 times", "143x"), or the field named in the options. "hits" takes the views of the article.
     $slipField  = trim((string) $tplParams -> get('stamps_field', ''));
-    $countOf    = function($field) use ($slipField){
+    $slipHits   = strtolower($slipField) == 'hits';
+    $countOf    = function($field) use ($slipField, $slipHits){
+        if($slipHits){
+            return 0;
+        }
         $text   = trim(html_entity_decode(strip_tags((string) $field -> getListing()), ENT_QUOTES, 'UTF-8'));
         if($slipField !== ''){
             return strcasecmp($slipField, trim(strip_tags((string) $field -> getTitle()))) == 0 && preg_match('/\d[\d.,\s]*/', $text, $m)
                 ? (int) preg_replace('/\D/', '', $m[0]) : 0;
+        }
+        // A year is not a count
+        if(preg_match('/^(19|20)\d\d$/', $text)){
+            return 0;
         }
         return preg_match('/^(\d{1,3}(?:[.,\s]\d{3})+|\d+)(?:\s*[x\x{00d7}]|\s+\p{L}+)?$/iu', $text, $m) ? (int) preg_replace('/\D/', '', $m[1]) : 0;
     };
@@ -81,6 +89,10 @@ if($items = $this -> items){
     $most       = 0;
     if($tplParams -> get('stamps', 1)){
         foreach($items as $item){
+            if($slipHits){
+                $most = max($most, (int) $item -> hits);
+                continue;
+            }
             foreach(!empty($item -> extrafields) ? $item -> extrafields : array() as $field){
                 if($count = $countOf($field)){
                     $most = max($most, $count);
@@ -89,6 +101,12 @@ if($items = $this -> items){
             }
         }
     }
+    $slipHtml   = function($label, $value, $count) use ($stamps, $most){
+        $filled = max(1, (int) round($stamps * $count / $most));
+        return '<p class="tp-slip"><span class="tp-slip__label">'.$this -> escape(strip_tags((string) $label)).'</span> <strong>'
+            .$this -> escape(trim(strip_tags((string) $value))).'</strong> <span class="tp-slip__stamps" aria-hidden="true">'
+            .str_repeat('<i class="is-on"></i>', $filled).str_repeat('<i></i>', $stamps - $filled).'</span></p>';
+    };
     $styleAttr  = '';
     foreach($vars as $var => $value){
         $styleAttr .= $var.':'.$value.';';
@@ -217,17 +235,14 @@ echo $enable_masonry?' data-tp-masonry="'.($pparams -> get('masonry_layout', 'pa
 
         // The first count becomes the slip, the other fields are listed in the pocket
         $facts  = array();
-        $slip   = '';
+        $slip   = $slipHits && $most && $item -> hits ? $slipHtml(Text::_('JGLOBAL_HITS'), (int) $item -> hits, (int) $item -> hits) : '';
         foreach(!empty($item -> extrafields) ? $item -> extrafields : array() as $field){
             $count  = $most && $slip === '' ? $countOf($field) : 0;
             if(!$count){
                 $facts[]    = array($field -> getTitle(), $field -> getListing());
                 continue;
             }
-            $filled = max(1, (int) round($stamps * $count / $most));
-            $slip   = '<p class="tp-slip"><span class="tp-slip__label">'.$this -> escape(strip_tags((string) $field -> getTitle())).'</span> <strong>'
-                .$this -> escape(trim(strip_tags((string) $field -> getListing()))).'</strong> <span class="tp-slip__stamps" aria-hidden="true">'
-                .str_repeat('<i class="is-on"></i>', $filled).str_repeat('<i></i>', $stamps - $filled).'</span></p>';
+            $slip   = $slipHtml($field -> getTitle(), $field -> getListing(), $count);
         }
         if($factLimit > 0 && $facts){ ?>
                 <dl class="tp-facts">
