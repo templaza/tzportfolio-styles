@@ -1,0 +1,27 @@
+// Design tokens of the Classified style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-classified-* properties.
+#portfolio.tp-style-classified,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-classified-accent, var(--bs-link-color, #b01218));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #1a1311));
+  --tp-text: var(--bs-body-color, #3b2b25);
+  --tp-muted: var(--bs-secondary-color, #705548);
+  --tp-border: var(--bs-border-color, #1a1311);
+  --tp-surface: var(--bs-tertiary-bg, #fce8db);
+  --tp-sheet: var(--tp-classified-sheet, var(--bs-body-bg, #fff));
+  --tp-pen: var(--tp-classified-pen, #c4161c);
+  --tp-paper: var(--tp-classified-paper, #f6cdb4);
+  --tp-marker: var(--tp-classified-marker, #ffe93b);
+  --tp-print: grayscale(1) contrast(.95) brightness(1.14);
+  --tp-print-blend: multiply;
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: 3 / 2;
+}
+[data-bs-theme="dark"] :is(#portfolio.tp-style-classified, .tp-item-page, .tz_portfolio[id^="TzContent"]) {
+  --tp-accent: var(--tp-classified-accent, var(--bs-link-color, #ff9084));
+  --tp-pen: var(--tp-classified-pen, #ff5f54);
+  --tp-print: grayscale(1) sepia(.25) contrast(1.05) brightness(.92);
+  --tp-print-blend: normal;
+}
