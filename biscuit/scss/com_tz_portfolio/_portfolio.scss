@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Biscuit: a colored panel, a cut-out that looks over its edge, a collar tag.
+   ========================================================================== */
+
+#portfolio.tp-style-biscuit,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: round buttons ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .6rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: flex;
+      align-items: center;
+      min-height: 3rem;
+      padding: .5rem 1.25rem;
+      border: 2px solid var(--tp-border);
+      border-radius: 3rem;
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--on-panel);
+      background: var(--tag);
+      color: var(--on-panel);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card__body {
+    padding: 1.1rem 0 0;
+  }
+  .tp-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+  .tp-item-title,
+  .tp-card__body > .title {
+    margin: 0;
+    font-family: var(--tp-biscuit-font, inherit);
+    font-size: 2rem;
+    font-weight: var(--tp-biscuit-weight, 700);
+    line-height: 1.1;
+
+    a {
+      color: var(--tp-heading);
+      text-decoration: none;
+    }
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 !important;
+    font-size: 1rem;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--tp-heading);
+      text-decoration: underline;
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext,
+  .tp-card__body > .description {
+    margin: .5rem 0 0 !important;
+    color: var(--tp-text);
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    margin-top: .75rem;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    min-height: 3.25rem;
+    padding-inline: 2rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: 3rem;
+    background: none;
+    color: var(--tp-heading);
+    font-weight: 700;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--bs-body-bg, #fff);
+    }
+  }
+}
+
+/* ---------- Article page: the picture on its panel, beside it the name and the facts ---------- */
+.tp-item-page .tp-biscuit-profile {
+  .tp-row,
+  &.tp-row {
+    align-items: center;
+  }
+  .tp-item-media {
+    position: relative;
+    padding-top: 9%;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 17% 0 0;
+      border-radius: var(--tp-radius);
+      background: var(--tp-biscuit-page, var(--tp-biscuit-1, #cfc0f7));
+    }
+  }
+  .tp-item-media .tp-image {
+    position: relative;
+    margin: 0;
+    background: none;
+  }
+  .tp-item-media .tp-image a,
+  .tp-item-media .tp-image > img {
+    display: block;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tp-item-media .tp-image img {
+    width: 100%;
+    max-height: 38rem;
+    aspect-ratio: 1;
+    border-radius: 0 0 var(--tp-radius) var(--tp-radius);
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .tp-item-title {
+    margin: 0 0 1rem;
+    font-family: var(--tp-biscuit-font, inherit);
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: var(--tp-biscuit-weight, 700);
+    line-height: .92;
+  }
+  .tp-item-title + p,
+  .tpp-item > p {
+    font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+    line-height: 1.5;
+  }
+  .tp-extrafield__list {
+    display: block;
+    margin-top: 2rem;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px dashed var(--tp-border);
+    border-radius: 0;
+    background: none;
+  }
+  .tp-extrafield__item {
+    margin: 0 !important;
+    padding: .8rem 0;
+    border: 0;
+    border-top: 2px dashed var(--tp-border);
+    font-size: 1.0625rem;
+  }
+  .tp-extrafield__label {
+    flex-basis: 40%;
+    font-size: 1em;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-extrafield__value {
+    font-weight: 700;
+  }
+}
+.tp-item-page .tp-biscuit-story {
+  font-size: 1.1875rem;
+  line-height: 1.7;
+
+  h2,
+  h3 {
+    margin: 2.25rem 0 .5rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+}
+.tp-item-page .tp-biscuit-info {
+  .tp-row {
+    border: 0 !important;
+  }
+  .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      display: none;
+    }
+    [class^=tag-list] a {
+      padding: .35rem .9rem;
+      border: 0;
+      border-radius: 2rem;
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+      font-size: .9375rem;
+      font-weight: 600;
+    }
+    /* The link is the label, the badge around it stays empty */
+    .badge {
+      padding: 0;
+      background: none;
+    }
+  }
+}
+@media (min-width: 1200px) {
+  .tp-item-page .tp-biscuit-story,
+  .tp-item-page .tp-biscuit-info {
+    margin-inline-start: calc(40% + 28px);
+  }
+}
+.tp-item-page .tp-item-related {
+  > .title {
+    font-size: 1.875rem;
+  }
+  .tp-item-related__item {
+    img,
+    &:hover img {
+      aspect-ratio: 1;
+      border-radius: var(--tp-radius);
+      background: var(--tp-surface);
+      box-shadow: none;
+      object-fit: contain;
+      object-position: bottom;
+      transform: none;
+    }
+    a {
+      font-size: 1.125rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  }
+}

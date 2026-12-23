@@ -1,0 +1,179 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-biscuit,
+.tz_portfolio[id^="TzContent"] {
+
+  /* One color for each category */
+  .tp-card { --panel: var(--tp-biscuit-1, #cfc0f7); }
+  .tp-card--color-2 { --panel: var(--tp-biscuit-2, #ff8f66); }
+  .tp-card--color-3 { --panel: var(--tp-biscuit-3, #dcee3c); }
+  .tp-card--color-4 { --panel: var(--tp-biscuit-4, #f1dfcf); }
+  .tp-card--color-5 { --panel: var(--tp-biscuit-5, #a9d6e8); }
+  .tp-card--color-3 { --tag: var(--tp-biscuit-tag-2, #ffffff); }
+
+  .tp-card__visual {
+    position: relative;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--tp-radius);
+    background: var(--panel);
+  }
+
+  /* Style option "Image Ratio": every picture has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      display: block;
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      border-radius: 0;
+      object-fit: cover;
+    }
+  }
+
+  /* Style option "Cut-out Pictures": the panel is lower than the picture */
+  .tp-grid--cutout .tp-card__media {
+    border-radius: 0 0 var(--tp-radius) var(--tp-radius);
+    background: none;
+  }
+  .tp-grid--cutout .tp-card__visual::before {
+    content: "";
+    position: absolute;
+    inset: 16% 0 0;
+    border-radius: var(--tp-radius);
+    background: var(--panel);
+  }
+  .tp-grid--cutout .tp-card__media {
+    position: relative;
+
+    img {
+      padding-inline: 5%;
+      object-fit: contain;
+      object-position: bottom;
+      transform-origin: 50% 100%;
+      transition: transform .45s cubic-bezier(.3, 1.6, .5, 1);
+    }
+  }
+  .tp-grid--cutout .tp-card:hover .tp-card__media img {
+    transform: scale(1.05) rotate(-1.5deg);
+  }
+
+  /* The collar tag swings when the card is pointed at */
+  .tp-card__tag {
+    position: absolute;
+    z-index: 2;
+    bottom: .9rem;
+    inset-inline-end: .9rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 4.75rem;
+    height: 4.75rem;
+    margin: 0;
+    padding: .5rem .35rem .3rem;
+    border-radius: 50%;
+    background: var(--tag);
+    color: var(--on-panel);
+    text-align: center;
+    pointer-events: none;
+    transform-origin: 50% -8px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -13px;
+      width: 20px;
+      height: 20px;
+      margin-left: -10px;
+      border: 4px solid var(--cord);
+      border-radius: 50%;
+    }
+    dt {
+      order: 2;
+      font-size: .75rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    dd {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.15;
+
+      p {
+        margin: 0;
+      }
+    }
+  }
+  .tp-card:hover .tp-card__tag {
+    animation: tp-biscuit-swing 1.1s ease-in-out;
+  }
+
+  /* Facts: the label and the value in one line */
+  .tp-facts {
+    margin: .85rem 0 0;
+  }
+  .tp-facts__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .45rem;
+    border-top: 2px dashed var(--tp-border);
+  }
+  .tp-facts__label {
+    flex: none;
+    margin: 0;
+    color: var(--tp-muted);
+    font-weight: 400;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-heading);
+    font-weight: 700;
+    text-align: end;
+
+    p {
+      margin: 0;
+    }
+  }
+  .tp-balls {
+    display: flex;
+    gap: .25rem;
+
+    i {
+      width: .95rem;
+      height: .95rem;
+      border: 2px solid var(--tp-border);
+      border-radius: 50%;
+    }
+    .is-on {
+      border-color: var(--cord);
+      background: var(--cord);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tp-card__media img {
+      transition: none;
+    }
+    .tp-card:hover .tp-card__tag {
+      animation: none;
+    }
+  }
+}
+@keyframes tp-biscuit-swing {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(16deg); }
+  45% { transform: rotate(-12deg); }
+  70% { transform: rotate(6deg); }
+}
