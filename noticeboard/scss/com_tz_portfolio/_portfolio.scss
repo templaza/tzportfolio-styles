@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Noticeboard: every card is a sign at a building site. The category is a
+   street nameplate on the image, a track shows the stage of the project and
+   the extra fields tell the cost and the date.
+   ========================================================================== */
+
+#portfolio.tp-style-noticeboard,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: plates in a row, the active one is filled ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+    margin-bottom: 2rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .5rem 1rem;
+      border: 2px solid var(--tp-border);
+      border-radius: var(--tp-radius-sm);
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-plate);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-plate);
+      background: var(--tp-plate);
+      color: var(--tp-plate-text);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 2px solid var(--tp-plate);
+    border-radius: var(--tp-radius);
+    background: var(--tp-sheet);
+    box-shadow: none;
+  }
+  .tp-card__visual {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    background: var(--tp-surface);
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+
+    img {
+      transform: none;
+    }
+  }
+  .tp-card__head {
+    display: block;
+    padding: 1.1rem 1.25rem 0;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+
+    a,
+    a:hover {
+      color: var(--tp-heading);
+    }
+    a {
+      text-decoration: none;
+    }
+    // The whole card leads to the article, links inside stay on top of it
+    a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+  }
+  .tp-card:hover .tp-item-title a,
+  .tp-item-title a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--tp-accent);
+    text-underline-offset: .18em;
+  }
+  .tp-card:focus-within {
+    outline: 3px solid var(--tp-accent);
+    outline-offset: 3px;
+  }
+  .tp-portfolio__info {
+    position: relative;
+    z-index: 2;
+    margin: .5rem 0 0;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+
+    a {
+      color: inherit;
+    }
+  }
+  .tp-card__edit,
+  .tz-shortlist--card,
+  .tp-item-readmore {
+    z-index: 3;
+  }
+  .tp-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: .6rem 1.25rem 1.35rem;
+  }
+  .tp-item-introtext {
+    color: var(--tp-text);
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+  .tp-stage {
+    margin-top: auto;
+  }
+  .tp-item-readmore {
+    position: relative;
+    align-self: flex-start;
+    color: var(--tp-heading);
+    font-weight: 700;
+  }
+
+  /* ---------- Wide first card: image beside the text ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) > :first-child:has(.tp-card--featured) {
+    @media (min-width: 960px) {
+      grid-column: span 2;
+
+      .tp-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto 1fr;
+      }
+      .tp-card__visual {
+        grid-row: 1 / -1;
+      }
+      .tp-card__media {
+        height: 100%;
+        aspect-ratio: auto;
+
+        > *,
+        a,
+        .tz_portfolio_image,
+        img {
+          height: 100%;
+        }
+        img {
+          object-fit: cover;
+        }
+      }
+      .tp-card__plate {
+        grid-column: 2;
+        margin: 1.5rem 0 0 1.5rem;
+        justify-self: start;
+      }
+      .tp-card__head {
+        grid-column: 2;
+        padding-inline: 1.5rem;
+      }
+      .tp-card__body {
+        grid-column: 2;
+        padding-inline: 1.5rem;
+      }
+      .tp-item-title {
+        font-size: 1.75rem;
+        line-height: 1.15;
+      }
+    }
+  }
+}
+
+/* ---------- Single article: the facts as the sign beside the image ---------- */
+.tp-item-page {
+  .tp-noticeboard-kicker .tp-item-category,
+  .tp-noticeboard-kicker .tpp-item-category {
+    display: inline-block;
+    padding: .3rem .8rem;
+    border-radius: var(--tp-radius-sm);
+    background: var(--tp-plate);
+    color: var(--tp-plate-text);
+    font-weight: 700;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .tp-icon {
+      display: none;
+    }
+  }
+  .tp-noticeboard-body img {
+    border-radius: var(--tp-radius);
+  }
+}

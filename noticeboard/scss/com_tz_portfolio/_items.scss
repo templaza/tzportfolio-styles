@@ -1,0 +1,121 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-noticeboard,
+.tz_portfolio[id^="TzContent"] {
+
+  /* Style option "Image Ratio": every image has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  /* Nameplate: the category as a street sign that hangs over the lower edge of the image */
+  .tp-card__plate {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+    max-width: calc(100% - 2rem);
+    margin: -1.35rem 0 0 1rem;
+    padding: .3rem .8rem;
+    border: 2px solid var(--tp-plate);
+    border-radius: var(--tp-radius-sm);
+    outline: 2px solid var(--tp-plate-text);
+    background: var(--tp-plate);
+    color: var(--tp-plate-text);
+    font-size: .9375rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    a,
+    a:hover,
+    a:focus {
+      color: inherit;
+    }
+    a {
+      text-decoration: none;
+    }
+    a:hover,
+    a:focus {
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+  }
+  .tp-card--no-media .tp-card__plate {
+    margin-top: 1.25rem;
+  }
+
+  /* Track: one piece for every stage of the project */
+  .tp-stage__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin: 0 0 .5rem;
+    color: var(--tp-heading);
+    font-weight: 700;
+    line-height: 1.4;
+
+    span {
+      color: var(--tp-muted);
+      font-size: .9375rem;
+      font-weight: 400;
+    }
+  }
+  .tp-stage__track {
+    display: flex;
+    gap: 4px;
+
+    i {
+      flex: 1;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--tp-surface);
+      box-shadow: inset 0 0 0 1px var(--tp-border);
+    }
+    .is-on {
+      background: var(--tp-accent);
+      box-shadow: none;
+    }
+  }
+  .tp-stage--done .is-on {
+    background: var(--tp-done);
+  }
+
+  /* Facts: label above value, side by side */
+  .tp-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: .75rem 1.25rem;
+    margin: 0;
+  }
+  .tp-facts__label {
+    margin: 0;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-heading);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+
+    p {
+      margin: 0;
+    }
+  }
+}
