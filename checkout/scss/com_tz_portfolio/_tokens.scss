@@ -1,0 +1,19 @@
+// Design tokens of the Checkout style. Text and lines follow the site template. The paper keeps its own colors, in dark mode too.
+// A template can set its own values with the --tp-checkout-* properties.
+#portfolio.tp-style-checkout,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-checkout-accent, #4f27b0);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #2b1762));
+  --tp-text: var(--bs-body-color, #453b5e);
+  --tp-muted: var(--bs-secondary-color, #665c7d);
+  --tp-border: var(--bs-border-color, #d8d0e6);
+  --tp-surface: var(--bs-tertiary-bg, #f3f0f8);
+  --tp-paper: var(--tp-checkout-paper, #f8e9c4);
+  --tp-slip-paper: var(--tp-checkout-slip, #fffdf6);
+  --tp-pen: var(--tp-checkout-pen, #2b1762);
+  --tp-pen-soft: var(--tp-checkout-pen-soft, #5f5279);
+  --tp-rule: var(--tp-checkout-rule, #e0c68c);
+  --tp-stamp: var(--tp-checkout-stamp, #4f27b0);
+  --tp-card-ratio: 4 / 3;
+}

@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Checkout: a paper pocket under every image, and a slip with stamps in it.
+   ========================================================================== */
+
+#portfolio.tp-style-checkout,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: the tabs of guide cards ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    align-items: flex-end;
+    gap: .35rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--tp-paper);
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .55rem 1.1rem;
+      border: 0;
+      border-radius: 10px 10px 0 0;
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: var(--tp-paper);
+      color: var(--tp-pen);
+      text-decoration: none;
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tp-card__visual {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px 6px 0 0;
+    background: none;
+    // The image goes on behind the slanted corners of the pocket
+    margin-bottom: -1.25rem;
+    padding: 0;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: var(--tp-surface);
+
+    img {
+      transform: none;
+    }
+  }
+  .tp-card__pocket {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.35rem 1.35rem 1.25rem;
+    border-radius: 0 0 6px 6px;
+    background: var(--tp-paper);
+    color: var(--tp-pen);
+    clip-path: polygon(0 0, 1.25rem 1.25rem, calc(100% - 1.25rem) 1.25rem, 100% 0, 100% 100%, 0 100%);
+    padding-top: 2.35rem;
+  }
+  // Without an image the slip needs room of its own
+  .tp-card--no-media.tp-card--slip .tp-card__visual {
+    min-height: 8.5rem;
+    background: var(--tp-surface);
+  }
+  .tp-card--no-media:not(.tp-card--slip) .tp-card__pocket {
+    padding-top: 1.35rem;
+    border-radius: 6px;
+    clip-path: none;
+  }
+  .tp-card__head {
+    display: block;
+    padding: 0 0 .75rem;
+  }
+  .tp-card__kind {
+    margin: 0 0 .1rem;
+    color: var(--tp-pen-soft);
+    font-size: .9375rem;
+    line-height: 1.5;
+
+    a {
+      position: relative;
+      z-index: 2;
+      color: inherit;
+      text-decoration: none;
+    }
+    a:hover,
+    a:focus {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+  }
+  .tp-item-title {
+    margin: 0;
+    color: var(--tp-pen);
+    font-size: 1.5rem;
+    line-height: 1.2;
+
+    a,
+    a:hover {
+      color: var(--tp-pen);
+    }
+    a {
+      text-decoration: none;
+    }
+    // The whole card leads to the article, links inside stay on top of it
+    a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+  }
+  .tp-card:hover .tp-item-title a,
+  .tp-item-title a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--tp-stamp);
+    text-underline-offset: .18em;
+  }
+  .tp-card:has(.tp-item-title a:focus-visible) {
+    outline: 3px solid var(--tp-accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+
+    a:focus-visible {
+      outline: 0;
+    }
+  }
+  .tp-portfolio__info {
+    position: relative;
+    z-index: 2;
+    margin: .5rem 0 0;
+    color: var(--tp-pen-soft);
+    font-size: .9375rem;
+
+    a {
+      color: inherit;
+    }
+  }
+  .tp-card__edit,
+  .tz-shortlist--card,
+  .tp-item-readmore {
+    z-index: 3;
+  }
+  // Without an image the button of the Shortlist add-on would sit on the title
+  .tp-card--no-media:has(> .tz-shortlist--card) .tp-card__head {
+    padding-inline-end: 3.5rem;
+  }
+  .tp-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: .9rem;
+    padding: 0;
+  }
+  .tp-item-introtext {
+    color: var(--tp-pen);
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+  .tp-item-readmore {
+    position: relative;
+    align-self: flex-start;
+    color: var(--tp-pen);
+    font-weight: 700;
+    text-underline-offset: .22em;
+  }
+  .tp-grid {
+    row-gap: 2.5rem;
+  }
+}
+
+/* ---------- Single article: image and text, the facts on a catalogue card ---------- */
+.tp-item-page {
+  .tp-checkout-kicker .tp-row,
+  .tp-checkout-kicker .tp-row > * {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .tp-checkout-kicker .tp-item-category,
+  .tp-checkout-kicker .tpp-item-category {
+    color: var(--tp-muted);
+
+    a {
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+    .tp-icon,
+    &::before {
+      display: none;
+    }
+  }
+  .tp-checkout-body .tp-item-media .tp-image a,
+  .tp-checkout-body .tp-item-media .tp-image > img {
+    border-radius: 6px;
+    background: none;
+    box-shadow: none;
+  }
+  .tp-checkout-body .tp-item-media img {
+    border-radius: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-slip {
+    transition: none !important;
+  }
+}
+/* The facts stand on a ruled card, which is paper in dark mode too */
+.tp-item-page .tp-checkout-card {
+  align-self: flex-start;
+  --tp-heading: var(--tp-pen);
+  --tp-text: var(--tp-pen);
+  --tp-muted: var(--tp-pen-soft);
+  --tp-border: var(--tp-rule);
+  color: var(--tp-pen);
+
+  .tp-extrafield__list {
+    margin: 0;
+    padding: .75rem 1.5rem 1rem;
+    border: 0;
+    border-top: 3px solid var(--tp-stamp);
+    border-radius: 0 0 6px 6px;
+    background: var(--tp-paper);
+    box-shadow: none;
+  }
+  .tp-extrafield__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding: .65rem 0;
+    border-color: var(--tp-rule);
+  }
+  .tp-extrafield__item:first-child {
+    border-top: 0;
+  }
+  .tp-extrafield__label {
+    flex: none;
+    width: auto;
+    color: var(--tp-pen-soft);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-extrafield__value {
+    width: auto;
+    color: var(--tp-pen);
+    font-weight: 700;
+  }
+}
