@@ -1,0 +1,359 @@
+/* ==========================================================================
+   Tally: every card is a folder. The category is written on the tab, the
+   picture and the text lie on the sheet inside. One extra field is counted
+   in tally marks, the others are ruled lines.
+   ========================================================================== */
+
+#portfolio.tp-style-tally,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: buttons, the active one has the colour of the folder ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+    margin-bottom: 2rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .5rem 1rem;
+      border: 1px solid var(--tp-border);
+      border-radius: var(--tp-radius);
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-folder);
+      background: var(--tp-folder);
+      color: var(--tp-folder-text);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tp-card__tab {
+    position: relative;
+    align-self: flex-start;
+    max-width: 85%;
+    padding: .45rem 1.1rem .4rem;
+    border-radius: var(--tp-radius) var(--tp-radius) 0 0;
+    background: var(--tp-folder);
+    color: var(--tp-folder-text);
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+
+    a,
+    a:hover {
+      color: inherit;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  }
+  .tp-card__visual {
+    overflow: hidden;
+    padding: .5rem;
+    border-radius: 0 var(--tp-radius) 0 0;
+    background: var(--tp-folder);
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--tp-radius-sm);
+
+    img {
+      transform: none;
+    }
+  }
+  .tp-card__head,
+  .tp-card__body {
+    padding-inline: 1.25rem;
+    border: solid var(--tp-border);
+    border-width: 0 1px;
+    background: var(--tp-sheet);
+  }
+  .tp-card__head {
+    padding-top: 1.25rem;
+    padding-bottom: .75rem;
+  }
+  .tp-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-bottom: .75rem;
+    border-bottom-width: 1px;
+    border-radius: 0 0 var(--tp-radius) var(--tp-radius);
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: var(--bs-heading-font-weight, 600);
+    line-height: 1.25;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .4rem !important;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+
+    .tp-icon {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: 0 0 1rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 .25rem;
+  }
+
+  /* ---------- Featured articles: two columns, an open folder ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) {
+    @media (min-width: 960px) {
+      grid-auto-flow: dense;
+
+      > :has(> .tp-card--featured) {
+        grid-column: span 2;
+      }
+      .tp-card--featured:not(.tp-card--no-media) {
+        display: grid;
+        grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+        grid-template-rows: auto auto 1fr;
+
+        .tp-card__tab {
+          grid-column: 1 / -1;
+          justify-self: start;
+        }
+        .tp-card__visual {
+          grid-row: 2 / 4;
+          position: relative;
+          border-radius: 0 0 0 var(--tp-radius);
+        }
+        .tp-card__media {
+          position: absolute;
+          inset: .5rem;
+          aspect-ratio: auto;
+        }
+        .tp-card__head,
+        .tp-card__body {
+          grid-column: 2;
+          border-inline-start-width: 0;
+        }
+        .tp-card__head {
+          border-top-width: 1px;
+          border-start-end-radius: var(--tp-radius);
+        }
+        .tp-card__body {
+          border-end-start-radius: 0;
+        }
+        .tp-tally svg {
+          width: 45px;
+          height: 42px;
+        }
+        .tp-item-title {
+          font-size: 1.75rem;
+        }
+      }
+    }
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] {
+    .tp-card {
+      height: auto;
+    }
+    > :nth-child(3n + 1) .tp-card__media {
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 1.5rem;
+    padding: .75rem 1.5rem;
+    border: 1px solid var(--tp-heading);
+    border-radius: var(--tp-radius);
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+/* ---------- Article page: the client file beside the picture ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.125rem, 4.6vw, 3.5rem);
+    font-weight: var(--bs-heading-font-weight, 600);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+  // The category is the tab of the folder. The word before the link would only repeat what the tab says.
+  .tp-tally-kicker .tp-row {
+    margin: 0 0 1.75rem;
+    padding: 0;
+    border-bottom: 4px solid var(--tp-folder);
+  }
+  .tp-tally-title .tp-row {
+    padding-bottom: 1.25rem;
+  }
+  .tp-tally-kicker .tp-item-category,
+  .tp-tally-kicker .tpp-item-category {
+    display: inline-block;
+    margin: 0 !important;
+    padding: .5rem 1.1rem .4rem;
+    border: 0;
+    border-radius: var(--tp-radius) var(--tp-radius) 0 0;
+    background: var(--tp-folder);
+    color: var(--tp-folder-text);
+    font-size: 0;
+    line-height: 1;
+
+    &::before,
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a {
+      color: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  .tp-tally-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 1.25rem;
+    border: 1px solid var(--tp-border);
+    border-top: .5rem solid var(--tp-folder);
+    border-radius: var(--tp-radius);
+    background: var(--tp-sheet);
+  }
+  .tp-tally-body .tp-extrafield__item {
+    display: flex !important;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin: 0 !important;
+    padding: .8rem 0;
+    border: 0;
+
+    + .tp-extrafield__item {
+      border-top: 1px solid var(--tp-border);
+    }
+  }
+  .tp-tally-body .tp-extrafield__item--tally {
+    display: block !important;
+    padding-block: 1.25rem;
+
+    .tp-extrafield__value {
+      margin-top: .75rem;
+      font-size: 1.25rem;
+      text-align: start;
+    }
+  }
+  .tp-tally-body .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-tally-body .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: end;
+  }
+  .tp-tally-body .tp-item-media :is(img, video, iframe, .image-title) {
+    border-radius: var(--tp-radius);
+    box-shadow: none;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-tally-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: .9375rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: var(--tp-radius);
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
