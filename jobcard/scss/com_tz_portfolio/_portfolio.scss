@@ -1,0 +1,371 @@
+/* ==========================================================================
+   Jobcard: every card is the job card of a workshop. A coloured bar with a
+   punched hole on top, the image, and a form with the extra fields. On hover
+   the card goes up like a car on a lift. Featured articles take two columns.
+   ========================================================================== */
+
+#portfolio.tp-style-jobcard,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: index tabs, the active one is filled ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+    margin-bottom: 2rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .55rem 1rem;
+      border: 0;
+      border-radius: 3px;
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      box-shadow: inset 0 0 0 2px var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 6px;
+    background: linear-gradient(var(--tp-sheet), var(--tp-sheet)) 0 34px / 100% calc(100% - 34px) no-repeat;
+    box-shadow: none;
+    filter: drop-shadow(0 1px 1.5px rgba(16, 18, 20, .22));
+
+    /* The arms of the lift */
+    &::after {
+      position: absolute;
+      inset: auto 12% -4px;
+      height: 4px;
+      background: var(--tp-lamp);
+      opacity: 0;
+      content: "";
+      pointer-events: none;
+    }
+  }
+  @media (hover: hover) {
+    .tp-card:hover::after {
+      opacity: 1;
+    }
+  }
+  .tp-card:focus-within::after {
+    opacity: 1;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tp-card {
+      transition: transform .35s cubic-bezier(.2, .8, .3, 1), filter .35s;
+
+      &:hover {
+        transform: translateY(-8px);
+        filter: drop-shadow(0 10px 10px rgba(16, 18, 20, .24));
+      }
+    }
+  }
+  .tp-card__visual {
+    position: relative;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .tp-card__media img {
+    transform: none;
+  }
+  .tp-card__head {
+    padding: 1.1rem 1.25rem 0;
+  }
+  .tp-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0 1.25rem 1.1rem;
+
+    /* In a row of cards the forms stand on one line */
+    > .tp-facts {
+      margin-top: auto;
+    }
+    > * + .tp-facts,
+    &::before {
+      margin-top: 1rem;
+    }
+    &::before {
+      flex: 1 0 0;
+      content: "";
+      order: 0;
+      margin-top: 0;
+      padding-top: 1rem;
+    }
+    > .tp-item-introtext {
+      order: -1;
+    }
+  }
+  .tp-card__head:last-child {
+    padding-bottom: 1.25rem;
+  }
+  .tp-item-title {
+    margin: 0;
+    color: var(--tp-heading);
+    font-size: 1.3125rem;
+    line-height: 1.22;
+
+    a {
+      color: var(--tp-heading);
+    }
+    a:hover,
+    a:focus {
+      color: var(--tp-heading);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .25rem !important;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+
+    a {
+      color: var(--tp-muted);
+      font-weight: 500;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: .5rem 0 0 !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    align-self: flex-start;
+    padding: .8rem 0 0;
+    color: var(--tp-heading);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- Featured articles: two columns wide, the image beside the form ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) {
+    @media (min-width: 960px) {
+      grid-auto-flow: dense;
+
+      > :has(> .tp-card--featured) {
+        grid-column: span 2;
+      }
+      .tp-card--featured:not(.tp-card--no-media) {
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+
+        .tp-jobcard__bar {
+          grid-column: 1 / -1;
+        }
+        .tp-card__visual {
+          grid-row: 2 / span 2;
+        }
+        .tp-card__media {
+          position: absolute;
+          inset: 0;
+          aspect-ratio: auto;
+        }
+        .tp-card__head,
+        .tp-card__body {
+          grid-column: 2;
+        }
+        .tp-card__head {
+          padding-top: 1.5rem;
+        }
+        .tp-item-title {
+          font-size: 1.75rem;
+          line-height: 1.15;
+        }
+        .tz-shortlist--card {
+          right: auto;
+          left: 10px;
+        }
+      }
+    }
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 1) .tp-card__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 1.5rem;
+    padding: .7rem 1.5rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+/* ---------- Article page: a wide image, the data as a job card ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1.04;
+  }
+  .tp-jobcard-kicker .tp-row {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border: 0;
+  }
+  .tp-jobcard-kicker .tp-item-category,
+  .tp-jobcard-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    // Only the name of the category, without its icon and its label
+    font-size: 0;
+
+    &::before,
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a,
+    span {
+      color: var(--tp-accent);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+  }
+  /* The extra fields as a job card with its bar and its hole */
+  .tp-jobcard-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 1.5rem 1.25rem;
+    border-radius: 6px;
+    background: linear-gradient(var(--tp-sheet), var(--tp-sheet)) 0 48px / 100% calc(100% - 48px) no-repeat;
+    filter: drop-shadow(0 1px 1.5px rgba(16, 18, 20, .22));
+
+    &::before {
+      display: block;
+      height: 48px;
+      margin: 0 -1.5rem .5rem;
+      border-radius: 6px 6px 0 0;
+      background: var(--tp-bar);
+      mask: radial-gradient(circle 10px at 50% 50%, transparent 9.5px, #000 10px);
+      content: "";
+    }
+  }
+  .tp-jobcard-body .tp-extrafield__item {
+    display: grid !important;
+    grid-template-columns: 2fr 3fr;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0 !important;
+    padding: .7rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+  }
+  .tp-jobcard-body .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-jobcard-body .tp-extrafield__value {
+    overflow-wrap: anywhere;
+    color: var(--tp-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: start;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+  .tp-jobcard-body .tp-item-media :is(img, video, iframe, .image-title) {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-jobcard-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: 0;
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}

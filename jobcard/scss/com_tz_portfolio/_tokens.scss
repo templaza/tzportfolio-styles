@@ -1,0 +1,23 @@
+// Design tokens of the Jobcard style. Text and lines follow the site template, so light and dark mode both work.
+// A template can set its own values with the --tp-jobcard-* properties.
+#portfolio.tp-style-jobcard,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-jobcard-accent, var(--bs-link-color, #2f5f8a));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #16181b));
+  --tp-text: var(--bs-body-color, #3f454b);
+  --tp-muted: var(--bs-secondary-color, #5c646b);
+  --tp-border: var(--bs-border-color, #cfd4d6);
+  --tp-surface: var(--bs-tertiary-bg, #eef0f0);
+  --tp-sheet: var(--tp-jobcard-sheet, var(--bs-body-bg, #fff));
+  --tp-bar: var(--tp-jobcard-bar, #8fb3cf);
+  --tp-bar-ink: var(--tp-jobcard-bar-ink, #16181b);
+  --tp-lamp: var(--tp-jobcard-lamp, #f59a1b);
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+  --tp-card-ratio: 4 / 3;
+
+  .tp-jobcard--1 { --tp-bar: var(--tp-jobcard-bar-2, #b4c39c); }
+  .tp-jobcard--2 { --tp-bar: var(--tp-jobcard-bar-3, #e2c77d); }
+  .tp-jobcard--3 { --tp-bar: var(--tp-jobcard-bar-4, #dda08c); }
+}

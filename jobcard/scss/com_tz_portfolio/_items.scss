@@ -1,0 +1,153 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-jobcard,
+.tz_portfolio[id^="TzContent"] {
+
+  /* Style option "Image Ratio": every image has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  /* The bar with the punched hole. The hole is a real one, the page shows through. */
+  .tp-jobcard__bar {
+    position: relative;
+    flex: none;
+    height: 34px;
+    border-radius: 6px 6px 0 0;
+    background: var(--tp-bar);
+    background-image: radial-gradient(circle 10px at 50% 50%, rgba(16, 18, 20, .5) 9px, transparent 9.5px);
+    mask: radial-gradient(circle 8px at 50% 50%, transparent 7.5px, #000 8px);
+  }
+  .tp-jobcard__stamp {
+    position: absolute;
+    inset: 0 auto 0 1.1rem;
+    display: flex;
+    align-items: center;
+    color: var(--tp-bar-ink);
+    font-size: .875rem;
+    font-weight: 700;
+
+    &::before {
+      width: 9px;
+      height: 9px;
+      margin-inline-end: .45rem;
+      border: 1.5px solid var(--tp-bar-ink);
+      border-radius: 50%;
+      background: var(--tp-lamp);
+      content: "";
+    }
+  }
+
+  /* Extra fields: the cells of the form, label above value */
+  .tp-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+    margin: 1rem -.75rem 0;
+    padding: 1px 0;
+    overflow: hidden;
+    background: var(--tp-border);
+  }
+  .tp-facts__item {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 5rem;
+    max-width: 100%;
+    padding: .5rem .75rem .55rem;
+    border: 0;
+    background: var(--tp-sheet);
+  }
+  .tp-facts__label {
+    margin: 0;
+    color: var(--tp-muted);
+    font-size: .8125rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .tp-facts__value {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--tp-heading);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+
+    p {
+      margin: 0;
+    }
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  /* The hours: figure on the left, boxes on the right */
+  .tp-jobcard__work {
+    display: grid;
+    flex: 1 0 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: end;
+
+    .tp-facts__label {
+      grid-column: 1;
+    }
+    .tp-facts__value {
+      grid-column: 1;
+      font-size: 1.5rem;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+  }
+  .tp-jobcard__boxes {
+    display: grid;
+    grid-area: 1 / 2 / span 2;
+    gap: .25rem;
+    margin: 0;
+
+    span {
+      display: flex;
+      gap: 3px;
+    }
+    i {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 18px;
+      border: 1.5px solid var(--tp-heading);
+      background: linear-gradient(var(--tp-bar), var(--tp-bar)) 0 0 / var(--tp-fill, 0%) 100% no-repeat;
+    }
+    small {
+      color: var(--tp-muted);
+      font-size: .8125rem;
+      line-height: 1.3;
+      text-align: end;
+    }
+  }
+
+  /* The button of the Shortlist add-on belongs on the image, below the bar */
+  .tz-shortlist--card {
+    top: 44px;
+    right: 10px;
+  }
+  /* Without an image it stands next to the title */
+  .tp-card--no-media:has(.tz-shortlist--card) .tp-card__head {
+    min-height: 60px;
+    padding-inline-end: 64px;
+  }
+}
+[dir=rtl] :is(#portfolio.tp-style-jobcard, .tz_portfolio[id^="TzContent"]) .tp-jobcard__boxes i {
+  background-position: 100% 0;
+}
