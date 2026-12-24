@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Gel: a sheet of coloured gel hangs over every photo. Its colour follows the
+   category, and on hover it slides to the edge.
+   ========================================================================== */
+
+#portfolio.tp-style-gel,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: round buttons ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+    margin-bottom: 2.5rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .5rem 1.1rem;
+      border: 2px solid var(--tp-border);
+      border-radius: var(--tp-radius);
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-heading);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-heading);
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: start;
+  }
+  .tp-card__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.1rem 0 .25rem;
+  }
+  .tp-card__body {
+    padding: 0;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.05;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    justify-content: flex-start;
+    order: 2;
+    margin: .3rem 0 0 !important;
+    font-size: 1rem;
+
+    a {
+      color: var(--tp-accent);
+      font-weight: 600;
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: 0 0 .5rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+  }
+
+  /* ---------- Masonry ---------- */
+  .tp-grid[data-tp-masonry] .tp-card__media img {
+    height: auto;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 2rem;
+    padding: .85rem 1.75rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: var(--tp-radius);
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 700;
+
+    &:hover,
+    &:focus {
+      background: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
+
+/* ---------- Article page: large title, the photo with its facts, then the introduction beside the story ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0 0 1rem;
+    font-size: clamp(2.25rem, 5vw, 4.25rem);
+    line-height: 1;
+  }
+  .tp-gel-kicker .tp-row > * {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .tp-gel-kicker .tpp-item {
+    display: block;
+    width: 100%;
+  }
+  .tp-gel-kicker .tp-item-category,
+  .tp-gel-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    font-size: 0;
+    font-weight: 600;
+
+    &::before {
+      display: none;
+    }
+    a {
+      color: var(--tp-accent);
+      font-size: 1.125rem;
+    }
+  }
+  .tp-gel-body {
+    .tp-item-media {
+      margin: 0;
+    }
+    .tp-item-media .tp-image a,
+    .tp-item-media .tp-image > img {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .tp-item-media img {
+      width: 100%;
+      height: auto;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .tp-extrafield__list {
+      display: block !important;
+      margin: 0 !important;
+      padding: 0;
+      border: 0;
+      border-top: 1px solid var(--tp-border);
+      border-radius: 0;
+      background: none;
+    }
+    .tp-extrafield__item {
+      display: grid !important;
+      grid-template-columns: minmax(6rem, 2fr) 3fr;
+      gap: 1rem;
+      margin: 0 !important;
+      padding: .75rem 0;
+      border: 0;
+      border-bottom: 1px solid var(--tp-border);
+    }
+    .tp-extrafield__label {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .tp-extrafield__value {
+      color: var(--tp-heading);
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+  }
+  // The introduction has no wrapper of its own, it is the first column of the row
+  .tp-gel-story .tp-row > :first-child:not(:last-child) > p {
+    margin: 0 0 1rem;
+    color: var(--tp-heading);
+    font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.875rem;
+    line-height: 1.15;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    gap: 1.5rem;
+
+    @media (max-width: 575px) {
+      grid-template-columns: 1fr 1fr;
+    }
+    .tp-item-related__item .TzImage img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 0;
+    }
+  }
+  .tp-gel-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: var(--tp-radius);
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
