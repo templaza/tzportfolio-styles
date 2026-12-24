@@ -1,0 +1,112 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-thread,
+.tz_portfolio[id^="TzContent"] {
+
+  /* Style option "Image Ratio": every image has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  /* The seam: one stitch for every week, lesson or piece, and a loose end */
+  .tp-seam {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    min-height: 2.75rem;
+    padding: .6rem 1.25rem 0;
+  }
+  .tp-seam__line {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    gap: 5px;
+    max-width: 100%;
+    min-width: 0;
+
+    i {
+      flex: 0 1 22px;
+      min-width: 2px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--tp-yarn);
+      transform: rotate(-5deg);
+    }
+    &::after {
+      content: "";
+      flex: none;
+      width: 26px;
+      height: 16px;
+      margin: -9px 0 0 -4px;
+      border: solid var(--tp-yarn);
+      border-width: 0 0 3px;
+      border-radius: 0 0 0 80%;
+      transition: width .4s ease;
+    }
+  }
+  .tp-seam--plain .tp-seam__line {
+    height: 4px;
+    background: repeating-linear-gradient(to right, var(--tp-yarn) 0 18px, transparent 18px 25px);
+    border-radius: 2px;
+
+    &::after {
+      content: none;
+    }
+  }
+  .tp-seam__text {
+    flex: none;
+    max-width: 60%;
+    color: var(--tp-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* Figures below the title, one per line */
+  .tp-facts {
+    display: grid;
+    gap: .15rem;
+    margin: 0;
+    padding: .6rem 0 0;
+  }
+  .tp-facts__item {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: .5rem;
+    padding: 0;
+    border: 0;
+  }
+  .tp-facts__label,
+  .tp-facts__value {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.45;
+
+    p {
+      margin: 0;
+    }
+  }
+  .tp-facts__label {
+    color: var(--tp-muted);
+  }
+  .tp-facts__value {
+    color: var(--tp-heading);
+
+    a {
+      color: var(--tp-accent);
+      text-decoration: underline;
+    }
+  }
+}

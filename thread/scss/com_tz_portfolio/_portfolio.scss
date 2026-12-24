@@ -1,0 +1,303 @@
+/* ==========================================================================
+   Thread: cards are patches of cloth. Below every picture runs a seam, and one
+   extra field, for example the weeks of a course, decides how many stitches it
+   has. On hover or focus the patch is sewn on: its edge turns into stitches.
+   ========================================================================== */
+
+#portfolio.tp-style-thread,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: small patches, the chosen one is sewn on ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .5rem;
+    margin-bottom: 2.5rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .55rem 1rem;
+      border: 2px solid transparent;
+      border-radius: var(--tp-radius-sm);
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-border);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border: 2px dashed var(--tp-yarn);
+      font-weight: 600;
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0 0 1.25rem;
+    overflow: visible;
+    border: 2px solid transparent;
+    border-radius: var(--tp-radius);
+    background: var(--tp-surface);
+    box-shadow: none;
+    transition: border-color .25s ease;
+  }
+  .tp-card:hover,
+  .tp-card:focus-within {
+    border: 2px dashed var(--tp-yarn);
+  }
+  .tp-grid[data-tp-masonry] .tp-card {
+    height: auto;
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: calc(var(--tp-radius) - 2px) calc(var(--tp-radius) - 2px) 0 0;
+  }
+  .tp-card__media img {
+    border-radius: 0;
+    transform: none;
+  }
+  .tp-card__head {
+    padding: .35rem 1.25rem 0;
+  }
+  /* Room for the button of the Shortlist add-on, which sits in the corner of the card */
+  .tp-card--no-media:has(.tz-shortlist--card) {
+    .tp-card__head {
+      padding-inline-end: 64px;
+    }
+    .tp-seam {
+      padding-inline-end: 64px;
+    }
+  }
+  .tp-card__body {
+    padding: 0 1.25rem;
+  }
+  .tp-item-title {
+    margin: 0;
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.12;
+
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .2rem !important;
+    font-size: 1rem;
+
+    a {
+      color: var(--tp-accent);
+    }
+    a:hover {
+      color: var(--tp-heading);
+    }
+    .tp-icon,
+    .text {
+      display: none;
+    }
+  }
+  .tp-item-introtext {
+    margin: .4rem 0 0 !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+
+    p:last-child {
+      margin: 0;
+    }
+  }
+  .tp-item-readmore {
+    display: inline-block;
+    padding: .75rem 0 0;
+  }
+
+  /* ---------- Featured articles: two columns wide, as high as their neighbours ---------- */
+  .tp-grid--lead:not([data-tp-masonry]) {
+    @media (min-width: 960px) {
+      grid-auto-flow: dense;
+
+      > :has(> .tp-card--featured:not(.tp-card--no-media)) {
+        grid-column: span 2;
+      }
+      .tp-card--featured:not(.tp-card--no-media) {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+
+        .tp-card__visual {
+          flex: 1 1 auto;
+        }
+        .tp-card__media {
+          position: relative;
+          aspect-ratio: auto;
+          min-height: 24rem;
+
+          > * {
+            position: absolute;
+            inset: 0;
+          }
+        }
+      }
+    }
+  }
+
+  /* ---------- Masonry: images in two shapes, so that the columns interlock ---------- */
+  .tp-grid[data-tp-masonry] > :nth-child(3n + 1) .tp-card__media {
+    aspect-ratio: 1;
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    margin-top: 1.5rem;
+    padding: .75rem 1.5rem;
+    border: 2px solid var(--tp-heading);
+    border-radius: .75rem;
+    background: transparent;
+    color: var(--tp-heading);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      border-style: dashed;
+      border-color: var(--tp-yarn);
+      background: transparent;
+      color: var(--tp-heading);
+    }
+  }
+}
+
+/* ---------- Article page: the figures are a patch beside the picture ---------- */
+.tp-item-page {
+  .tp-item-title,
+  h1.tp-item-title,
+  h2.tp-item-title {
+    margin: 0;
+    font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -.02em;
+  }
+  .tp-thread-kicker .tp-row,
+  .tp-row.tp-thread-kicker {
+    border: 0 !important;
+  }
+  .tp-thread-kicker .tp-item-category,
+  .tp-thread-kicker .tpp-item-category {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    font-size: 0;
+
+    .tp-icon,
+    .title,
+    i {
+      display: none;
+    }
+    a {
+      color: var(--tp-accent);
+      font-size: 1.0625rem;
+    }
+  }
+  /* Upright pictures do not push the text off the screen */
+  .tp-thread-body .tp-item-media img {
+    width: 100%;
+    max-height: min(80vh, 46rem);
+    object-fit: cover;
+  }
+  .tp-thread-body .tp-item-media :is(img, video, iframe, .image-title) {
+    border-radius: var(--tp-radius);
+    box-shadow: none;
+  }
+  .tp-thread-body .tp-extrafield__list {
+    display: block !important;
+    margin: 0 !important;
+    padding: .75rem 1.5rem;
+    border: 0;
+    border-radius: var(--tp-radius);
+    background: var(--tp-surface);
+  }
+  .tp-thread-body .tp-extrafield__item {
+    display: flex !important;
+    flex-direction: column;
+    margin: 0 !important;
+    padding: .8rem 0;
+    border: 0;
+    border-bottom: 2px dashed var(--tp-border);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+  .tp-thread-body :is(.tp-extrafield__label, .tp-extrafield__value) {
+    flex: none;
+    width: auto;
+    max-width: none;
+  }
+  .tp-thread-body .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-thread-body .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: start;
+  }
+  .tpp-item h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .tp-item-related > ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  .tp-thread-info .tpp-item-tags {
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    [class^=tag-list] a {
+      border-radius: var(--tp-radius-sm);
+      background: transparent;
+    }
+    [class^=tag-list] a:hover,
+    [class^=tag-list] a:focus {
+      background: var(--tp-heading);
+      border-color: var(--tp-heading);
+      color: var(--tp-sheet);
+    }
+  }
+}
