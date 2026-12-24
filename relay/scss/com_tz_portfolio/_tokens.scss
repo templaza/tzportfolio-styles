@@ -1,0 +1,28 @@
+// Design tokens of the Relay style. Colors follow the site template; people who have not joined yet are pale, the others take the accent.
+// A template can set its own values with the --tp-relay-* properties.
+#portfolio.tp-style-relay,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-relay-accent, var(--bs-primary, #f9482f));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #1b1a3a));
+  --tp-text: var(--bs-body-color, #45435f);
+  --tp-muted: var(--bs-secondary-color, #63607b);
+  --tp-border: var(--bs-border-color, #d9cdd0);
+  --tp-surface: var(--bs-tertiary-bg, #f3eef0);
+  --tp-people: var(--tp-relay-people, #f9482f);
+  --tp-people-pale: var(--tp-relay-people-pale, #fff);
+  --tp-people-empty: var(--tp-relay-people-empty, #dccfd2);
+  --tp-people-count: 14;
+  --tp-card-ratio: 4 / 3;
+  --tp-radius: var(--tp-relay-radius, 1.25rem);
+}
+[data-bs-theme="dark"] #portfolio.tp-style-relay,
+[data-bs-theme="dark"] .tp-item-page,
+[data-bs-theme="dark"] .tz_portfolio[id^="TzContent"] {
+  --tp-people-empty: var(--tp-relay-people-empty, #57548a);
+}
+// One person of the row, used as a mask: the hands reach the edges, so people stand hand in hand
+@mixin tp-relay-row {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath d='M0 39Q8 38 13 27M27 27q5 11 13 12' fill='none' stroke='%23000' stroke-width='5'/%3E%3Ccircle cx='20' cy='9' r='7.5'/%3E%3Cpath d='M10 60V28q0-9 10-9t10 9v32z'/%3E%3C/svg%3E") 0 100% / calc(100% / var(--tp-people-count)) auto repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath d='M0 39Q8 38 13 27M27 27q5 11 13 12' fill='none' stroke='%23000' stroke-width='5'/%3E%3Ccircle cx='20' cy='9' r='7.5'/%3E%3Cpath d='M10 60V28q0-9 10-9t10 9v32z'/%3E%3C/svg%3E") 0 100% / calc(100% / var(--tp-people-count)) auto repeat-x;
+}

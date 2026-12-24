@@ -1,0 +1,294 @@
+/* ==========================================================================
+   Relay: people hand in hand in front of the image show how far it has come.
+   ========================================================================== */
+
+#portfolio.tp-style-relay,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Filter: words on a line, the chosen one is underlined ---------- */
+  .filter-title {
+    display: none;
+  }
+  .tp-pills {
+    gap: .25rem 1.75rem;
+    margin-bottom: 2rem;
+    border: 0;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: block;
+      padding: .5rem 0;
+      border: 0;
+      border-bottom: 4px solid transparent;
+      border-radius: 0;
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-border);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      border-color: var(--tp-people);
+    }
+  }
+
+  /* ---------- Card ---------- */
+  .tp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tp-card__visual {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    border-radius: var(--tp-radius);
+    background: none;
+    // Whatever the photo looks like, the pale people stay visible
+    .tp-card--goal > &::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(18, 17, 41, .62));
+      pointer-events: none;
+    }
+  }
+  .tp-card__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: var(--tp-surface);
+
+    img {
+      transform: none;
+      transition: transform .5s;
+    }
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: scale(1.035);
+  }
+  .tp-card__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: 1.1rem;
+  }
+  .tp-card__head {
+    display: block;
+    padding: 0 0 .6rem;
+  }
+  .tp-card__kind {
+    margin: 0 0 .15rem;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    line-height: 1.5;
+
+    a {
+      position: relative;
+      z-index: 2;
+      color: inherit;
+      text-decoration: none;
+    }
+    a:hover,
+    a:focus {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+  }
+  .tp-item-title {
+    margin: 0;
+    color: var(--tp-heading);
+    font-size: 1.5rem;
+    line-height: 1.2;
+
+    a,
+    a:hover {
+      color: var(--tp-heading);
+    }
+    a {
+      text-decoration: none;
+    }
+    // The whole card leads to the article, links inside stay on top of it
+    a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+  }
+  .tp-card:hover .tp-item-title a,
+  .tp-item-title a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--tp-people);
+    text-underline-offset: .16em;
+  }
+  .tp-card:has(.tp-item-title a:focus-visible) {
+    outline: 3px solid var(--tp-accent);
+    outline-offset: 6px;
+    border-radius: var(--tp-radius);
+
+    a:focus-visible {
+      outline: 0;
+    }
+  }
+  .tp-portfolio__info {
+    position: relative;
+    z-index: 2;
+    margin: .5rem 0 0;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+
+    a {
+      color: inherit;
+    }
+  }
+  .tp-card__edit,
+  .tz-shortlist--card,
+  .tp-item-readmore {
+    z-index: 3;
+  }
+  // Without an image the button of the Shortlist add-on would sit on the title
+  .tp-card--no-media:has(> .tz-shortlist--card) .tp-card__head {
+    padding-inline-end: 3.5rem;
+  }
+  .tp-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: .9rem;
+    padding: 0;
+  }
+  .tp-item-introtext {
+    color: var(--tp-text);
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+  .tp-item-readmore {
+    position: relative;
+    align-self: flex-start;
+    color: var(--tp-heading);
+    font-weight: 700;
+    text-underline-offset: .22em;
+  }
+  .tp-grid {
+    row-gap: 3.25rem;
+  }
+}
+
+/* ---------- Single article: image beside the goal and the facts ---------- */
+.tp-item-page {
+  .tp-relay-kicker .tp-row,
+  .tp-relay-kicker .tp-row > * {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .tp-relay-kicker .tp-item-category,
+  .tp-relay-kicker .tpp-item-category {
+    color: var(--tp-muted);
+
+    a {
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+    .tp-icon,
+    &::before {
+      display: none;
+    }
+  }
+  .tp-relay-body .tp-item-media .tp-image a,
+  .tp-relay-body .tp-item-media .tp-image > img {
+    border-radius: var(--tp-radius);
+    background: none;
+    box-shadow: none;
+  }
+  .tp-relay-body .tp-item-media img {
+    border-radius: var(--tp-radius);
+  }
+}
+.tp-item-page .tp-relay-card {
+  --tp-people-count: 12;
+  align-self: flex-start;
+
+  .tz-charity.detail {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+
+    .charity {
+      margin-top: 0;
+    }
+    .evens + .charity {
+      margin-top: 1.5rem;
+    }
+    .progress-ed span,
+    .progress-final span {
+      font-size: 1.875rem;
+    }
+  }
+  .tz-charity-open {
+    width: 100%;
+    margin-top: 1.25rem;
+  }
+  .tp-extrafield__list {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-top: 3px solid var(--tp-heading);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tp-extrafield__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding: .7rem 0;
+    border-color: var(--tp-border);
+  }
+  .tp-extrafield__item:first-child {
+    border-top: 0;
+  }
+  .tp-extrafield__label {
+    flex: none;
+    width: auto;
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .tp-extrafield__value {
+    width: auto;
+    color: var(--tp-heading);
+    font-weight: 700;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-style-relay .tp-card__media img {
+    transition: none !important;
+  }
+}

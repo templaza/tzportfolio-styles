@@ -1,0 +1,170 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-relay,
+.tz_portfolio[id^="TzContent"] {
+
+  /* Style option "Image Ratio": every image has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  /* Facts: one line each */
+  .tp-facts {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+  .tp-facts__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding: .45rem 0;
+    border-top: 1px solid var(--tp-border);
+  }
+  .tp-facts__label {
+    margin: 0;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-heading);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+
+    p {
+      margin: 0;
+    }
+    a {
+      position: relative;
+      z-index: 2;
+      color: inherit;
+    }
+  }
+}
+
+/* The row of people, from an extra field (.tp-relay-people) or from the Charity add-on (.item-progress) */
+#portfolio.tp-style-relay,
+.tz_portfolio[id^="TzContent"],
+.tp-item-page .tp-relay-card {
+  .tp-relay-people,
+  .donate-progress .item-progress {
+    @include tp-relay-row;
+    height: auto;
+    aspect-ratio: calc(var(--tp-people-count) * 2) / 3;
+    margin: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: var(--tp-people-empty);
+
+    > div {
+      height: 100%;
+      max-width: 100%;
+      background: var(--tp-people);
+    }
+  }
+  .donate-progress .tz-charity-bar {
+    border-radius: 0;
+    background: none;
+    animation: none;
+  }
+  .donate-progress .progress-label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 1rem;
+    margin: .75rem 0 0;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    line-height: 1.4;
+
+    span {
+      color: var(--tp-heading);
+      font-weight: 700;
+    }
+    .progress-ed span {
+      display: block;
+      font-size: 1.5rem;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+    }
+    .progress-final {
+      text-align: end;
+      grid-area: 1 / 2;
+
+      span {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 400;
+        letter-spacing: -.02em;
+        line-height: 1.15;
+      }
+    }
+    .total {
+      grid-column: 1 / -1;
+      margin-top: .25rem;
+    }
+  }
+}
+
+/* On a card the row stands in front of the image */
+#portfolio.tp-style-relay,
+.tz_portfolio[id^="TzContent"] {
+  .tp-card--goal {
+    .tp-relay-goal,
+    .tz-charity {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .charity {
+      margin: 0;
+    }
+    > .tp-card__visual + .tp-relay-goal .tp-relay-people,
+    > .tp-card__visual + .tz-charity .item-progress {
+      position: relative;
+      z-index: 1;
+      width: calc(100% - 1.5rem);
+      margin-inline: .75rem;
+      margin-top: calc((100% - 1.5rem) / var(--tp-people-count) * -1.5);
+      background: var(--tp-people-pale);
+      pointer-events: none;
+    }
+    .tp-relay-goal > p {
+      margin: .75rem 0 0;
+      color: var(--tp-muted);
+
+      strong {
+        color: var(--tp-heading);
+        font-size: 1.25rem;
+      }
+    }
+    .tp-card__text {
+      padding-top: .85rem;
+    }
+  }
+  .tz-charity--listing .evens {
+    margin-top: .85rem;
+  }
+  .tz-charity-status {
+    margin: .35rem 0 0;
+    color: var(--tp-heading);
+    font-weight: 700;
+  }
+}
