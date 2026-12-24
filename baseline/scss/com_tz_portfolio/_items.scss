@@ -1,0 +1,114 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-baseline,
+.tz_portfolio[id^="TzContent"] {
+
+  /* Style option "Image Ratio": every image has the same shape */
+  .tp-grid--ratio .tp-card__media {
+    aspect-ratio: var(--tp-card-ratio);
+
+    > *,
+    a,
+    .tz_portfolio_image {
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  /* Facts: two service boxes in a row, with the centre line between them */
+  .tp-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border-top: var(--tp-line-width) solid var(--tp-line);
+  }
+  .tp-facts__item {
+    padding: .9rem 1.1rem 1rem;
+    border-bottom: var(--tp-line-width) solid var(--tp-line);
+
+    &:nth-child(even) {
+      border-inline-start: var(--tp-line-width) solid var(--tp-line);
+    }
+    &:nth-last-child(1),
+    &:nth-last-child(2):nth-child(odd) {
+      border-bottom: 0;
+    }
+  }
+  .tp-facts--odd .tp-facts__item:last-child {
+    grid-column: 1 / -1;
+  }
+  .tp-facts__label {
+    margin: 0;
+    color: var(--tp-on);
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .tp-facts__value {
+    margin: 0;
+    color: var(--tp-on);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
+
+    p {
+      margin: 0;
+    }
+    a {
+      position: relative;
+      z-index: 2;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+  }
+
+  /* Places: a circle for each, filled when it is taken */
+  .tp-places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: .3rem 0 .35rem;
+
+    i {
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--tp-ball-off);
+      border-radius: 50%;
+    }
+    .is-taken {
+      border-color: var(--tp-ball);
+      background: var(--tp-ball);
+    }
+  }
+
+  /* Scoreboard: one column for each set, the winner is filled */
+  .tp-score {
+    display: flex;
+    gap: 5px;
+    margin-top: .3rem;
+  }
+  .tp-score__set {
+    display: grid;
+    gap: 3px;
+
+    b {
+      min-width: 1.85rem;
+      padding: .15rem .3rem;
+      background: rgba(127, 127, 127, .28);
+      color: var(--tp-on);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .is-won {
+      background: #fff;
+      color: #0f2e24;
+    }
+  }
+}

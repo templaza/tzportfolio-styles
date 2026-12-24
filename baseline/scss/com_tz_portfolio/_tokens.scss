@@ -1,0 +1,26 @@
+// Design tokens of the Baseline style. Text and lines around the cards follow the site template, the cards bring their own ground.
+// A template can set its own values with the --tp-baseline-* properties.
+#portfolio.tp-style-baseline,
+.tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--tp-baseline-accent, var(--bs-link-color, #9e3515));
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #0f2e24));
+  --tp-text: var(--bs-body-color, #2b4c41);
+  --tp-muted: var(--bs-secondary-color, #4a665d);
+  --tp-border: var(--bs-border-color, #b6cbd8);
+  --tp-surface: var(--bs-tertiary-bg, #ddebf5);
+  --tp-line-width: 5px;
+  --tp-ball: var(--tp-baseline-ball, #f7ec7a);
+  --tp-card-ratio: 4 / 3;
+  --tp-radius: 0;
+  --tp-radius-sm: 0;
+}
+#portfolio.tp-style-baseline .tp-card,
+.tz_portfolio[id^="TzContent"] .tp-card {
+  --tp-line: #fff;
+
+  &--clay { --tp-ground: var(--tp-baseline-clay, #b94826); --tp-on: #fff; --tp-ball-off: rgba(255, 255, 255, .85); }
+  &--hard { --tp-ground: var(--tp-baseline-hard, #a9cde8); --tp-on: #0f2e24; --tp-ball: var(--tp-baseline-ball-dark, #0f2e24); --tp-ball-off: #0f2e24; }
+  &--grass { --tp-ground: var(--tp-baseline-grass, #17553f); --tp-on: #fff; --tp-ball-off: rgba(255, 255, 255, .8); }
+  &--plain { --tp-ground: transparent; --tp-on: var(--tp-heading); --tp-line: var(--tp-heading); --tp-ball: var(--tp-accent); --tp-ball-off: var(--tp-muted); }
+}
