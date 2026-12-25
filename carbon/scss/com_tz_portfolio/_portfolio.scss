@@ -56,6 +56,7 @@
     &:hover,
     &:focus-within {
       --off: 9px;
+      border-color: var(--tp-rule); // the core style makes it transparent on hover
       transform: translate(-4px, -4px);
       box-shadow:
         var(--off) var(--off) 0 -1px var(--tp-copy-1), var(--off) var(--off) 0 0 var(--tp-rule),
@@ -78,8 +79,15 @@
   .tp-card__media img {
     transform: none;
   }
+  // The cells reach the bottom edge, also when a neighbour in the row is taller
   .tp-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
     padding: 0;
+  }
+  .tp-facts {
+    flex: 1 1 auto;
   }
   .tp-item-title {
     margin: 0;
