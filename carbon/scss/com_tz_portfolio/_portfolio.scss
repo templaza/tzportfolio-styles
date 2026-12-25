@@ -79,8 +79,15 @@
   .tp-card__media img {
     transform: none;
   }
+  // The cells reach the bottom edge, also when a neighbour in the row is taller
   .tp-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
     padding: 0;
+  }
+  .tp-facts {
+    flex: 1 1 auto;
   }
   .tp-item-title {
     margin: 0;
