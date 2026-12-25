@@ -56,6 +56,7 @@
     &:hover,
     &:focus-within {
       --off: 9px;
+      border-color: var(--tp-rule); // the core style makes it transparent on hover
       transform: translate(-4px, -4px);
       box-shadow:
         var(--off) var(--off) 0 -1px var(--tp-copy-1), var(--off) var(--off) 0 0 var(--tp-rule),
