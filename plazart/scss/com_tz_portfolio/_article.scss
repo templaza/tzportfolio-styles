@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Article page: gallery and tabs on the left, price, data and modules on the right.
+   ========================================================================== */
+.tp-item-page {
+  .tp-item-media {
+    margin-bottom: 2.5rem;
+
+    img {
+      border-radius: 0;
+    }
+  }
+  .tp-side-box {
+    margin-bottom: 1.875rem;
+    padding: 1.875rem;
+    background: var(--tp-surface);
+  }
+  .tp-side-title {
+    margin: 0 0 1.5rem;
+    color: var(--tp-heading);
+    font-size: 1.375rem;
+    font-weight: 700;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 2px;
+      margin-top: .75rem;
+      background: linear-gradient(90deg, var(--tp-brand) 0 27px, transparent 27px 33px, var(--tp-brand) 33px);
+    }
+  }
+
+  .flexslider {
+    overflow: hidden;
+    margin: 0 0 1rem;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tpp-item-tags [class*="tag-list"],
+  .tpp-item-tags a,
+  .tp-tag-list a,
+  .tp-item-tags a,
+  .tp-article-tags a {
+    border-radius: 0;
+  }
+
+  /* ---------- Price ---------- */
+  .tp-offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    .tp-price__value {
+      color: var(--tp-heading);
+      font-size: 1.625rem;
+    }
+  }
+  .tp-offer__button {
+    padding: .9375rem 1.5rem;
+    background: var(--tp-brand);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &:hover,
+    &:focus {
+      background: #151515;
+      color: #fff;
+    }
+  }
+
+  /* ---------- Data with a dotted line ---------- */
+  .tp-specs {
+    margin: 0;
+  }
+  .tp-specs__item {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    padding: .4rem 0;
+
+    dt {
+      flex: none;
+      max-width: 60%;
+      color: var(--tp-text);
+      font-weight: 400;
+    }
+    &::before {
+      content: "";
+      order: 1;
+      flex: 1;
+      min-width: 1rem;
+      border-bottom: 2px dotted var(--tp-muted);
+      opacity: .5;
+    }
+    dd {
+      order: 2;
+      margin: 0;
+      color: var(--tp-heading);
+      font-weight: 700;
+      text-align: end;
+    }
+  }
+
+  /* ---------- Tabs ---------- */
+  .tp-tabs {
+    margin-top: 2rem;
+
+    joomla-tab {
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+    joomla-tab > div[role=tablist] {
+      box-shadow: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem 2rem;
+      margin: 0;
+      border: 0;
+      border-bottom: 1px solid var(--tp-border);
+      background: none;
+    }
+    joomla-tab button[role=tab] {
+      margin: 0 0 -1px;
+      padding: .75rem 0;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1.125rem;
+      font-weight: 700;
+      box-shadow: none;
+
+      &::after {
+        content: none;
+      }
+      &[aria-selected=true],
+      &[aria-expanded=true] {
+        border-bottom-color: var(--tp-brand);
+        background: none;
+        color: var(--tp-accent);
+      }
+    }
+    joomla-tab[view=accordion] > button {
+      padding: .875rem 1.25rem;
+      border-bottom: 1px solid var(--tp-border);
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+      font-weight: 700;
+      text-align: start;
+
+      &[aria-expanded=true] {
+        background: var(--tp-brand);
+        color: #fff;
+      }
+      &::after {
+        content: none;
+      }
+    }
+    joomla-tab[view=accordion] joomla-tab-element {
+      padding: 1.25rem 0;
+      background: none;
+    }
+    joomla-tab-element {
+      padding: 1.75rem 0 0;
+      border: 0;
+    }
+  }
+  .tp-machine-related .tp-side-title {
+    font-size: 1.625rem;
+  }
+}
