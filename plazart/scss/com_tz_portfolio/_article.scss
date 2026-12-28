@@ -104,6 +104,13 @@
       color: var(--tp-heading);
       font-weight: 700;
       text-align: end;
+
+      // Fields with several values come as a list
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
     }
   }
 

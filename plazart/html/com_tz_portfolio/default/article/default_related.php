@@ -35,7 +35,10 @@ if($this -> print || !$this -> itemsRelated || !$params -> get('show_related_art
 }
 $tplParams  = clone TZ_PortfolioTemplate::getTemplate(true) -> params;
 foreach(array('ratio' => '3:2', 'facts' => 4, 'status_field' => 1, 'price_field' => 2) as $name => $value){
-    $tplParams -> def($name, $value);
+    // An option that was left empty on purpose stays empty (def() would replace it)
+    if(!$tplParams -> exists($name)){
+        $tplParams -> set($name, $value);
+    }
 }
 $ratio  = preg_match('/^\s*(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)\s*$/', (string) $tplParams -> get('ratio'), $m) ? '--tp-card-ratio:'.$m[1].' / '.$m[2] : '';
 ?>
