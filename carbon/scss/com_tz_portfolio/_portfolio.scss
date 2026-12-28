@@ -117,6 +117,7 @@
     }
   }
   .tp-item-introtext {
+    flex: none; // the clamped text must not shrink inside the flex column
     margin: 0 !important;
     padding: .85rem 1.1rem;
     color: var(--tp-text);

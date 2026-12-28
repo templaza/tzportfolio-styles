@@ -35,7 +35,10 @@ $item   = $this -> item;
 $style  = TZ_PortfolioTemplate::getTemplate(true);
 $params = clone $style -> params;
 foreach(array('status_field' => 1, 'price_field' => 2, 'offer_link' => '#ask', 'side_position' => 'portfolio-side') as $name => $value){
-    $params -> def($name, $value);
+    // An option that was left empty on purpose stays empty (def() would replace it)
+    if(!$params -> exists($name)){
+        $params -> set($name, $value);
+    }
 }
 TZ_PortfolioTemplate::loadLanguage($style -> template);
 

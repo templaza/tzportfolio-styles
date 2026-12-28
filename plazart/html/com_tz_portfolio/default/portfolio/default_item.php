@@ -38,7 +38,10 @@ if($items = $this -> items){
     // Style options; the defaults apply until the layout is saved in the admin.
     $tplParams      = clone $style -> params;
     foreach(array('ratio' => '3:2', 'facts' => 4, 'status_field' => 1, 'price_field' => 2) as $name => $value){
-        $tplParams -> def($name, $value);
+        // An option that was left empty on purpose stays empty (def() would replace it)
+        if(!$tplParams -> exists($name)){
+            $tplParams -> set($name, $value);
+        }
     }
     $enable_masonry = $pparams -> get('enable_masonry', 1);
     $date_format    = $tplParams -> get('date_format', 'l, d F Y H:i');
@@ -64,6 +67,9 @@ if($items = $this -> items){
     if(preg_match('/^\s*(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)\s*$/', (string) $tplParams -> get('ratio', ''), $m)){
         $vars['--tp-card-ratio']    = $m[1].' / '.$m[2];
         $gridClass[]                = 'tp-grid--ratio';
+    }else{
+        // Left empty: every image keeps its own shape
+        $vars['--tp-card-ratio']    = 'auto';
     }
     // One column from tablets up: the image stands beside the text
     if((int) $pparams -> get('column_m', 3) === 1){
