@@ -40,7 +40,7 @@ foreach(array('ratio' => '3:2', 'facts' => 4, 'status_field' => 1, 'price_field'
         $tplParams -> set($name, $value);
     }
 }
-$ratio  = preg_match('/^\s*(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)\s*$/', (string) $tplParams -> get('ratio'), $m) ? '--tp-card-ratio:'.$m[1].' / '.$m[2] : '';
+$ratio  = preg_match('/^\s*(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)\s*$/', (string) $tplParams -> get('ratio'), $m) ? '--tp-card-ratio:'.$m[1].' / '.$m[2] : '--tp-card-ratio:auto';
 ?>
 <div class="tp-machine-related">
     <?php if($params -> get('show_related_heading', 1)){ ?>

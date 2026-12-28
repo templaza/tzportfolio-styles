@@ -67,6 +67,9 @@ if($items = $this -> items){
     if(preg_match('/^\s*(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)\s*$/', (string) $tplParams -> get('ratio', ''), $m)){
         $vars['--tp-card-ratio']    = $m[1].' / '.$m[2];
         $gridClass[]                = 'tp-grid--ratio';
+    }else{
+        // Left empty: every image keeps its own shape
+        $vars['--tp-card-ratio']    = 'auto';
     }
     // One column from tablets up: the image stands beside the text
     if((int) $pparams -> get('column_m', 3) === 1){
