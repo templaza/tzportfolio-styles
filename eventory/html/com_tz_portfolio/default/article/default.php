@@ -23,6 +23,14 @@ defined('_JEXEC') or die;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioTemplate;
 
 require_once JPATH_SITE.'/components/com_tz_portfolio/styles/eventory/helper.php';
+require_once JPATH_SITE.'/components/com_tz_portfolio/styles/eventory/kinds.php';
+
+// On a site with the template Eventory: the articles it knows get its page
+if(!empty($this -> generateLayout) && ($row = TplEventoryKinds::known($this -> item))){
+    include JPATH_SITE.'/components/com_tz_portfolio/styles/eventory/kinds/article/default.php';
+
+    return;
+}
 
 /*
  * Article page of the style: the core template (arranged with the Layout Builder) in a wrapper

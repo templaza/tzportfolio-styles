@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension version="4.1" type="tz_portfolio-style" method="upgrade">
     <name>foodz</name>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <creationDate>December 30th 2026</creationDate>
     <author>TemPlaza</author>
     <authorEmail>support@templaza.com</authorEmail>
@@ -18,9 +18,11 @@
         <folder>config</folder>
         <folder>fonts</folder>
         <folder>html</folder>
+        <folder>kinds</folder>
         <folder>language</folder>
         <folder>scss</folder>
         <filename>helper.php</filename>
+        <filename>kinds.php</filename>
         <filename>template.xml</filename>
         <filename>template_preview.png</filename>
     </files>
@@ -31,6 +33,12 @@
                 <field name="use_single_layout_builder" type="radio" default="1"
                        layout="joomla.form.field.radio.switcher"
                        label="COM_TZ_PORTFOLIO_USE_SINGLE_LAYOUT_BUILDER_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="template_pages" type="radio" default="1"
+                       layout="joomla.form.field.radio.switcher"
+                       label="TPL_FOODZ_TEMPLATE_PAGES_LABEL" description="TPL_FOODZ_TEMPLATE_PAGES_DESC">
                     <option value="0">JNO</option>
                     <option value="1">JYES</option>
                 </field>
