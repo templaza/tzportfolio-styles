@@ -1,0 +1,314 @@
+// The strip below a model: a button, the words, and the programme or the bridge at a small scale
+.sf-strip {
+  --line: color-mix(in srgb, var(--sf-fg) 30%, transparent);
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  border-top: 1.5px solid var(--line);
+
+  > * {
+    border-inline-end: 1.5px solid var(--line);
+
+    &:last-child { border: 0; }
+  }
+
+  &__play {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 4.75rem;
+    border: 0;
+    background: var(--sf-accent);
+    color: var(--sf-accent-ink);
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: var(--sf-fg);
+      transform: scaleY(0);
+      transform-origin: 50% 100%;
+      transition: transform .32s var(--sf-ease);
+    }
+
+    &:hover {
+      color: var(--sf-bg);
+
+      &::before { transform: none; }
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--sf-focus);
+      outline-offset: 3px;
+    }
+
+    svg {
+      width: 2.5rem;
+      fill: currentColor;
+    }
+
+    .is-hold,
+    .is-again { display: none; }
+  }
+
+  .is-running & {
+    .is-go { display: none; }
+    .is-hold { display: block; }
+  }
+
+  .is-done & {
+    .is-go { display: none; }
+    .is-again { display: block; }
+  }
+
+  &__note {
+    flex: 0 0 11rem;
+    padding: 1rem 1.25rem;
+    line-height: 1.4;
+
+    b {
+      display: block;
+      font-weight: 500;
+      color: var(--sf-muted);
+    }
+
+    strong {
+      @include sf-text(700, 1.1875rem, 1.25);
+      display: block;
+      margin-bottom: .2rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    span {
+      display: block;
+      text-wrap: pretty;
+    }
+  }
+
+  @media (max-width: 991px) { flex-wrap: wrap; }
+}
+
+// The building site
+.sf-model {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--sf-stage);
+
+  .sf-strip__note span { display: none; }
+}
+
+.sf-site {
+  &__view {
+    position: relative;
+    flex: 1 0 21rem;
+    height: clamp(22rem, 60vh, 38rem);
+    overflow: clip;
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__main {
+    cursor: grab;
+    touch-action: pan-y;
+    opacity: 0;
+    transition: opacity .5s;
+
+    .is-ready & { opacity: 1; }
+    .is-held & { cursor: grabbing; }
+    &:focus-visible {
+      outline: 3px solid var(--sf-focus);
+      outline-offset: -4px;
+    }
+  }
+
+  &__arm { pointer-events: none; }
+}
+
+.sf-gantt {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: 1.05rem max(var(--sf-edge), 1.25rem) 1.05rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+
+  &__names {
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    align-items: center;
+    line-height: 1;
+  }
+
+  &__board {
+    position: relative;
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    min-height: 6.2rem;
+    background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 14.7));
+    border-inline-end: 1px solid var(--line);
+
+    i {
+      position: relative;
+      align-self: center;
+      height: .82rem;
+
+      &.is-ground { background: var(--sf-ground); }
+      &.is-frame { background: var(--sf-frame); }
+      &.is-skin { background: var(--sf-skin); }
+      &.is-inside { background: var(--sf-inside); }
+      &.is-garden { background: var(--sf-garden); }
+    }
+
+    // What has not been built yet is pale
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 var(--w, 0%);
+      background: color-mix(in srgb, var(--sf-bg) 66%, transparent);
+      pointer-events: none;
+    }
+
+    em {
+      position: absolute;
+      z-index: 2;
+      top: -.35rem;
+      bottom: -.35rem;
+      left: var(--w, 0%);
+      width: 4px;
+      margin-left: -2px;
+      background: var(--sf-fg);
+      pointer-events: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -.45rem;
+        width: 1.35rem;
+        height: 1.35rem;
+        translate: -50% 0;
+        background: var(--sf-accent);
+        box-shadow: inset 0 0 0 4px var(--sf-fg);
+      }
+    }
+
+    input {
+      position: absolute;
+      z-index: 3;
+      inset: -.6rem -.7rem;
+      width: calc(100% + 1.4rem);
+      height: calc(100% + 1.2rem);
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+
+    &:has(input:focus-visible) {
+      outline: 3px solid var(--sf-focus);
+      outline-offset: 6px;
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .sf-model .sf-strip__note { flex: 1; }
+
+  .sf-gantt {
+    flex: 0 0 100%;
+    padding: .95rem max(var(--sf-edge), 1.25rem) 1.1rem;
+    border-top: 1.5px solid var(--line);
+    font-size: .9375rem;
+
+    &__board {
+      min-height: 5rem;
+
+      i { height: .62rem; }
+    }
+  }
+}
+
+// The bridge with lorries on it
+.sf-under {
+  --push: var(--sf-push);
+  --pull: var(--sf-pull);
+  --bank: var(--sf-bank);
+  --water: var(--sf-water);
+  --pier: var(--sf-pier, var(--sf-push));
+  margin-inline: calc(var(--sf-edge) * -1);
+  background: var(--sf-river);
+
+  .sf-strip { border-bottom: 1.5px solid var(--line); }
+
+  .sf-strip__note {
+    flex: 1 1 24rem;
+    min-height: 6.5rem;
+    padding-inline-start: max(var(--sf-edge), 1.25rem);
+  }
+
+  .sf-strip__scale {
+    flex: 1 1 40%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: 1rem max(var(--sf-edge), 1.25rem) .9rem 1.5rem;
+
+    .sf-elev {
+      width: 100%;
+      max-height: 5rem;
+    }
+
+    span {
+      font-size: 1rem;
+      color: var(--sf-muted);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sf-strip__note { border: 0; }
+
+    .sf-strip__scale {
+      flex: 0 0 100%;
+      padding-inline-start: max(var(--sf-edge), 1.25rem);
+      border-top: 1.5px solid var(--line);
+    }
+  }
+}
+
+.sf-span__view {
+  height: clamp(19rem, 58vh, 36rem);
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    cursor: ew-resize;
+
+    &:focus-visible {
+      outline: 3px solid var(--sf-focus);
+      outline-offset: -4px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-strip__play::before,
+  .sf-site__main,
+  .sf-card,
+  .sf-halves * { transition: none !important; }
+}

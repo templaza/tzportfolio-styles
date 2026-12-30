@@ -1,0 +1,289 @@
+// The page of a building, a room, a bridge or a job. The rows come from the layout builder.
+.sf-item {
+  > .tp-row,
+  .tp-row { margin: 0; }
+
+  .tp-container { padding-inline: 0; }
+
+  h2 { @include sf-display(var(--sf-size)); }
+
+  &__top { row-gap: 2rem; }
+
+  &__show { margin-top: clamp(2rem, 4vw, 3.75rem) !important; }
+
+  &__body,
+  &__said,
+  &__more { margin-top: clamp(3.25rem, 6.5vw, 6.5rem) !important; }
+
+  &__left .tpp-item > p {
+    max-width: 28em;
+    margin: 1.5rem 0 0;
+    font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+    line-height: 1.42;
+  }
+
+  &__body :is(.tpp-item, .tp-row > div) {
+    > :is(p, h2, h3, ul, ol, blockquote) { max-width: 42rem; }
+
+    > p {
+      font-size: 1.1875rem;
+      line-height: 1.62;
+    }
+
+    > h2,
+    .tz-accordion-title {
+      @include sf-text(700, clamp(1.4rem, 1.9vw, 1.75rem), 1.2);
+      letter-spacing: -.01em;
+      margin: 2.4rem 0 .8rem;
+    }
+
+    > :is(ul, ol) {
+      font-size: 1.1875rem;
+      line-height: 1.6;
+      padding-inline-start: 1.3em;
+
+      li { margin-bottom: .35rem; }
+    }
+  }
+}
+
+.sf-title {
+  h1 {
+    @include sf-display(var(--sf-size-title));
+    margin: 0;
+  }
+
+  &__line {
+    margin: 1rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+}
+
+.sf-more h2 { margin-bottom: clamp(1.75rem, 3.5vw, 3rem); }
+
+// The facts, and what to do with them
+.sf-facts {
+  dl {
+    margin: 0 0 1.75rem;
+    border-top: 2px solid var(--sf-fg);
+
+    div {
+      display: grid;
+      grid-template-columns: 10rem 1fr;
+      gap: 1rem;
+      padding: .7rem 0;
+      border-bottom: 1px solid var(--sf-rule);
+    }
+
+    dt {
+      font-weight: 400;
+      color: var(--sf-muted);
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+
+      a {
+        text-decoration: underline;
+        text-underline-offset: .2em;
+      }
+    }
+  }
+
+  &__go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+    margin: 0;
+
+    .tz-shortlist { margin: 0; }
+
+    .tz-shortlist__button.tz-shortlist__button {
+      width: 3.25rem;
+      height: 3.25rem;
+      background: none;
+      box-shadow: inset 0 0 0 2px var(--sf-fg);
+    }
+  }
+}
+
+// Add-ons in the column beside the story: the team, questions, a form
+.sf-item__side {
+  > .tpp-item,
+  .tz-team,
+  .tz-portfolio-accordion {
+    margin: 0;
+    padding: 0;
+  }
+
+  .tpp-item + .tpp-item { margin-top: 3rem; }
+
+  .tz-team__heading,
+  .tz-accordion-title.tz-accordion-title,
+  .tz-team__title.tz-team__title {
+    @include sf-text(700, 1.375rem, 1.2);
+    letter-spacing: 0;
+    margin: 0 0 1rem !important;
+  }
+
+  .tz-team__grid.tz-team__grid {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+    border-top: 2px solid var(--sf-fg);
+
+    > * {
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--sf-rule);
+    }
+  }
+}
+
+.sf-item .tz-team__list {
+  display: block;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--sf-fg);
+}
+
+.sf-item .tz-team__person {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+  margin: 0;
+  padding: .9rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--sf-rule);
+
+  .tz-team__photo.tz-team__photo {
+    width: 4.5rem !important;
+    height: 4.5rem !important;
+    max-width: none;
+    border-radius: var(--sf-round) !important;
+    object-fit: cover;
+    object-position: 50% 15%;
+  }
+
+  .tz-team__who {
+    display: grid;
+    gap: .15rem;
+    min-width: 0;
+  }
+
+  .tz-team__name {
+    @include sf-text(600, 1.25rem, 1.25);
+    margin: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .tz-team__job {
+    color: var(--sf-muted);
+    font-size: 1.0625rem;
+  }
+}
+
+.sf-item .tz-testimonials {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 2px solid var(--sf-fg);
+
+  .tz-addon-title,
+  .tz-testimonials__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+// A photograph and the model of the same building, side by side
+.sf-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  margin-inline: calc(var(--sf-edge) * -1);
+  border-block: 1.5px solid var(--sf-rule);
+
+  &.is-single { grid-template-columns: minmax(0, 1fr); }
+
+  &__photo {
+    position: relative;
+    margin: 0;
+    min-height: 26rem;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  @media (max-width: 991px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    &__photo {
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  // A room: the drawing with the line to pull, and the photograph
+  &.is-room {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 2.4vw, 2.5rem);
+    margin: 0;
+    border: 0;
+
+    &.is-single { grid-template-columns: minmax(0, 1fr); }
+    .sf-pair__photo img { border-radius: var(--sf-round); }
+
+    @media (max-width: 991px) { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  &__room {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: clamp(1.25rem, 3vw, 3rem) clamp(1.25rem, 3vw, 3rem) 1.25rem;
+    background: var(--sf-stage);
+    border-radius: var(--sf-round);
+
+    .sf-halves {
+      width: 100%;
+
+      &.is-hall { width: min(100%, 24rem); }
+    }
+
+    p {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin: 1rem 0 0;
+      font-weight: 600;
+    }
+  }
+}
+
+.sf-pic--band {
+  margin: 0 calc(var(--sf-edge) * -1);
+
+  img {
+    display: block;
+    width: 100%;
+    height: clamp(18rem, 58vh, 38rem);
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+}
+
+@media print {
+  .sf-strip,
+  .sf-facts__go,
+  .sf-card .tz-shortlist { display: none !important; }
+}

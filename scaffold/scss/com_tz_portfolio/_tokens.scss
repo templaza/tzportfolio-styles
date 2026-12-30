@@ -1,0 +1,63 @@
+// Design tokens of the Scaffold style. They follow Bootstrap, so light and dark mode both work in every template.
+// A template sets its own values on the body: body { --sf-stage: #d6e3ea; }
+:where(:root) {
+  --sf-bg: var(--bs-body-bg, #fff);
+  --sf-fg: var(--bs-emphasis-color, #17242d);
+  --sf-muted: var(--bs-secondary-color, #56646d);
+  --sf-rule: var(--bs-border-color, #cfd8dd);
+  // The ground behind the models
+  --sf-stage: var(--bs-tertiary-bg, #e4ecf0);
+  --sf-accent: var(--bs-primary, #1f62c9);
+  --sf-accent-ink: #fff;
+  --sf-focus: var(--bs-link-color, #1f62c9);
+  // Corners of pictures and of the button on a card
+  --sf-round: var(--bs-border-radius, 0);
+  --sf-round-button: 0;
+  // How far pictures and models may reach beyond the text, for templates with a full width
+  --sf-edge: 0rem;
+  --sf-gap: clamp(2.75rem, 5vw, 5rem);
+  --sf-size: clamp(1.9rem, 3.6vw, 3.4rem);
+  --sf-size-title: clamp(2.2rem, 5vw, 4.6rem);
+  --sf-ease: cubic-bezier(.2, .7, .2, 1);
+  // The works in the programme of a building
+  --sf-ground: #b77d43;
+  --sf-frame: #7b8a90;
+  --sf-skin: #b84a32;
+  --sf-inside: #1f62c9;
+  --sf-garden: #5f9e4c;
+  // The bridge: push is one colour, pull is the other
+  --sf-push: #200c08;
+  --sf-pull: #fff;
+  --sf-river: #e5432a;
+  --sf-bank: #c23118;
+  --sf-water: #d23a22;
+}
+
+[data-bs-theme="dark"] {
+  --sf-inside: #6ea2f2;
+}
+
+:where([data-bs-theme="dark"]) {
+  --sf-push: #ff5a3c;
+  --sf-pull: #ffece2;
+  --sf-river: #200c08;
+  --sf-bank: #381409;
+  --sf-water: #180805;
+  --sf-pier: #7a2513;
+}
+
+// Words of the style. Without a font of the template they keep the one around them.
+@mixin sf-text($weight, $size, $lead) {
+  font-family: var(--sf-text, inherit);
+  font-weight: $weight;
+  font-size: $size;
+  line-height: $lead;
+}
+
+@mixin sf-display($size) {
+  font-family: var(--sf-display, inherit);
+  font-weight: var(--sf-display-weight, 700);
+  font-size: $size;
+  line-height: var(--sf-display-lead, 1.08);
+  letter-spacing: var(--sf-display-track, -.01em);
+}
