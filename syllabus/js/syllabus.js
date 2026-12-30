@@ -33,14 +33,26 @@
         const E = window.SyllabusEngrave,
             p = plates.get(el);
         if (!E || !p || !el.clientWidth) return;
+        p.wide = el.clientWidth;
         const [ctx, w, h] = E.fit(el),
             s = p.shape,
             // The outermost curve touches the edge of the plate and is not cut off
             r = (Math.min(w, h) / 2 - 2) / (0.86 + 0.86 * s.e + 1.15 * s.w);
         E.rosette(ctx, { x: w / 2, y: h / 2, r, shape: s, turn: p.turn, lines: Number(el.dataset.syLines) || (r < 90 ? 15 : 22), width: r < 90 ? 0.6 : 0.75, inks: [css(el, '--sy-ink-a') || '#12346b', css(el, '--sy-ink-b') || '#b4481f'] });
     };
-    const eye = 'IntersectionObserver' in window ? new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting && (eye.unobserve(e.target), draw(e.target))), { rootMargin: '200px' }) : null;
-    const size = 'ResizeObserver' in window ? new ResizeObserver((l) => l.forEach((e) => e.target.width && draw(e.target))) : null;
+    // One engraving per frame, so that a row of cards does not stop the page
+    const queue = [];
+    const next = () => {
+        draw(queue.shift());
+        if (queue.length) requestAnimationFrame(next);
+    };
+    const later = (el) => queue.push(el) === 1 && requestAnimationFrame(next);
+    const eye = 'IntersectionObserver' in window ? new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting && (eye.unobserve(e.target), later(e.target))), { rootMargin: '300px' }) : null;
+    const size = 'ResizeObserver' in window ? new ResizeObserver((l) => l.forEach((e) => {
+                      const p = plates.get(e.target);
+                      // The first drawing belongs to the moment it comes into view
+                      if (p?.wide && Math.abs(p.wide - e.target.clientWidth) > 1) draw(e.target);
+                  })) : null;
     const plate = (el) => {
         if (plates.has(el) || !window.SyllabusEngrave) return;
         plates.set(el, { shape: window.SyllabusEngrave.shape(el.dataset.syRosette), turn: 0 });
