@@ -28,6 +28,14 @@ use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioTemplate;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\RouteHelper;
 
 require_once JPATH_SITE.'/components/com_tz_portfolio/styles/fashion/helper.php';
+require_once JPATH_SITE.'/components/com_tz_portfolio/styles/fashion/kinds.php';
+
+// On a site with the template Fashion: the articles it knows get its cards
+if(TplFashionKinds::on() && ($cards = TplFashionKinds::rows($this -> items))){
+    include JPATH_SITE.'/components/com_tz_portfolio/styles/fashion/kinds/portfolio.php';
+
+    return;
+}
 
 /*
  * Grid items of the portfolio view. The markup is the one of the core layout

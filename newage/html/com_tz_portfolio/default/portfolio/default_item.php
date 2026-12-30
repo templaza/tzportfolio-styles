@@ -28,6 +28,14 @@ use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioTemplate;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\RouteHelper;
 
 require_once JPATH_SITE.'/components/com_tz_portfolio/styles/newage/helper.php';
+require_once JPATH_SITE.'/components/com_tz_portfolio/styles/newage/kinds.php';
+
+// On a site with the template New Age: the articles it knows get its cards
+if(TplNewageKinds::on() && ($cards = TplNewageKinds::rows($this -> items))){
+    include JPATH_SITE.'/components/com_tz_portfolio/styles/newage/kinds/portfolio.php';
+
+    return;
+}
 
 /*
  * Grid items of the portfolio view. The markup is the one of the core layout

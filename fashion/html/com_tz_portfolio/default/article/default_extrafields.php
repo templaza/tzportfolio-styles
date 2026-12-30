@@ -23,6 +23,14 @@ defined('_JEXEC') or die;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioTemplate;
 
 require_once JPATH_SITE.'/components/com_tz_portfolio/styles/fashion/helper.php';
+require_once JPATH_SITE.'/components/com_tz_portfolio/styles/fashion/kinds.php';
+
+// On a site with the template Fashion: the articles it knows get its page
+if($row = TplFashionKinds::known($this->item)){
+    include JPATH_SITE.'/components/com_tz_portfolio/styles/fashion/kinds/article/extrafields.php';
+
+    return;
+}
 
 /*
  * Extra fields of the article page. The price stands above the others.

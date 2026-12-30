@@ -1,0 +1,43 @@
+// The cards and the article pages of the template Fashion, see kinds.php. Colours, type and spacing come from the tokens of the template.
+@mixin pinked($s) { --s: #{$s}; -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--s) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--s) 51% repeat-x; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--s) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--s) 51% repeat-x; }
+
+
+// Coats, looks, models and jeans: in lists and on their own page
+.fa-cards { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: clamp(2.25rem, 4vw, 4rem) clamp(1rem, 2.2vw, 2.25rem); @media (max-width: 991px) { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (max-width: 575px) { &:has(.is-coat) { grid-template-columns: 1fr; } } }
+.fa-list { row-gap: clamp(2.5rem, 4.5vw, 4.5rem) !important; &__item { min-width: 0; } }
+.fa-card { position: relative; display: flex; flex-direction: column; height: 100%;
+    &__pic { position: relative; margin-bottom: 1.1rem; aspect-ratio: 4 / 5; display: flex; align-items: flex-end; justify-content: center; img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transition: translate .7s var(--ease), scale .7s var(--ease); } }
+    &__say { display: flex; flex-direction: column; flex: 1; p { margin: 0; line-height: 1.45; } h2, h3 { font: var(--display-weight) clamp(1.9rem, 2.6vw, 2.5rem)/1.05 var(--display); letter-spacing: var(--display-track); margin: 0 0 .6rem; a::after { content: ""; position: absolute; inset: 0; z-index: 1; } } }
+    &__say &__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin-top: auto; padding-top: .3rem; b { font-weight: 680; } span { color: var(--muted); } }
+    &:hover h2 a, &:hover h3 a { text-decoration: underline; text-decoration-thickness: .04em; text-underline-offset: .14em; }
+    .tz-shortlist { position: absolute; z-index: 2; top: .65rem; right: .65rem; margin: 0; }
+    // A coat stands in front of a sample of its cloth, cut with pinking shears
+    &.is-coat &__pic { &::before { content: ""; position: absolute; inset: 14% 0 0; background: var(--cloth, var(--alt)) 0 0 / 15rem; @include pinked(.7rem); } &::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(4, 4, 12, .28)); @include pinked(.7rem); } }
+    &.is-coat:hover &__pic img { scale: 1.04; transform-origin: 50% 100%; } &.is-coat &__pic img { transform-origin: 50% 100%; inset: 0 0 .55rem; height: calc(100% - .55rem); z-index: 1; }
+    // A look stands in front of its number
+    &__no { position: absolute; z-index: 0; inset: 0; display: flex; align-items: flex-start; justify-content: center; font: 400 clamp(11rem, 21vw, 20rem)/.9 "Shrikhand", serif; letter-spacing: -.05em; color: var(--mark); overflow: hidden; }
+    &.is-look &__pic { overflow: hidden; border-radius: var(--round); background: var(--card); img { z-index: 1; inset: 1.25rem .5rem 0; width: calc(100% - 1rem); height: calc(100% - 1.25rem); transform-origin: 50% 100%; } img.is-half { inset: auto 0 0; width: 100%; height: 76%; } } &.is-look:hover &__pic img { scale: 1.05; }
+    &.is-model &__pic { overflow: hidden; border-radius: var(--round); background: var(--card); aspect-ratio: 5 / 6; img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 100%; } } &.is-model:hover &__pic img { scale: 1.04; }
+    &.is-jeans &__pic { aspect-ratio: 4 / 5; img { filter: drop-shadow(0 .8rem .7rem rgba(14, 20, 44, .3)); transform-origin: 50% 4%; transition: rotate .8s var(--ease); object-position: 50% 0; } } &.is-jeans { h2, h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); } } }
+@media (prefers-reduced-motion: no-preference) { .fa-card.is-jeans:hover .fa-card__pic img { animation: fa-swing 1.6s ease-in-out; } @keyframes fa-swing { 0%, 100% { rotate: 0deg; } 20% { rotate: 3.4deg; } 45% { rotate: -2.4deg; } 70% { rotate: 1.2deg; } 88% { rotate: -.4deg; } } }
+// The page of one of them
+.fa-item { > .tp-row, .tp-row { margin: 0; } h2 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); .skin-show & { font-size: clamp(1.7rem, 3vw, 2.7rem); } .skin-denim & { font-size: clamp(1.5rem, 2.6vw, 2.3rem); } }
+    .fa-title { margin-bottom: 1.5rem; h1 { margin: 0; } &__line { margin: .8rem 0 0; font-size: clamp(1.15rem, 1.5vw, 1.35rem); font-weight: 600; } }
+    .tp-container { padding-inline: 0; } .tz-addon-title { font: var(--display-weight) clamp(2.2rem, 3.6vw, 3.4rem)/1.05 var(--display) !important; margin: 0 0 1.5rem; color: inherit; }
+    .tpp-item > p { font-size: 1.1875rem; line-height: 1.6; max-width: 38rem; } .fa-item__right .tpp-item > p { font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.45; margin-bottom: 1.75rem; } }
+.fa-card__no.is-two { scale: .76; transform-origin: 50% 30%; }
+.fa-item__pic { position: relative; display: flex; align-items: flex-end; justify-content: center; height: clamp(26rem, 82vh, 56rem); img { position: relative; z-index: 1; display: block; width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: 50% 100%; }
+    &.is-coat { padding-top: 2rem; &::before { content: ""; position: absolute; inset: 14% 4% 0; background: var(--cloth, var(--alt)) 0 0 / 24rem; @include pinked(1.05rem); } &::after { content: ""; position: absolute; inset: auto 4% 0; height: 34%; background: linear-gradient(transparent, rgba(4, 4, 12, .32)); @include pinked(1.05rem); } img { margin-bottom: .9rem; height: calc(100% - .9rem); } }
+    &.is-look, &.is-model { border-radius: var(--round); background: var(--card); overflow: hidden; } &.is-look { padding: 2rem 1rem 0; .fa-card__no { font-size: clamp(18rem, 40vw, 40rem); } img.is-half { max-height: 78%; } } &.is-model img { height: 104%; margin-bottom: -4%; object-fit: cover; }
+    &.is-jeans { padding: 1rem; img { filter: drop-shadow(0 1.6rem 1.2rem rgba(14, 20, 44, .34)); object-position: 50% 0; } [data-bs-theme="dark"] &::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(203, 218, 231, .3), rgba(203, 218, 231, 0)); } } }
+.fa-item__left { @media (min-width: 992px) { position: sticky; top: 6rem; } } .fa-item__right { align-self: center; }
+.fa-item__body, .fa-item__said, .fa-item__more { margin-top: clamp(3rem, 7vw, 7rem) !important; }
+.fa-facts { &__price { margin: 0 0 1.25rem; b { font: var(--display-weight) clamp(2.4rem, 3.6vw, 3.4rem)/1 var(--display); letter-spacing: var(--display-track); .skin-denim & { font-size: clamp(1.8rem, 2.8vw, 2.6rem); } } }
+    dl { margin: 0 0 1.75rem; border-top: 1px solid var(--rule); div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--rule); } dt { font-weight: 420; color: var(--muted); } dd { margin: 0; font-weight: 600; a { text-decoration: underline; text-underline-offset: .2em; } } }
+    &__go { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: 0; .tz-shortlist { margin: 0; } } }
+.fa-worn { margin-top: 2.5rem; h2.h2, h2 { font-size: 1.7rem; margin: 0 0 .9rem; } ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; } li a { display: block; width: 8.5rem; padding: .75rem .5rem 0; background: var(--card); border-radius: 1rem; overflow: hidden; text-align: center; } img { height: 11rem; width: auto; } span { display: block; background: var(--mark); color: var(--mark-ink); font-weight: 650; margin: 0 -.5rem; padding: .4rem 0; } }
+.fa-item__right .fa-facts + *, .fa-item__right .tpp-item:has(.fa-facts) + .tpp-item { margin-top: 1.75rem; }
+.fa-more { h2 { margin-bottom: clamp(1.5rem, 3vw, 2.75rem); } }
+// The comp card of a model is printed on its own
+@media print { body:has(.fa-comp) * { visibility: hidden; } .fa-comp, .fa-comp * { visibility: visible; } .fa-comp { position: absolute; inset: 0; display: grid !important; grid-template-columns: 1fr 1fr; } .fa-facts__go { display: none !important; } }
+@media (max-width: 575px) { .skin-show .fa-cards .fa-card__say :is(h2, h3) { font-size: clamp(1.35rem, 6.4vw, 1.9rem); } .fa-more .fa-cards.is-coat { grid-template-columns: 1fr 1fr; column-gap: 1rem; } }

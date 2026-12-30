@@ -24,6 +24,14 @@ use Joomla\CMS\Language\Text;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioTemplate;
 
 require_once JPATH_SITE.'/components/com_tz_portfolio/styles/eventory/helper.php';
+require_once JPATH_SITE.'/components/com_tz_portfolio/styles/eventory/kinds.php';
+
+// On a site with the template Eventory the heading, the filter and the pages are dressed by the template
+if(TplEventoryKinds::on() && TplEventoryKinds::rows($this -> items)){
+    include JPATH_SITE.'/components/com_tz_portfolio/tmpl/portfolio/default.php';
+
+    return;
+}
 
 /*
  * Portfolio view of the style. Same markup as the core layout
