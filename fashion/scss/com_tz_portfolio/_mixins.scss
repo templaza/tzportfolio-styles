@@ -1,0 +1,17 @@
+// The edge that pinking shears leave: teeth at the top and at the bottom
+@mixin fashion-pinked($size) {
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / #{$size} 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / #{$size} 51% repeat-x;
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / #{$size} 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / #{$size} 51% repeat-x;
+}
+// A picture of the cloth, or a herringbone in the colour that the layout gives, and the shadow at its foot
+@mixin fashion-cloth($size) {
+  background:
+    linear-gradient(transparent 60%, rgba(4, 4, 12, .28)),
+    var(--tp-cloth, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6'%3E%3Cpath d='M0-3l12 12L24-3M0 3l12 12L24 3M0-9L12 3 24-9' fill='none' stroke='%23fff' stroke-opacity='.42' stroke-width='1.6'/%3E%3C/svg%3E")) 0 0 / var(--tp-cloth-size, #{$size}),
+    var(--tp-cloth-colour, #6f7480);
+}
+@mixin fashion-swing($name) {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: #{$name} 1.6s ease-in-out;
+  }
+}

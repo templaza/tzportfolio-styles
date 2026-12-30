@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-style" method="upgrade">
+    <name>newage</name>
+    <version>1.0.0</version>
+    <creationDate>December 30th 2026</creationDate>
+    <author>TemPlaza</author>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>www.templaza.com</authorUrl>
+    <copyright>Copyright (C) 2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>TPL_NEWAGE_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="5.*"/>
+    </tpTargetPlatforms>
+
+    <files>
+        <folder>config</folder>
+        <folder>fonts</folder>
+        <folder>html</folder>
+        <folder>language</folder>
+        <folder>scss</folder>
+        <filename>helper.php</filename>
+        <filename>template.xml</filename>
+        <filename>template_preview.png</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="use_single_layout_builder" type="radio" default="1"
+                       layout="joomla.form.field.radio.switcher"
+                       label="COM_TZ_PORTFOLIO_USE_SINGLE_LAYOUT_BUILDER_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="display" type="list" default="shelf"
+                       label="TPL_NEWAGE_DISPLAY_LABEL" description="TPL_NEWAGE_DISPLAY_DESC">
+                    <option value="shelf">TPL_NEWAGE_DISPLAY_SHELF</option>
+                    <option value="line">TPL_NEWAGE_DISPLAY_LINE</option>
+                    <option value="milestone">TPL_NEWAGE_DISPLAY_MILESTONE</option>
+                </field>
+                <field name="ratio" type="text" default=""
+                       label="TPL_NEWAGE_RATIO_LABEL" description="TPL_NEWAGE_RATIO_DESC"/>
+                <field name="line" type="text" default="Craft"
+                       label="TPL_NEWAGE_LINE_LABEL" description="TPL_NEWAGE_LINE_DESC"/>
+                <field name="price" type="text" default="Price"
+                       label="TPL_NEWAGE_PRICE_LABEL" description="TPL_NEWAGE_PRICE_DESC"/>
+                <field name="facts" type="number" default="2" min="0" max="8"
+                       label="TPL_NEWAGE_FACTS_LABEL" description="TPL_NEWAGE_FACTS_DESC"/>
+                <field name="fact_fields" type="text" default=""
+                       label="TPL_NEWAGE_FACT_FIELDS_LABEL" description="TPL_NEWAGE_FACT_FIELDS_DESC"/>
+                <field name="shelf" type="color" default="" format="hex"
+                       label="TPL_NEWAGE_SHELF_LABEL" description="TPL_NEWAGE_SHELF_DESC"/>
+                <field name="cap" type="color" default="#d23c2b" format="hex"
+                       label="TPL_NEWAGE_CAP_LABEL" description="TPL_NEWAGE_CAP_DESC"/>
+                <field name="heading_font" type="list" default="style"
+                       label="TPL_NEWAGE_HEADING_FONT_LABEL" description="TPL_NEWAGE_HEADING_FONT_DESC">
+                    <option value="style">TPL_NEWAGE_HEADING_FONT_STYLE</option>
+                    <option value="site">TPL_NEWAGE_HEADING_FONT_SITE</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

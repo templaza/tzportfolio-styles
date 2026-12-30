@@ -1,0 +1,253 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-foodz,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Card: no box, the picture and the text stand on the page ---------- */
+  .tp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card__visual {
+    position: relative;
+    margin-bottom: 1.1rem;
+  }
+  .tp-card__media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: none;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: var(--tp-card-ratio);
+      object-fit: cover;
+    }
+  }
+  .tp-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0;
+    color: var(--tp-text);
+    font-size: 1rem;
+    line-height: 1.45;
+
+    > :last-child {
+      margin-bottom: 0 !important;
+    }
+  }
+  // The module has no space between the picture and the text
+  .tp-card__media + .tp-card__body {
+    padding-top: 1rem;
+  }
+  .tp-item-title,
+  .tp-card__body > .title {
+    margin: 0 0 .35rem;
+    color: var(--tp-heading);
+    font-family: var(--tp-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+  // The whole card is the link
+  .tp-card .tp-item-title a::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+  }
+  .tp-card:hover .tp-item-title a,
+  .tp-item-title a:focus {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: .06em;
+    text-underline-offset: .16em;
+  }
+  .tp-line {
+    margin: 0 0 .35rem;
+    color: var(--tp-heading);
+  }
+  .tp-item-introtext,
+  .tp-card__body > .description {
+    margin: 0 0 .5rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .tp-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .1rem 1rem;
+    margin: 0;
+    color: var(--tp-muted);
+
+    div,
+    p,
+    ul {
+      display: inline;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+  .tp-foot__price {
+    color: var(--tp-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .5rem !important;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+
+    a {
+      color: inherit;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+    .tp-icon {
+      display: none;
+    }
+  }
+  .tp-portfolio__info a,
+  .tp-item-introtext a,
+  .tp-foot a,
+  .tp-item-readmore,
+  .tp-card__edit {
+    position: relative;
+    z-index: 2;
+  }
+  .tp-item-readmore {
+    align-self: flex-start;
+    margin-top: .6rem;
+    color: var(--tp-heading);
+    font-size: 1rem;
+  }
+  .tp-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tp-line {
+    color: var(--tp-heading);
+    font-weight: 650;
+  }
+  .tp-foot {
+    margin-top: auto;
+    padding-top: .3rem;
+  }
+  .tp-foot__price {
+    font-size: 1.35rem;
+    font-variant-numeric: lining-nums;
+  }
+  .tp-card__media img {
+    height: auto;
+    transition: transform .9s cubic-bezier(.2, .7, .2, 1), rotate .9s cubic-bezier(.2, .7, .2, 1);
+  }
+  .tp-card__media {
+    border-radius: var(--tp-radius);
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: scale(1.03);
+  }
+
+  /* ---------- A plate on the table ---------- */
+  .tp-foodz--plate {
+    .tp-card__visual {
+      padding: 0 6%;
+    }
+    .tp-card__media {
+      overflow: visible;
+      border-radius: 0;
+
+      img {
+        object-fit: contain;
+        filter: drop-shadow(0 1.1rem 1.3rem rgba(24, 38, 54, .28));
+      }
+    }
+    &:hover .tp-card__media img {
+      transform: none;
+      rotate: 9deg;
+    }
+  }
+
+  /* ---------- A window with shutters. They open a little more when you point at it. ---------- */
+  .tp-grid--window .tp-card__visual {
+    padding: 2.5% 13%;
+  }
+  .tp-foodz__shutter {
+    @include foodz-shutter;
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 13%;
+    clip-path: polygon(0 0, 100% 3%, 100% 97%, 0 100%);
+    transform-origin: 100% 50%;
+    transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+
+    + .tp-foodz__shutter {
+      right: 0;
+      left: auto;
+      clip-path: polygon(0 3%, 100% 0, 100% 100%, 0 97%);
+      transform-origin: 0 50%;
+    }
+  }
+  .tp-card:hover .tp-foodz__shutter {
+    transform: scaleX(.8);
+  }
+  .tp-grid--window .tp-card__media {
+    border-radius: 0;
+  }
+
+  /* ---------- The name of a course above its dishes ---------- */
+  .tp-course {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 0 0 -1rem;
+    color: var(--tp-heading);
+    font-family: var(--tp-display);
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tp-card__media img,
+    .tp-foodz__shutter {
+      transition: none;
+    }
+    .tp-card:hover .tp-card__media img {
+      transform: none;
+      rotate: none;
+    }
+  }
+}

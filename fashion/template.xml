@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-style" method="upgrade">
+    <name>fashion</name>
+    <version>1.0.0</version>
+    <creationDate>December 30th 2026</creationDate>
+    <author>TemPlaza</author>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>www.templaza.com</authorUrl>
+    <copyright>Copyright (C) 2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>TPL_FASHION_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="5.*"/>
+    </tpTargetPlatforms>
+
+    <files>
+        <folder>config</folder>
+        <folder>fonts</folder>
+        <folder>html</folder>
+        <folder>language</folder>
+        <folder>scss</folder>
+        <filename>helper.php</filename>
+        <filename>template.xml</filename>
+        <filename>template_preview.png</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="use_single_layout_builder" type="radio" default="1"
+                       layout="joomla.form.field.radio.switcher"
+                       label="COM_TZ_PORTFOLIO_USE_SINGLE_LAYOUT_BUILDER_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="display" type="list" default="cloth"
+                       label="TPL_FASHION_DISPLAY_LABEL" description="TPL_FASHION_DISPLAY_DESC">
+                    <option value="cloth">TPL_FASHION_DISPLAY_CLOTH</option>
+                    <option value="number">TPL_FASHION_DISPLAY_NUMBER</option>
+                    <option value="hang">TPL_FASHION_DISPLAY_HANG</option>
+                    <option value="portrait">TPL_FASHION_DISPLAY_PORTRAIT</option>
+                </field>
+                <field name="ratio" type="text" default=""
+                       label="TPL_FASHION_RATIO_LABEL" description="TPL_FASHION_RATIO_DESC"/>
+                <field name="line" type="text" default="Cloth, Designer, Cut, Lives in"
+                       label="TPL_FASHION_LINE_LABEL" description="TPL_FASHION_LINE_DESC"/>
+                <field name="price" type="text" default="Price"
+                       label="TPL_FASHION_PRICE_LABEL" description="TPL_FASHION_PRICE_DESC"/>
+                <field name="facts" type="number" default="1" min="0" max="8"
+                       label="TPL_FASHION_FACTS_LABEL" description="TPL_FASHION_FACTS_DESC"/>
+                <field name="fact_fields" type="text" default=""
+                       label="TPL_FASHION_FACT_FIELDS_LABEL" description="TPL_FASHION_FACT_FIELDS_DESC"/>
+                <field name="cloth" type="text" default="Swatch"
+                       label="TPL_FASHION_CLOTH_LABEL" description="TPL_FASHION_CLOTH_DESC"/>
+                <field name="cloth_folder" type="text" default="images/cloth"
+                       label="TPL_FASHION_CLOTH_FOLDER_LABEL" description="TPL_FASHION_CLOTH_FOLDER_DESC"/>
+                <field name="colours" type="text" default="#6f7480, #4f7ea3, #8a6f52, #5d6b57, #8d4a4a"
+                       label="TPL_FASHION_COLOURS_LABEL" description="TPL_FASHION_COLOURS_DESC"/>
+                <field name="number" type="text" default="Look number"
+                       label="TPL_FASHION_NUMBER_LABEL" description="TPL_FASHION_NUMBER_DESC"/>
+                <field name="mark" type="color" default="#ff5436" format="hex"
+                       label="TPL_FASHION_MARK_LABEL" description="TPL_FASHION_MARK_DESC"/>
+                <field name="heading_font" type="list" default="style"
+                       label="TPL_FASHION_HEADING_FONT_LABEL" description="TPL_FASHION_HEADING_FONT_DESC">
+                    <option value="style">TPL_FASHION_HEADING_FONT_STYLE</option>
+                    <option value="site">TPL_FASHION_HEADING_FONT_SITE</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

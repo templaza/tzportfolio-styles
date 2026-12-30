@@ -1,0 +1,34 @@
+// Design tokens of the Foodz style. Text, lines and surfaces follow the site template, so light and dark mode both work.
+// A template can set --tp-foodz-display (font of the headings).
+$display: '"Ysabeau Office", "Gill Sans", Optima, Candara, sans-serif';
+
+#portfolio.tp-style-foodz,
+.tp-style-foodz .tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #16181d);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #16181d));
+  --tp-text: var(--bs-body-color, #3c4048);
+  --tp-muted: var(--bs-secondary-color, #5d626c);
+  --tp-border: var(--bs-border-color, #cfd3da);
+  --tp-surface: var(--bs-tertiary-bg, #eceef1);
+  --tp-radius: .35rem;
+  --tp-radius-sm: .35rem;
+  --tp-display: var(--tp-foodz-display, #{$display});
+}
+#portfolio.tp-style-foodz.tp-font--site,
+.tp-style-foodz.tp-font--site .tp-item-page {
+  --tp-display: inherit;
+}
+// The shape belongs to the grid, so the option of the layout wins over it
+:where(#portfolio.tp-style-foodz .tp-grid) {
+  --tp-card-ratio: 1 / 1;
+}
+#portfolio.tp-style-foodz :where(.tp-grid--photo) {
+  --tp-card-ratio: 4 / 3;
+}
+#portfolio.tp-style-foodz :where(.tp-grid--window) {
+  --tp-card-ratio: 4 / 5;
+}
+.tz_portfolio[id^="TzContent"] {
+  --tp-card-ratio: 1 / 1;
+}

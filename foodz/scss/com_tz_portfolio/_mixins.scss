@@ -1,0 +1,9 @@
+// A louvred shutter in its frame, with a rail in the middle
+@mixin foodz-shutter {
+  $wood: var(--tp-shutter, #1b5a45);
+
+  border: .4rem solid $wood;
+  background:
+    linear-gradient($wood, $wood) 0 57% / 100% .7rem no-repeat,
+    repeating-linear-gradient(180deg, color-mix(in srgb, $wood 80%, #fff) 0 1px, $wood 1px 7px, color-mix(in srgb, $wood 68%, #000) 7px 11px);
+}
