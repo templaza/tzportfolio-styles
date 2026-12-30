@@ -9,7 +9,6 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Router\Route;
 
 /** The week of a pupil: one subject out of every block, and the timetable fills by itself */
 /** @var array $rows  Subjects */
@@ -29,8 +28,7 @@ if (count($blocks) < 2 || !$days) {
 TpSyllabus::script('week');
 TpSyllabus::note();
 $cols = max(array_map(static fn ($d) => count($d[1]), $days));
-$send = trim((string) TpSyllabus::options()->get('send', ''));
-$send = str_starts_with($send, 'index.php?') ? Route::_($send, false) : $send;
+$send = TpSyllabus::link((string) TpSyllabus::options()->get('send', ''));
 $more = static fn ($row) => ['title' => $row->title, 'hours' => (int) $row->hours, 'teacher' => $row->teacher, 'css' => TpSyllabus::dress($row->color)];
 ?>
 <section class="sy-week" data-sy-week="<?php echo TpSyllabus::data(['none' => $t('WEEK_NONE'), 'some' => $t('WEEK_SOME'), 'all' => $t('WEEK_ALL'), 'note' => $t('WEEK_NOTE')]); ?>" hidden>

@@ -120,6 +120,19 @@ if (!class_exists('TpSyllabus', false)) {
             return '<div class="sy-cards is-' . $kind . '" style="--cols:' . max(1, $columns) . '">' . $html . '</div>';
         }
 
+        /** An address typed into an option: one of this site gets its friendly form, one that runs a script is dropped */
+        public static function link(string $link): string
+        {
+            $link = trim($link);
+
+            // Browsers skip spaces and control characters in front of and inside the scheme
+            if (preg_match('/^(javascript|vbscript|data):/i', preg_replace('/[\x00-\x20]+/', '', html_entity_decode($link, ENT_QUOTES | ENT_HTML5, 'UTF-8')))) {
+                return '';
+            }
+
+            return str_starts_with($link, 'index.php?') ? Route::_($link, false) : $link;
+        }
+
         /** The links of an article: apply or ask, and what it costs. [[address, text, note for a form], ...] */
         public static function links(object $row): array
         {
@@ -131,8 +144,8 @@ if (!class_exists('TpSyllabus', false)) {
                     foreach (['title' => $row->title, 'id' => $row->id, 'faculty' => $row->faculty ?? ''] as $key => $value) {
                         $link = str_replace('{' . $key . '}', rawurlencode((string) $value), $link);
                     }
-                    if (!preg_match('/^\s*(javascript|data|vbscript):/i', $link)) {
-                        $links[] = [str_starts_with($link, 'index.php?') ? Route::_($link, false) : $link, Text::_('TPL_SYLLABUS_' . $text . strtoupper($row->kind)), $name === 'ask' ? $row->title . ($row->kind === 'programme' ? ', ' . $row->degree : '') : ''];
+                    if (($link = self::link($link)) !== '') {
+                        $links[] = [$link, Text::_('TPL_SYLLABUS_' . $text . strtoupper($row->kind)), $name === 'ask' ? $row->title . ($row->kind === 'programme' ? ', ' . $row->degree : '') : ''];
                     }
                 }
             }
