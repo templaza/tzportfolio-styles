@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Article page. The rows come from the Layout Builder (config/default.json):
+   the title, a wide picture, and the text with the sign beside it.
+   ========================================================================== */
+.tp-style-eventory .tp-item-page {
+  .tpp-item {
+    margin-top: 0;
+  }
+
+  /* ---------- Picture: drawn by the display, without a frame ---------- */
+  .tp-item-media {
+    position: relative;
+    margin: 0;
+
+    .tp-image,
+    .tp-image a,
+    .tp-image > img {
+      position: relative;
+      display: block;
+      margin: 0;
+      overflow: visible;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .tp-image a:hover img {
+      transform: none;
+    }
+  }
+
+  /* ---------- Title and text ---------- */
+  .tp-item-title {
+    margin: 0 0 1rem;
+    color: var(--tp-heading);
+    font-family: var(--tp-display);
+  }
+  .tpp-item-introtext,
+  .tpp-item-fulltext {
+    margin-top: 0;
+  }
+  .tp-eventory-body .tpp-item {
+    max-width: 42rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .tp-eventory-hero {
+    @media (min-width: 992px) {
+      .tp-row {
+        align-items: center;
+      }
+    }
+  }
+
+  /* ---------- Extra fields ---------- */
+  .tp-facts {
+    margin: 1.5rem 0;
+  }
+  .tp-facts__price {
+    margin: 0 0 1rem;
+    color: var(--tp-heading);
+    font-family: var(--tp-display);
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    line-height: 1.1;
+  }
+  .tp-extrafield__list {
+    display: block;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--tp-border);
+    border-radius: 0;
+    background: none;
+  }
+  .tp-extrafield__item {
+    padding: .75rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+    background: none;
+  }
+  .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.5;
+    text-transform: none;
+  }
+  .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 .75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      border-color: var(--tp-border);
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+    }
+  }
+
+  /* ---------- Category and tags ---------- */
+  .tp-eventory-info .tpp-flow-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+  }
+  .tp-item-tags,
+  .tpp-item-tags {
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+    a {
+      display: block;
+      padding: .4rem .85rem;
+      border: 1px solid var(--tp-border);
+      border-radius: var(--tp-radius-sm);
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+  }
+
+  /* ---------- Related articles ---------- */
+  .tp-item-related {
+    > .title {
+      color: var(--tp-heading);
+      font-family: var(--tp-display);
+      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+      line-height: 1.1;
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(11rem, 42%), 1fr));
+      gap: 1.5rem;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      width: auto;
+      margin: 0 !important;
+      padding: 0;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--tp-radius-sm);
+      object-fit: cover;
+    }
+    .TzTitle {
+      display: block;
+      margin-top: .75rem;
+      color: var(--tp-heading);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+/* ---------- The title, a wide picture, and the text next to the sign ---------- */
+.tp-style-eventory .tp-item-page {
+  .tp-item-title {
+    margin: 0;
+    font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+    font-weight: 850;
+    line-height: .98;
+    letter-spacing: -.045em;
+  }
+  .tp-item-media .tp-image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    border-radius: var(--tp-radius);
+    object-fit: cover;
+  }
+  .tp-eventory-body .tpp-item {
+    max-width: 44rem;
+  }
+  .tpp-item-introtext,
+  .tpp-item-introtext p {
+    font-size: clamp(1.3rem, 2vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.32;
+    letter-spacing: -.015em;
+  }
+  .tpp-item-fulltext {
+    margin-top: 1.5rem;
+  }
+
+  /* ---------- The sign with the extra fields ---------- */
+  .tp-facts {
+    margin: 0;
+    padding: .55rem;
+    border-radius: var(--tp-radius);
+    background: var(--tp-sign);
+    color: var(--tp-sign-ink);
+  }
+  .tp-extrafield__list {
+    padding: .35rem 1.25rem .5rem;
+    border: .18rem solid;
+    border-radius: calc(var(--tp-radius) - .45rem);
+  }
+  .tp-extrafield__item {
+    padding: .8rem 0 .7rem;
+    border-color: currentColor;
+    border-bottom-width: .14rem;
+
+    &:last-child {
+      border: 0;
+    }
+  }
+  .tp-extrafield__label {
+    color: inherit;
+    line-height: 1.2;
+  }
+  .tp-extrafield__value {
+    color: inherit;
+    font-family: var(--tp-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: .08em;
+      text-underline-offset: .15em;
+    }
+  }
+  @media (min-width: 992px) {
+    .tp-eventory-body .tp-row > :last-child:not(:first-child) {
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+    }
+  }
+  @media (max-width: 991px) {
+    // On a phone the sign comes before the long text
+    .tp-eventory-body .tp-row > :last-child:not(:first-child) {
+      order: -1;
+    }
+  }
+}

@@ -1,0 +1,31 @@
+// Design tokens of the Musika style. Text, lines and surfaces follow the site template, so light and dark mode both work.
+// A template can set --tp-musika-display (font of the headings).
+$display: '"Familjen Grotesk", "Helvetica Neue", Arial, sans-serif';
+
+#portfolio.tp-style-musika,
+.tp-style-musika .tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #16181d);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #16181d));
+  --tp-text: var(--bs-body-color, #3c4048);
+  --tp-muted: var(--bs-secondary-color, #5d626c);
+  --tp-border: var(--bs-border-color, #cfd3da);
+  --tp-surface: var(--bs-tertiary-bg, #eceef1);
+  --tp-radius: 0px;
+  --tp-radius-sm: 0px;
+  --tp-display: var(--tp-musika-display, #{$display});
+}
+#portfolio.tp-style-musika.tp-font--site,
+.tp-style-musika.tp-font--site .tp-item-page {
+  --tp-display: inherit;
+}
+// The shape belongs to the grid, so the option of the layout wins over it
+:where(#portfolio.tp-style-musika .tp-grid) {
+  --tp-card-ratio: 1 / 1;
+}
+#portfolio.tp-style-musika :where(.tp-grid--portrait) {
+  --tp-card-ratio: 4 / 5;
+}
+.tz_portfolio[id^="TzContent"] {
+  --tp-card-ratio: 1 / 1;
+}

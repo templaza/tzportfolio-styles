@@ -1,0 +1,235 @@
+// Parts of the item template (html/.../portfolio/default_item.php).
+#portfolio.tp-style-musika,
+.tz_portfolio[id^="TzContent"] {
+
+  /* ---------- Card: no box, the picture and the text stand on the page ---------- */
+  .tp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  .tp-card__visual {
+    position: relative;
+    margin-bottom: 1.1rem;
+  }
+  .tp-card__media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: none;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: var(--tp-card-ratio);
+      object-fit: cover;
+    }
+  }
+  .tp-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0;
+    color: var(--tp-text);
+    font-size: 1rem;
+    line-height: 1.45;
+
+    > :last-child {
+      margin-bottom: 0 !important;
+    }
+  }
+  // The module has no space between the picture and the text
+  .tp-card__media + .tp-card__body {
+    padding-top: 1rem;
+  }
+  .tp-item-title,
+  .tp-card__body > .title {
+    margin: 0 0 .35rem;
+    color: var(--tp-heading);
+    font-family: var(--tp-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+  // The whole card is the link
+  .tp-card .tp-item-title a::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+  }
+  .tp-card:hover .tp-item-title a,
+  .tp-item-title a:focus {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: .06em;
+    text-underline-offset: .16em;
+  }
+  .tp-line {
+    margin: 0 0 .35rem;
+    color: var(--tp-heading);
+  }
+  .tp-item-introtext,
+  .tp-card__body > .description {
+    margin: 0 0 .5rem !important;
+    color: var(--tp-text);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .tp-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .1rem 1rem;
+    margin: 0;
+    color: var(--tp-muted);
+
+    div,
+    p,
+    ul {
+      display: inline;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+  .tp-foot__price {
+    color: var(--tp-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
+    margin: 0 0 .5rem !important;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+
+    a {
+      color: inherit;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+    .tp-icon {
+      display: none;
+    }
+  }
+  .tp-portfolio__info a,
+  .tp-item-introtext a,
+  .tp-foot a,
+  .tp-item-readmore,
+  .tp-card__edit {
+    position: relative;
+    z-index: 2;
+  }
+  .tp-item-readmore {
+    align-self: flex-start;
+    margin-top: .6rem;
+    color: var(--tp-heading);
+    font-size: 1rem;
+  }
+  .tp-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---------- The disc: grooves, a label in the colours of the cover, and the light on it ---------- */
+  .tp-musika__disc {
+    @include musika-disc;
+
+    position: absolute;
+    inset: 1.5%;
+    transition: translate .9s cubic-bezier(.2, .8, .2, 1), rotate .9s cubic-bezier(.2, .8, .2, 1);
+  }
+  // The disc may slide past the edge of the grid without a scrollbar
+  .tp-grid--sleeve {
+    $room: clamp(.75rem, calc((100vw - 84rem) / 2), 4rem);
+
+    overflow-x: clip;
+    margin-right: calc(-1 * $room);
+    margin-left: calc(-1 * $room);
+    padding-right: $room;
+    padding-left: $room;
+  }
+  .tp-grid--sleeve .tp-card__media img {
+    height: auto;
+    box-shadow: 0 1.1rem 1.6rem -1.1rem rgba(0, 0, 0, .55);
+  }
+  .tp-grid--sleeve .tp-card__media {
+    overflow: visible;
+    transition: translate .9s cubic-bezier(.2, .8, .2, 1);
+  }
+  .tp-card:hover .tp-card__media img {
+    transform: none;
+  }
+  @media (hover: hover) {
+    .tp-grid--sleeve .tp-card:hover,
+    .tp-grid--sleeve .tp-card:focus-within {
+      .tp-card__media {
+        translate: -4% 0;
+      }
+      .tp-musika__disc {
+        translate: 13% 0;
+        rotate: 50deg;
+      }
+    }
+  }
+  .tp-card__body .tp-line,
+  .tp-foot {
+    font-size: 1rem;
+  }
+
+  /* ---------- Portraits: black and white until you point at them ---------- */
+  .tp-grid--portrait .tp-card__media {
+    background: var(--tp-surface);
+
+    img {
+      height: auto;
+      filter: grayscale(1) contrast(1.05);
+      transition: filter .5s, scale .9s cubic-bezier(.2, .8, .2, 1);
+    }
+  }
+  .tp-grid--portrait .tp-card:hover .tp-card__media img,
+  .tp-grid--portrait .tp-card:focus-within .tp-card__media img {
+    scale: 1.04;
+    filter: none;
+  }
+  @media (hover: none) {
+    .tp-grid--portrait .tp-card__media img {
+      filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tp-musika__disc,
+    .tp-grid .tp-card__media,
+    .tp-grid .tp-card__media img {
+      transition: none;
+    }
+    .tp-grid--portrait .tp-card:hover .tp-card__media img {
+      scale: none;
+    }
+  }
+}

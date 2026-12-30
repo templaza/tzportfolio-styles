@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-style" method="upgrade">
+    <name>eventory</name>
+    <version>1.0.0</version>
+    <creationDate>December 30th 2026</creationDate>
+    <author>TemPlaza</author>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>www.templaza.com</authorUrl>
+    <copyright>Copyright (C) 2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>TPL_EVENTORY_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="5.*"/>
+    </tpTargetPlatforms>
+
+    <files>
+        <folder>config</folder>
+        <folder>fonts</folder>
+        <folder>html</folder>
+        <folder>language</folder>
+        <folder>scss</folder>
+        <filename>helper.php</filename>
+        <filename>template.xml</filename>
+        <filename>template_preview.png</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="use_single_layout_builder" type="radio" default="1"
+                       layout="joomla.form.field.radio.switcher"
+                       label="COM_TZ_PORTFOLIO_USE_SINGLE_LAYOUT_BUILDER_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="display" type="list" default="sign"
+                       label="TPL_EVENTORY_DISPLAY_LABEL" description="TPL_EVENTORY_DISPLAY_DESC">
+                    <option value="sign">TPL_EVENTORY_DISPLAY_SIGN</option>
+                    <option value="programme">TPL_EVENTORY_DISPLAY_PROGRAMME</option>
+                </field>
+                <field name="ratio" type="text" default=""
+                       label="TPL_EVENTORY_RATIO_LABEL" description="TPL_EVENTORY_RATIO_DESC"/>
+                <field name="date" type="text" default="Date, Day"
+                       label="TPL_EVENTORY_DATE_LABEL" description="TPL_EVENTORY_DATE_DESC"/>
+                <field name="until" type="text" default="Last day"
+                       label="TPL_EVENTORY_UNTIL_LABEL" description="TPL_EVENTORY_UNTIL_DESC"/>
+                <field name="time" type="text" default="Doors, Starts"
+                       label="TPL_EVENTORY_TIME_LABEL" description="TPL_EVENTORY_TIME_DESC"/>
+                <field name="end" type="text" default="Ends"
+                       label="TPL_EVENTORY_END_LABEL" description="TPL_EVENTORY_END_DESC"/>
+                <field name="place" type="text" default="Place, Room or stage"
+                       label="TPL_EVENTORY_PLACE_LABEL" description="TPL_EVENTORY_PLACE_DESC"/>
+                <field name="price" type="text" default="Price from, Price"
+                       label="TPL_EVENTORY_PRICE_LABEL" description="TPL_EVENTORY_PRICE_DESC"/>
+                <field name="hue" type="text" default="Colour"
+                       label="TPL_EVENTORY_HUE_LABEL" description="TPL_EVENTORY_HUE_DESC"/>
+                <field name="colours" type="text" default="#006a4a, #0067b1, #f26b21, #7b4a2d, #ffc629, #c8102e"
+                       label="TPL_EVENTORY_COLOURS_LABEL" description="TPL_EVENTORY_COLOURS_DESC"/>
+                <field name="paint" type="list" default="category"
+                       label="TPL_EVENTORY_PAINT_LABEL" description="TPL_EVENTORY_PAINT_DESC">
+                    <option value="category">TPL_EVENTORY_PAINT_CATEGORY</option>
+                    <option value="item">TPL_EVENTORY_PAINT_ITEM</option>
+                </field>
+                <field name="past" type="radio" default="1"
+                       layout="joomla.form.field.radio.switcher"
+                       label="TPL_EVENTORY_PAST_LABEL" description="TPL_EVENTORY_PAST_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="heading_font" type="list" default="style"
+                       label="TPL_EVENTORY_HEADING_FONT_LABEL" description="TPL_EVENTORY_HEADING_FONT_DESC">
+                    <option value="style">TPL_EVENTORY_HEADING_FONT_STYLE</option>
+                    <option value="site">TPL_EVENTORY_HEADING_FONT_SITE</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

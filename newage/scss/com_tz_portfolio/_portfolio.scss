@@ -1,0 +1,88 @@
+/* ==========================================================================
+   New Age: goods on a shelf, prints on a line, milestones by the road.
+   ========================================================================== */
+
+#portfolio.tp-style-newage,
+.tz_portfolio[id^="TzContent"] {
+
+  > .page-heading {
+    font-family: var(--tp-display);
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -.035em;
+  }
+
+  /* ---------- Filter ---------- */
+  .filter-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tp-pills {
+    gap: .4rem;
+
+    > * > a,
+    > * > a:hover,
+    > * > a:focus,
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      padding: .35rem 1.1rem;
+      border: 0;
+      border-radius: var(--tp-radius-sm);
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      background: var(--tp-border);
+    }
+    > .tp-active > a,
+    > .tp-active > a:hover {
+      background: var(--tp-heading);
+      color: var(--bs-body-bg, #fff);
+    }
+  }
+
+  /* ---------- Grid ---------- */
+  .tp-portfolio__grid {
+    margin-top: 2rem;
+    row-gap: clamp(2rem, 3.6vw, 3.5rem);
+  }
+  .tp-grid > * {
+    display: flex;
+  }
+  .tp-grid[data-tp-masonry] > * {
+    display: block;
+  }
+  .tp-grid[data-tp-masonry].tp-masonry--ready {
+    row-gap: 0;
+
+    .tp-card {
+      padding-bottom: 1rem;
+    }
+  }
+
+  /* ---------- Load more ---------- */
+  .js-view-more {
+    border: 1.5px solid var(--tp-heading);
+    border-radius: var(--tp-radius-sm);
+    background: none;
+    color: var(--tp-heading);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      border-color: var(--tp-heading);
+      background: var(--tp-heading);
+      color: var(--bs-body-bg, #fff);
+    }
+  }
+}

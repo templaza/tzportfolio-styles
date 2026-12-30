@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Article page. The rows come from the Layout Builder (config/default.json):
+   the record and its facts in the colours of the cover, the text below.
+   ========================================================================== */
+.tp-style-musika .tp-item-page {
+  .tpp-item {
+    margin-top: 0;
+  }
+
+  /* ---------- Picture: drawn by the display, without a frame ---------- */
+  .tp-item-media {
+    position: relative;
+    margin: 0;
+
+    .tp-image,
+    .tp-image a,
+    .tp-image > img {
+      position: relative;
+      display: block;
+      margin: 0;
+      overflow: visible;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .tp-image a:hover img {
+      transform: none;
+    }
+  }
+
+  /* ---------- Title and text ---------- */
+  .tp-item-title {
+    margin: 0 0 1rem;
+    color: var(--tp-heading);
+    font-family: var(--tp-display);
+  }
+  .tpp-item-introtext,
+  .tpp-item-fulltext {
+    margin-top: 0;
+  }
+  .tp-musika-body .tpp-item {
+    max-width: 42rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .tp-musika-hero {
+    @media (min-width: 992px) {
+      .tp-row {
+        align-items: center;
+      }
+    }
+  }
+
+  /* ---------- Extra fields ---------- */
+  .tp-facts {
+    margin: 1.5rem 0;
+  }
+  .tp-facts__price {
+    margin: 0 0 1rem;
+    color: var(--tp-heading);
+    font-family: var(--tp-display);
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    line-height: 1.1;
+  }
+  .tp-extrafield__list {
+    display: block;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--tp-border);
+    border-radius: 0;
+    background: none;
+  }
+  .tp-extrafield__item {
+    padding: .75rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+    background: none;
+  }
+  .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.5;
+    text-transform: none;
+  }
+  .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 .75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      border-color: var(--tp-border);
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+    }
+  }
+
+  /* ---------- Category and tags ---------- */
+  .tp-musika-info .tpp-flow-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+  }
+  .tp-item-tags,
+  .tpp-item-tags {
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+    a {
+      display: block;
+      padding: .4rem .85rem;
+      border: 1px solid var(--tp-border);
+      border-radius: var(--tp-radius-sm);
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+  }
+
+  /* ---------- Related articles ---------- */
+  .tp-item-related {
+    > .title {
+      color: var(--tp-heading);
+      font-family: var(--tp-display);
+      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+      line-height: 1.1;
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(11rem, 42%), 1fr));
+      gap: 1.5rem;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      width: auto;
+      margin: 0 !important;
+      padding: 0;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      border-radius: 0;
+      object-fit: cover;
+    }
+    .TzTitle {
+      display: block;
+      margin-top: .75rem;
+      color: var(--tp-heading);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.tp-style-musika .tp-item-page {
+  .tp-item-title {
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
+    line-height: .92;
+    letter-spacing: -.045em;
+  }
+  .tpp-item-introtext,
+  .tpp-item-introtext p {
+    font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+    line-height: 1.4;
+  }
+}
+
+/* ---------- A record: the disc looks out of its sleeve ---------- */
+.tp-style-musika.tp-musika--sleeve .tp-item-page {
+  .tp-musika-hero .tp-item-media {
+    margin-right: 22%;
+
+    &::before {
+      @include musika-disc;
+
+      content: "";
+      position: absolute;
+      inset: 2%;
+      translate: 26% 0;
+    }
+    .tp-image img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .6);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tp-musika-hero .tp-item-media::before {
+      animation: tp-musika-out 1.2s .2s cubic-bezier(.2, .8, .2, 1) backwards;
+    }
+  }
+}
+@keyframes tp-musika-out {
+  from {
+    translate: 0 0;
+  }
+}
+
+/* ---------- The colours of the cover run from edge to edge of the page ---------- */
+.tp-style-musika.tp-musika--cover .tp-item-page .tp-musika-hero {
+  --tp-heading: var(--tp-cover-ink);
+  --tp-text: var(--tp-cover-ink);
+  --tp-accent: var(--tp-cover-ink);
+  --tp-muted: color-mix(in srgb, var(--tp-cover-ink) 82%, var(--tp-cover));
+  --tp-border: color-mix(in srgb, var(--tp-cover-ink) 26%, transparent);
+
+  // The picture of the border may be wider than the page without a scrollbar
+  border-image: linear-gradient(var(--tp-cover), var(--tp-cover)) fill 0 / 0 / 0 100vmax;
+  color: var(--tp-cover-ink);
+
+  > .tp-container {
+    padding-top: clamp(2rem, 4vw, 4rem);
+  }
+}
+.tp-style-musika.tp-musika--cover .tp-item-page .tp-musika-body > .tp-container {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* ---------- A portrait ---------- */
+.tp-style-musika.tp-musika--portrait .tp-item-page .tp-item-media .tp-image img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}

@@ -1,0 +1,261 @@
+/* ==========================================================================
+   Article page. The rows come from the Layout Builder (config/default.json):
+   the picture and its facts, the text below.
+   ========================================================================== */
+.tp-style-newage .tp-item-page {
+  .tpp-item {
+    margin-top: 0;
+  }
+
+  /* ---------- Picture: drawn by the display, without a frame ---------- */
+  .tp-item-media {
+    position: relative;
+    margin: 0;
+
+    .tp-image,
+    .tp-image a,
+    .tp-image > img {
+      position: relative;
+      display: block;
+      margin: 0;
+      overflow: visible;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .tp-image a:hover img {
+      transform: none;
+    }
+  }
+
+  /* ---------- Title and text ---------- */
+  .tp-item-title {
+    margin: 0 0 1rem;
+    color: var(--tp-heading);
+    font-family: var(--tp-display);
+  }
+  .tpp-item-introtext,
+  .tpp-item-fulltext {
+    margin-top: 0;
+  }
+  .tp-newage-body .tpp-item {
+    max-width: 42rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .tp-newage-hero {
+    @media (min-width: 992px) {
+      .tp-row {
+        align-items: center;
+      }
+    }
+  }
+
+  /* ---------- Extra fields ---------- */
+  .tp-facts {
+    margin: 1.5rem 0;
+  }
+  .tp-facts__price {
+    margin: 0 0 1rem;
+    color: var(--tp-heading);
+    font-family: var(--tp-display);
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    line-height: 1.1;
+  }
+  .tp-extrafield__list {
+    display: block;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--tp-border);
+    border-radius: 0;
+    background: none;
+  }
+  .tp-extrafield__item {
+    padding: .75rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tp-border);
+    background: none;
+  }
+  .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.5;
+    text-transform: none;
+  }
+  .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 .75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      border-color: var(--tp-border);
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+    }
+  }
+
+  /* ---------- Category and tags ---------- */
+  .tp-newage-info .tpp-flow-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+  }
+  .tp-item-tags,
+  .tpp-item-tags {
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    .title {
+      color: var(--tp-muted);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+    a {
+      display: block;
+      padding: .4rem .85rem;
+      border: 1px solid var(--tp-border);
+      border-radius: var(--tp-radius-sm);
+      background: none;
+      color: var(--tp-heading);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+  }
+
+  /* ---------- Related articles ---------- */
+  .tp-item-related {
+    > .title {
+      color: var(--tp-heading);
+      font-family: var(--tp-display);
+      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+      line-height: 1.1;
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(11rem, 42%), 1fr));
+      gap: 1.5rem;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      width: auto;
+      margin: 0 !important;
+      padding: 0;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      border-radius: 0;
+      object-fit: contain;
+    }
+    .TzTitle {
+      display: block;
+      margin-top: .75rem;
+      color: var(--tp-heading);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+/* ---------- The picture on its own piece of shelf, line or stone ---------- */
+.tp-style-newage .tp-item-page {
+  .tp-item-title {
+    font-size: clamp(1.9rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+  .tpp-item-introtext,
+  .tpp-item-introtext p {
+    font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+    line-height: 1.55;
+  }
+  .tp-facts__price {
+    font-weight: 700;
+    letter-spacing: -.03em;
+  }
+  .tp-newage-hero .tp-item-media .tp-image img {
+    width: 100%;
+    height: auto;
+  }
+}
+.tp-style-newage.tp-newage--shelf .tp-item-page .tp-newage-hero .tp-item-media {
+  padding: 0 1rem .65rem;
+
+  .tp-image {
+    z-index: 1;
+  }
+  .tp-image img {
+    max-height: 78vh;
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: .9rem;
+    background: var(--tp-shelf, var(--tp-heading));
+  }
+}
+.tp-style-newage.tp-newage--line .tp-item-page .tp-newage-hero .tp-item-media {
+  padding: 1.75rem 1rem 0;
+  background: linear-gradient(var(--tp-heading), var(--tp-heading)) 0 1rem / 100% 2px no-repeat;
+
+  .tp-image img {
+    max-height: 78vh;
+    object-fit: contain;
+    object-position: 50% 0;
+    filter: drop-shadow(0 .9rem 1rem rgba(29, 20, 10, .26));
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    top: .35rem;
+    left: 25%;
+    width: 50%;
+    height: 2.6rem;
+    background:
+      linear-gradient(#c79a55, #c79a55) 0 0 / .75rem 100% no-repeat,
+      linear-gradient(#c79a55, #c79a55) 100% 0 / .75rem 100% no-repeat;
+    pointer-events: none;
+  }
+}
+.tp-style-newage.tp-newage--milestone .tp-item-page .tp-newage-hero .tp-item-media .tp-image img {
+  aspect-ratio: 5 / 5.4;
+  border-top: clamp(4rem, 8vw, 7rem) solid var(--tp-cap, #d23c2b);
+  border-radius: 50% 50% .6rem .6rem / 38% 38% .6rem .6rem;
+  object-fit: cover;
+}

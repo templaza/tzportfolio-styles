@@ -1,0 +1,28 @@
+// Design tokens of the Eventory style. Text, lines and surfaces follow the site template, so light and dark mode both work.
+// A template can set --tp-eventory-display (font of the headings).
+$display: '"Overpass", "Highway Gothic", "Arial Narrow", Arial, sans-serif';
+
+#portfolio.tp-style-eventory,
+.tp-style-eventory .tp-item-page,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--bs-link-color, #16181d);
+  --tp-heading: var(--bs-heading-color, var(--bs-emphasis-color, #16181d));
+  --tp-text: var(--bs-body-color, #3c4048);
+  --tp-muted: var(--bs-secondary-color, #5d626c);
+  --tp-border: var(--bs-border-color, #cfd3da);
+  --tp-surface: var(--bs-tertiary-bg, #eceef1);
+  --tp-radius: 1.25rem;
+  --tp-radius-sm: .55rem;
+  --tp-display: var(--tp-eventory-display, #{$display});
+}
+#portfolio.tp-style-eventory.tp-font--site,
+.tp-style-eventory.tp-font--site .tp-item-page {
+  --tp-display: inherit;
+}
+// The shape belongs to the grid, so the option of the layout wins over it
+:where(#portfolio.tp-style-eventory .tp-grid) {
+  --tp-card-ratio: 4 / 3;
+}
+.tz_portfolio[id^="TzContent"] {
+  --tp-card-ratio: 4 / 3;
+}
