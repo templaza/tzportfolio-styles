@@ -1,0 +1,70 @@
+// Design tokens of the Syllabus style. They follow Bootstrap, so light and dark mode both work in every template.
+// A template sets its own values on the body: body { --sy-accent: #a50e1c; }
+:where(:root) {
+  --sy-bg: var(--bs-body-bg, #fff);
+  --sy-fg: var(--bs-emphasis-color, #17242d);
+  --sy-muted: var(--bs-secondary-color, #56646d);
+  --sy-rule: var(--bs-border-color, #cfd8dd);
+  // Behind the exercise book and the engraving
+  --sy-stage: var(--bs-tertiary-bg, #f4f0f3);
+  --sy-accent: var(--bs-primary, #1f62c9);
+  --sy-accent-ink: #fff;
+  --sy-focus: var(--bs-link-color, #1f62c9);
+  // Corners of pictures and of the button on a card
+  --sy-round: var(--bs-border-radius, 0);
+  --sy-round-button: 0;
+  // How far pictures may reach beyond the text, for templates with a full width
+  --sy-edge: 0rem;
+  --sy-gap: clamp(2.75rem, 5vw, 5rem);
+  --sy-size: clamp(1.9rem, 3.6vw, 3.4rem);
+  --sy-size-title: clamp(2.2rem, 5vw, 4.6rem);
+  --sy-ease: cubic-bezier(.2, .7, .2, 1);
+  // The silk of a faculty: its colour, what is written on it, and the same colour dark enough for words on paper
+  --sy-c: #5a1f86;
+  --sy-k: #fff;
+  --sy-t: #5a1f86;
+  // Woven silk. The grey picture gets its colour from what is below it
+  --sy-satin: url("../../../../../components/com_tz_portfolio/styles/syllabus/images/satin.webp");
+  // The two inks of an engraving
+  --sy-ink-a: #12346b;
+  --sy-ink-b: #b4481f;
+  // The paper on an exercise book
+  --sy-label: #fbf8ef;
+  --sy-label-ink: #1d2430;
+}
+
+:where([data-bs-theme="dark"]) {
+  --sy-ink-a: #8fb3e6;
+  --sy-ink-b: #f0a27c;
+}
+
+// Words of the style. Without a font of the template they keep the one around them.
+@mixin sy-text($weight, $size, $lead) {
+  font-family: var(--sy-text, inherit);
+  font-weight: $weight;
+  font-size: $size;
+  line-height: $lead;
+}
+
+@mixin sy-display($size) {
+  font-family: var(--sy-display, inherit);
+  font-weight: var(--sy-display-weight, 700);
+  font-size: $size;
+  line-height: var(--sy-display-lead, 1.08);
+  letter-spacing: var(--sy-display-track, -.01em);
+}
+
+// Real silk in any colour. $size is how much of the cloth one sees.
+@mixin sy-silk($size: cover) {
+  background: var(--sy-satin) 50% 50% / $size, var(--sy-c);
+  background-blend-mode: hard-light;
+  color: var(--sy-k);
+}
+
+@mixin sy-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
