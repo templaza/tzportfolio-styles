@@ -1,0 +1,368 @@
+// The page of a programme or a subject. The rows come from the layout builder.
+.sy-item {
+  > .tp-row,
+  .tp-row { margin: 0; }
+
+  .tp-container { padding-inline: 0; }
+
+  h2 { @include sy-display(var(--sy-size)); }
+
+  &__top { row-gap: 2rem; }
+
+  &__show { margin-top: clamp(2rem, 4vw, 3.75rem) !important; }
+
+  &__body,
+  &__said,
+  &__more { margin-top: clamp(3.25rem, 6.5vw, 6.5rem) !important; }
+
+  &__left .tpp-item > p {
+    max-width: 28em;
+    margin: 1.5rem 0 0;
+    font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+    line-height: 1.42;
+  }
+
+  &__body :is(.tpp-item, .tp-row > div) {
+    > :is(p, h2, h3, ul, ol, blockquote) { max-width: 42rem; }
+
+    > p {
+      font-size: 1.1875rem;
+      line-height: 1.62;
+    }
+
+    > h2,
+    .tz-accordion-title {
+      @include sy-text(700, clamp(1.4rem, 1.9vw, 1.75rem), 1.2);
+      letter-spacing: -.01em;
+      margin: 2.4rem 0 .8rem;
+    }
+
+    > :is(ul, ol) {
+      font-size: 1.1875rem;
+      line-height: 1.6;
+      padding-inline-start: 1.3em;
+
+      li { margin-bottom: .35rem; }
+    }
+  }
+}
+
+.sy-title {
+  h1 {
+    @include sy-display(var(--sy-size-title));
+    margin: 0;
+  }
+
+  &__line {
+    margin: 1rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+}
+
+.sy-more h2 { margin-bottom: clamp(1.75rem, 3.5vw, 3rem); }
+
+// The facts, and what to do with them
+.sy-facts {
+  dl {
+    margin: 0 0 1.75rem;
+    border-top: 2px solid var(--sy-fg);
+
+    div {
+      display: grid;
+      grid-template-columns: 10rem 1fr;
+      gap: 1rem;
+      padding: .7rem 0;
+      border-bottom: 1px solid var(--sy-rule);
+    }
+
+    dt {
+      font-weight: 400;
+      color: var(--sy-muted);
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+
+      a {
+        text-decoration: underline;
+        text-underline-offset: .2em;
+      }
+    }
+  }
+
+  &__go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+    margin: 0;
+
+    .tz-shortlist { margin: 0; }
+
+    .tz-shortlist__button.tz-shortlist__button {
+      width: 3.25rem;
+      height: 3.25rem;
+      background: none;
+      box-shadow: inset 0 0 0 2px var(--sy-fg);
+    }
+  }
+}
+
+// Add-ons in the column beside the story: the team, questions, a form
+.sy-item__side {
+  > .tpp-item,
+  .tz-team,
+  .tz-portfolio-accordion {
+    margin: 0;
+    padding: 0;
+  }
+
+  .tpp-item + .tpp-item { margin-top: 3rem; }
+
+  .tz-team__heading,
+  .tz-accordion-title.tz-accordion-title,
+  .tz-team__title.tz-team__title {
+    @include sy-text(700, 1.375rem, 1.2);
+    letter-spacing: 0;
+    margin: 0 0 1rem !important;
+  }
+
+  .tz-team__grid.tz-team__grid {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+    border-top: 2px solid var(--sy-fg);
+
+    > * {
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--sy-rule);
+    }
+  }
+}
+
+.sy-item .tz-team__list {
+  display: block;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--sy-fg);
+}
+
+.sy-item .tz-team__person {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+  margin: 0;
+  padding: .9rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--sy-rule);
+
+  .tz-team__photo.tz-team__photo {
+    width: 4.5rem !important;
+    height: 4.5rem !important;
+    max-width: none;
+    border-radius: var(--sy-round) !important;
+    object-fit: cover;
+    object-position: 50% 15%;
+  }
+
+  .tz-team__who {
+    display: grid;
+    gap: .15rem;
+    min-width: 0;
+  }
+
+  .tz-team__name {
+    @include sy-text(600, 1.25rem, 1.25);
+    margin: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .tz-team__job {
+    color: var(--sy-muted);
+    font-size: 1.0625rem;
+  }
+}
+
+.sy-item .tz-testimonials {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 2px solid var(--sy-fg);
+
+  .tz-addon-title,
+  .tz-testimonials__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+// The picture of a programme, with the silk of its faculty over it
+.sy-show {
+  position: relative;
+
+  figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--sy-round);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &.is-programme {
+    margin-inline: calc(var(--sy-edge) * -1);
+
+    figure img {
+      height: clamp(20rem, 72vh, 46rem);
+      object-position: 50% 35%;
+    }
+
+    .sy-ribbon {
+      left: calc(var(--sy-edge) + clamp(0rem, 3vw, 3rem));
+      width: clamp(3.5rem, 9vw, 9rem);
+      height: 78%;
+      background-size: cover;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - clamp(1.6rem, 4vw, 4rem)), 0 100%);
+
+      @media (prefers-reduced-motion: no-preference) { animation: sy-drop 1.4s var(--sy-ease) .15s backwards; }
+    }
+  }
+
+  // A master's degree: the plate and the photograph
+  &.is-graduate {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    border: 1px solid var(--sy-rule);
+
+    @media (max-width: 767px) { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  &__plate {
+    display: grid;
+    place-items: center;
+    padding: clamp(1.25rem, 3vw, 3rem);
+    background: var(--sy-stage);
+
+    canvas {
+      width: 100%;
+      max-width: 32rem;
+      aspect-ratio: 1;
+    }
+  }
+
+  &.is-graduate figure {
+    position: relative;
+    min-height: 22rem;
+
+    img {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  // A subject: its exercise book in front of the photograph
+  &.is-subject {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+    align-items: end;
+    gap: 0;
+
+    figure {
+      grid-area: 1 / 2 / 2 / 3;
+      margin-inline-start: -14%;
+
+      img { aspect-ratio: 16 / 9; }
+    }
+
+    .sy-show__book {
+      position: relative;
+      z-index: 1;
+      grid-area: 1 / 1 / 2 / 2;
+      padding: 0 6px 6px 0;
+      margin-bottom: clamp(1.25rem, 3vw, 3rem);
+    }
+
+
+    @media (max-width: 767px) {
+      grid-template-columns: minmax(0, 1fr);
+
+      figure {
+        grid-area: 1 / 1 / 2 / 2;
+        margin: 0;
+
+        img { aspect-ratio: 4 / 3; }
+      }
+
+      .sy-show__book {
+        grid-area: 2 / 1 / 3 / 2;
+        width: 62%;
+        margin: -4rem 0 0 1rem;
+      }
+    }
+  }
+}
+
+@keyframes sy-drop { from { height: 0; } }
+
+// The curriculum: a column for every year
+.sy-item .sy-plan {
+  max-width: none;
+
+  h2 {
+    @include sy-display(clamp(1.8rem, 3vw, 2.9rem));
+    margin: clamp(2.5rem, 4.5vw, 4.5rem) 0 1.5rem;
+  }
+
+  ol,
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+    gap: 2.25rem clamp(1.25rem, 2.2vw, 2rem);
+  }
+
+  h3 {
+    @include sy-text(700, 1.1875rem, 1.3);
+    margin: 0 0 .4rem;
+    padding-top: .8rem;
+    border-top: 6px solid var(--sy-c);
+  }
+
+  ul li {
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--sy-rule);
+    line-height: 1.4;
+  }
+
+  &__after {
+    max-width: 42rem;
+    margin: 2rem 0 0;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+  }
+}
+
+// A master's degree has inks and no silk
+.sy-item:has(.is-graduate) .sy-plan h3 {
+  border-width: 3px 0 0;
+  border-image: linear-gradient(90deg, var(--sy-ink-a), var(--sy-ink-b)) 1;
+}
+
+@media print {
+  .sy-facts__go,
+  .sy-card .tz-shortlist { display: none !important; }
+}
