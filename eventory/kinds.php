@@ -212,12 +212,17 @@ if (!class_exists('TplEventoryKinds', false)) {
             return $path === '' || preg_match('#^(https?:)?//#', $path) ? $path : Uri::root(true) . '/' . implode('/', array_map('rawurlencode', explode('/', ltrim($path, '/'))));
         }
 
-        /** A link typed into a field: an address of this site ("index.php?...") gets its friendly form */
+        /** A link typed into a field: an address of this site ("index.php?...") gets its friendly form, one that runs a script is dropped */
         public static function link(string $link): string
         {
             $link = trim($link);
 
-            return $link === '#' ? '' : (str_starts_with($link, 'index.php?') ? Route::_($link, false) : $link);
+            // Browsers skip spaces and control characters in front of and inside the scheme
+            if ($link === '#' || preg_match('/^(javascript|vbscript|data):/i', preg_replace('/[\x00-\x20]+/', '', html_entity_decode($link, ENT_QUOTES | ENT_HTML5, 'UTF-8')))) {
+                return '';
+            }
+
+            return str_starts_with($link, 'index.php?') ? Route::_($link, false) : $link;
         }
 
         /** Articles of TZ Portfolio with picture and fields. $opt: catid, ids, exclude, featured, limit, order (ordering|title|random) */

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension version="4.1" type="tz_portfolio-style" method="upgrade">
     <name>eventory</name>
-    <version>1.1.0</version>
+    <version>1.1.1</version>
     <creationDate>December 30th 2026</creationDate>
     <author>TemPlaza</author>
     <authorEmail>support@templaza.com</authorEmail>
